@@ -81,6 +81,7 @@ PaaS that hands you an arbitrary TCP port.
 
 ```bash
 cd "challenges/cryptography/Swarm-Key-Shuffle"
+fly auth login                            # once per machine
 fly launch --copy-config --no-deploy     # uses the committed fly.toml
 fly secrets set FLAG='flag{...}'          # never commit the flag to fly.toml
 fly ips allocate-v4                       # raw `nc` needs a dedicated IPv4
@@ -89,6 +90,9 @@ fly deploy
 # players:
 nc razorhack-swarm-key-shuffle.fly.dev 31337
 ```
+
+`app = "razorhack-swarm-key-shuffle"` must be globally unique on Fly — if `fly launch`
+says the name is taken, change that one line (and the hostname players connect to).
 
 Cost and port options (all verified against Fly's docs):
 

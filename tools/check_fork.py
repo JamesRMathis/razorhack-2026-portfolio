@@ -67,8 +67,26 @@ def main() -> int:
 
         if entry["mode"].startswith("service") and not (folder / "Dockerfile").is_file():
             fail(f"{slug}: service challenge has no Dockerfile")
-        if entry["mode"] == "service-tcp" and not (folder / "fly.toml").is_file():
-            fail(f"{slug}: TCP service has no fly.toml")
+        if entry["mode"] == "service-tcp":
+            fly_config = folder / "fly.toml"
+            if not fly_config.is_file():
+                fail(f"{slug}: TCP service has no fly.toml")
+            else:
+                try:
+                    import tomllib
+
+                    config = tomllib.loads(fly_config.read_text(encoding="utf-8"))
+                    services = config.get("services") or []
+                    if not services:
+                        fail(f"{slug}: fly.toml declares no [[services]]")
+                    else:
+                        internal = services[0].get("internal_port")
+                        if internal != 31337:
+                            fail(f"{slug}: fly.toml internal_port is {internal}, expected 31337")
+                        if not services[0].get("ports"):
+                            fail(f"{slug}: fly.toml declares no [[services.ports]]")
+                except Exception as error:  # noqa: BLE001 - report and continue
+                    fail(f"{slug}: fly.toml is not valid TOML ({error})")
 
         page = DOCS / "c" / slug / "index.html"
         if not page.is_file():
