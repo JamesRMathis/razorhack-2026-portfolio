@@ -42,9 +42,15 @@
   
   <section class="panel">
     <h2>Live service</h2>
-    <p class="panel-note">Not deployed yet. This repository ships a Render blueprint (<code>render.yaml</code>); after the first deploy put the URL in <code>tools/site_manifest.yml</code> and re-run <code>tools/build_site.py</code>.</p><p class="panel-note">This one speaks raw TCP, which Render web services cannot host. Run it locally, or put it behind a TCP-capable host.</p>
+    <p class="panel-note">Not deployed yet. This repository ships a Render blueprint (<code>render.yaml</code>); after the first deploy put the URL in <code>tools/site_manifest.yml</code> and re-run <code>tools/build_site.py</code>.</p><p class="panel-note">This is a raw TCP relay, so Render web services cannot host it. It ships a <code>fly.toml</code> for <a href="https://fly.io" rel="noopener">Fly.io</a>, which accepts arbitrary TCP ports.</p>
     <pre class="code">cd challenges/cryptography/Swarm-Key-Shuffle
-docker compose up --build</pre>
+fly launch --copy-config --no-deploy
+fly secrets set FLAG=&#x27;flag{...}&#x27;
+fly ips allocate-v4        # raw nc needs a dedicated IPv4 (~$2/mo)
+fly deploy
+# players: nc razorhack-swarm-key-shuffle.fly.dev 31337
+# free alternative: uncomment the TLS handler in fly.toml and connect with
+# openssl s_client -quiet -connect razorhack-swarm-key-shuffle.fly.dev:31337</pre>
   </section>
   
   

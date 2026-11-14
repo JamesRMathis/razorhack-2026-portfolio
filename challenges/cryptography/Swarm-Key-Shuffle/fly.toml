@@ -1,0 +1,52 @@
+# Fly.io config for the Swarm Key Shuffle relay.
+#
+#   cd "challenges/cryptography/Swarm-Key-Shuffle"
+#   fly launch --copy-config --no-deploy
+#   fly secrets set FLAG='flag{...}'
+#   fly ips allocate-v4          # raw TCP needs a dedicated IPv4 (see below)
+#   fly deploy
+#
+# Players connect with:  nc razorhack-swarm-key-shuffle.fly.dev 31337
+#
+# Why a dedicated IPv4? Fly's free *shared* IPv4 only routes ports other than
+# 80/443 when a TLS handler is configured. A plain `nc` port therefore needs a
+# dedicated IPv4 ($2/month) or IPv6-only clients. The TLS variant is at the
+# bottom of this file if you would rather stay on the free shared address.
+
+app = "razorhack-swarm-key-shuffle"
+primary_region = "ord"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "31337"
+
+# The relay keeps live sessions and per-connection key state in memory, so the
+# process must stay up between a player's KEY and AUTH. Keep one machine warm.
+[[services]]
+  internal_port = 31337
+  protocol = "tcp"
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 31337
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "256mb"
+
+# ---------------------------------------------------------------------------
+# Free alternative: keep the app on Fly's shared IPv4 and let Fly terminate TLS.
+# Comment out the [[services.ports]] block above and use this one instead:
+#
+#   [[services.ports]]
+#     port = 31337
+#     handlers = ["tls"]
+#
+# Players then connect with:
+#   openssl s_client -quiet -connect razorhack-swarm-key-shuffle.fly.dev:31337
+# ---------------------------------------------------------------------------

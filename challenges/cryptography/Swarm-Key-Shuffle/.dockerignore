@@ -1,0 +1,8 @@
+# Build context only needs the relay and its requirements.
+solution/
+dist/
+README.md
+challenge.yml
+docker-compose.yml
+fly.toml
+.gitignore

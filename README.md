@@ -70,10 +70,45 @@ Four challenges are HTTP services; `render.yaml` deploys them:
 Notes:
 
 * `plan: free` spins down when idle; use `starter` for always-on.
-* **Swarm Key Shuffle cannot run on Render** — it is a raw-TCP relay and Render web
-  services are HTTP-only. It keeps its `docker-compose.yml` for local play.
 * `Ticket #1024` reads `FLAG` and `PORT` from the environment, so it works unchanged
   in Docker and on Render.
+
+## Deploy the TCP relay (Fly.io)
+
+**Swarm Key Shuffle** cannot run on Render: it is a line-oriented raw TCP service and
+Render web services are HTTP-only. It ships a `fly.toml`, and Fly is the only mainstream
+PaaS that hands you an arbitrary TCP port.
+
+```bash
+cd "challenges/cryptography/Swarm-Key-Shuffle"
+fly launch --copy-config --no-deploy     # uses the committed fly.toml
+fly secrets set FLAG='flag{...}'          # never commit the flag to fly.toml
+fly ips allocate-v4                       # raw `nc` needs a dedicated IPv4
+fly deploy
+
+# players:
+nc razorhack-swarm-key-shuffle.fly.dev 31337
+```
+
+Cost and port options (all verified against Fly's docs):
+
+| Setup | Cost | Player command |
+|---|---|---|
+| dedicated IPv4 + raw port | ~$2.19/mo machine + $2/mo IPv4 | `nc host 31337` |
+| shared IPv4 + `handlers = ["tls"]` | ~$2.19/mo machine, IPv4 free | `openssl s_client -quiet -connect host:31337` |
+| IPv6 only | ~$2.19/mo machine | `nc <app>.fly.dev 31337` (v6 clients only) |
+
+Fly's free **shared** IPv4 only routes non-80/443 ports when a TLS handler is
+configured — that is why plain `nc` needs the $2 dedicated address. The TLS variant is
+commented at the bottom of `fly.toml`. The relay keeps live sessions in memory, so the
+config keeps one machine warm (`auto_stop_machines = false`).
+
+If you would rather not pay for an IPv4, **Railway**'s "TCP Proxy" feature also exposes a
+raw `host:port` (Hobby plan, $5/mo), and **Koyeb** offers TCP endpoints too. Both are
+more expensive or more limited than the Fly + dedicated IPv4 combination for a
+single long-lived relay. A Cloudflare Tunnel from a home machine is free but requires
+players to run `cloudflared access tcp`, which is a poor experience for a CTF.
+
 
 ## Local play
 

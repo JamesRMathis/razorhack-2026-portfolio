@@ -289,16 +289,31 @@ def service_panel(card):
         live = ('<p class="panel-note">Not deployed yet. This repository ships a Render '
                 'blueprint (<code>render.yaml</code>); after the first deploy put the URL in '
                 '<code>tools/site_manifest.yml</code> and re-run <code>tools/build_site.py</code>.</p>')
-    tcp_note = ""
+
     if card["mode"] == "service-tcp":
-        tcp_note = ('<p class="panel-note">This one speaks raw TCP, which Render web services '
-                    'cannot host. Run it locally, or put it behind a TCP-capable host.</p>')
+        app_name = "razorhack-swarm-key-shuffle"
+        note = ('<p class="panel-note">This is a raw TCP relay, so Render web services cannot '
+                'host it. It ships a <code>fly.toml</code> for <a href="https://fly.io" '
+                'rel="noopener">Fly.io</a>, which accepts arbitrary TCP ports.</p>')
+        snippet = (
+            f"cd challenges/{relative}\n"
+            "fly launch --copy-config --no-deploy\n"
+            "fly secrets set FLAG='flag{...}'\n"
+            "fly ips allocate-v4        # raw nc needs a dedicated IPv4 (~$2/mo)\n"
+            "fly deploy\n"
+            f"# players: nc {app_name}.fly.dev 31337\n"
+            "# free alternative: uncomment the TLS handler in fly.toml and connect with\n"
+            f"# openssl s_client -quiet -connect {app_name}.fly.dev:31337"
+        )
+    else:
+        note = ""
+        snippet = f"cd challenges/{relative}\ndocker compose up --build"
+
     return f"""
   <section class="panel">
     <h2>Live service</h2>
-    {live}{tcp_note}
-    <pre class="code">cd challenges/{esc(relative)}
-docker compose up --build</pre>
+    {live}{note}
+    <pre class="code">{esc(snippet)}</pre>
   </section>"""
 
 

@@ -5,9 +5,8 @@
 # env var (the flag) the first time.
 #
 # Swarm Key Shuffle is deliberately absent: it is a raw-TCP relay and Render web
-# services only speak HTTP. It has a docker-compose.yml for local play; use a
-# TCP-capable host (fly.io, a small VPS, or a Cloudflare Tunnel) if you want it
-# public. Everything else here is a normal Flask app.
+# services only speak HTTP. It ships challenges/cryptography/Swarm-Key-Shuffle/fly.toml
+# for Fly.io instead (see README -> "Deploy the TCP relay").
 
 services:
   - type: web

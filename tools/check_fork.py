@@ -67,6 +67,8 @@ def main() -> int:
 
         if entry["mode"].startswith("service") and not (folder / "Dockerfile").is_file():
             fail(f"{slug}: service challenge has no Dockerfile")
+        if entry["mode"] == "service-tcp" and not (folder / "fly.toml").is_file():
+            fail(f"{slug}: TCP service has no fly.toml")
 
         page = DOCS / "c" / slug / "index.html"
         if not page.is_file():
