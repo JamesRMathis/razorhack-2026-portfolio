@@ -1,0 +1,98 @@
+# Presentation manifest for the public showcase fork (razorhack-2026-portfolio).
+#
+# The competition is over, so these are the real instances: real flags, real dist/
+# artifacts, real solutions. `tools/build_site.py` reads this file plus each
+# challenge.yml to build the GitHub Pages site in docs/.
+#
+# mode:
+#   browser-demo  - docs/ ships a client-side solver/visualiser for the real artifact
+#   download      - docs/ links the real dist/ artifacts for download
+#   service-http  - a Flask service, deployable on Render (see render.yaml)
+#   service-tcp   - a raw TCP relay; cannot run on Render, docker compose only
+#   physical      - in-person props; presented as a design writeup
+
+instances:
+  - slug: ticket-1024
+    path: challenges/cryptography/Ticket-1024
+    mode: service-http
+    quest: "Arc 1 - The Prologue"
+    service: "ticket-1024"
+
+  - slug: too-many-astronauts
+    path: challenges/cryptography/Too-Many-Astronauts
+    mode: physical
+    quest: "Arc 2 - Buildup"
+
+  - slug: droning-on
+    path: challenges/cryptography/Droning-On
+    mode: browser-demo
+    demo: wiener
+    quest: "Arc 3 - The Chaos"
+
+  - slug: swarm-key-shuffle
+    path: challenges/cryptography/Swarm-Key-Shuffle
+    mode: service-tcp
+    quest: "Arc 3 - The Chaos"
+    service: "swarm-key-shuffle"
+
+  - slug: wear-your-sunscreen
+    path: challenges/cryptography/Wear-Your-Sunscreen
+    mode: download
+    quest: "Arc 3 - The Chaos"
+
+  - slug: singularity-upset
+    path: challenges/misc/Singularity-Upset
+    mode: browser-demo
+    demo: hamming
+    quest: "Arc 3 - The Chaos"
+
+  - slug: are-we-there-yet
+    path: challenges/cryptography/are-we-there-yet
+    mode: physical
+    quest: "Quest - Flight Plan"
+
+  - slug: recalculating-make-a-u-turn
+    path: challenges/cryptography/recalculating-make-a-u-turn
+    mode: browser-demo
+    demo: reed-solomon
+    quest: "Quest - Flight Plan"
+
+  - slug: course-correction
+    path: challenges/cryptography/course-correction
+    mode: download
+    quest: "Quest - Flight Plan"
+
+  - slug: wavecode-1
+    path: challenges/misc/WaveCode-1
+    mode: browser-demo
+    demo: wavecode-1
+    quest: "Quest - WaveCode"
+
+  - slug: wavecode-2
+    path: challenges/misc/WaveCode-2
+    mode: browser-demo
+    demo: wavecode-2
+    quest: "Quest - WaveCode"
+
+  - slug: wavecode-3
+    path: challenges/misc/WaveCode-3
+    mode: download
+    quest: "Quest - WaveCode"
+
+  - slug: culture-shock-patient-zero
+    path: "challenges/misc/Culture Shock - Patient Zero"
+    mode: service-http
+    quest: "Quest - Culture Shock"
+    service: "culture-shock-patient-zero"
+
+  - slug: culture-shock-nowhere-to-grow
+    path: "challenges/misc/Culture Shock - Nowhere to Grow"
+    mode: service-http
+    quest: "Quest - Culture Shock"
+    service: "culture-shock-nowhere-to-grow"
+
+  - slug: culture-shock-adapt-or-die
+    path: "challenges/misc/Culture Shock - Adapt or Die"
+    mode: service-http
+    quest: "Quest - Culture Shock"
+    service: "culture-shock-adapt-or-die"

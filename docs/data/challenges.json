@@ -1,0 +1,722 @@
+[
+  {
+    "slug": "ticket-1024",
+    "name": "Ticket #1024",
+    "category": "Cryptography",
+    "difficulty": "medium",
+    "tags": [],
+    "quest": "Arc 1 - The Prologue",
+    "mode": "service-http",
+    "demo": null,
+    "service": "ticket-1024",
+    "service_url": null,
+    "description": "The on-board telescope is acting up again??? They only call when something breaks! I guess I could pull another all-nighter... actually, could you take this over for me? I have way too much on my plate. I have no idea what went wrong, but you can connect to the telescope's control panel (the address in the connection info) and go through the error logs. They're only available for admin users but I forgot the credentials... but I'm sure you're smart enough to figure it out.",
+    "requirements": [],
+    "artifacts": [],
+    "path": "challenges/cryptography/Ticket-1024"
+  },
+  {
+    "slug": "too-many-astronauts",
+    "name": "Too Many Astronauts in the Station",
+    "category": "Cryptography",
+    "difficulty": "hard",
+    "tags": [],
+    "quest": "Arc 2 - Buildup",
+    "mode": "physical",
+    "demo": null,
+    "service": null,
+    "service_url": null,
+    "description": "Lt. Copernicus apparently has a message for you, but he wouldn't say anything about it. When I tried getting more details, he said \"SHHHHH THEYRE LISTENING\". He said that several members of the crew, including him, have a piece of the message and you have to figure out how to put them together. Go talk to these people and see if you can get the message out of them:\n\n- Jebediah Kerman\n- Grace\n- WALL-D\n- Voyager 2\n- Tyrian Sol\n- Lt. Niko Copernicus\n- Lt. Rico Kopernicus (no relation)\n- Andy Roid\n- Davie Bowman",
+    "requirements": {
+      "anonymize": true
+    },
+    "artifacts": [],
+    "path": "challenges/cryptography/Too-Many-Astronauts"
+  },
+  {
+    "slug": "droning-on",
+    "name": "Droning On",
+    "category": "Cryptography",
+    "difficulty": "hard",
+    "tags": [],
+    "quest": "Arc 3 - The Chaos",
+    "mode": "browser-demo",
+    "demo": "wiener",
+    "service": null,
+    "service_url": null,
+    "description": "There seems to be an enemy drone cluster blockading a planet that has vital resources. Communications intercepted some of the inter-drone messages, but they're all encrypted and I can't figure out what they're using. Take a crack at it for me.",
+    "requirements": [],
+    "artifacts": [
+      {
+        "name": "encrypted.txt",
+        "url": "dl/droning-on/encrypted.txt",
+        "size": "788 B"
+      }
+    ],
+    "path": "challenges/cryptography/Droning-On"
+  },
+  {
+    "slug": "swarm-key-shuffle",
+    "name": "Swarm Key Shuffle",
+    "category": "Cryptography",
+    "difficulty": "hard",
+    "tags": [
+      "rsa",
+      "lattice",
+      "boneh-durfee",
+      "live-service"
+    ],
+    "quest": "Arc 3 - The Chaos",
+    "mode": "service-tcp",
+    "demo": null,
+    "service": "swarm-key-shuffle",
+    "service_url": null,
+    "description": "The drone cluster went quiet after we cracked that last key. When it came back, it stopped reusing anything. Every handshake hands out a fresh public key and an encrypted clearance token, and the relay drops you if you fumble the token. We're tapped into one of their relay nodes, but the trick you used last time doesn't work anymore. Get the token back before the swarm rotates.\n\nSee `protocol.txt` for the key parameters.",
+    "requirements": {
+      "prerequisites": [
+        "Droning On"
+      ],
+      "anonymize": true
+    },
+    "artifacts": [
+      {
+        "name": "protocol.txt",
+        "url": "dl/swarm-key-shuffle/protocol.txt",
+        "size": "1 kB"
+      }
+    ],
+    "path": "challenges/cryptography/Swarm-Key-Shuffle"
+  },
+  {
+    "slug": "wear-your-sunscreen",
+    "name": "Wear Your Sunscreen",
+    "category": "Cryptography",
+    "difficulty": "hard",
+    "tags": [
+      "zip"
+    ],
+    "quest": "Arc 3 - The Chaos",
+    "mode": "download",
+    "demo": null,
+    "service": null,
+    "service_url": null,
+    "description": "The error logs are encrypted?? This is not good at all. It looks like the encryption keys stored on the telescope server were corrupted by radiation, so we have no way to decrypt the logs. \\*Sigh\\* I've gotta run to a meeting, could you please try to recover the keys and decrypt the logs?\n\nHere's a copy of the observation metadata for easy reference:\n\n- Telescope: HST\n- Target: NGC 6543\n- Instrument: WFPC2\n- Filter: F814W\n- Exposure Duration: 6.0s\n- Processing Status: CALIBRATED FLAT-FIELDED SINGLE EXPOSURE",
+    "requirements": {
+      "prerequisites": [
+        "Ticket #1024"
+      ],
+      "anonymize": true
+    },
+    "artifacts": [
+      {
+        "name": "errorLogs.zip",
+        "url": "dl/wear-your-sunscreen/errorLogs.zip",
+        "size": "24.7 MB"
+      }
+    ],
+    "path": "challenges/cryptography/Wear-Your-Sunscreen"
+  },
+  {
+    "slug": "singularity-upset",
+    "name": "Singularity Upset",
+    "category": "Misc",
+    "difficulty": "easy",
+    "tags": [],
+    "quest": "Arc 3 - The Chaos",
+    "mode": "browser-demo",
+    "demo": "hamming",
+    "service": null,
+    "service_url": null,
+    "description": "Communications just detected a distress signal coming from a nearby black hole. The data from this signal is stored in `msg.txt`. The only problem is that the radiation and relativistic effects of the black hole have corrupted the data. Can you help us recover the original message?",
+    "requirements": [],
+    "artifacts": [
+      {
+        "name": "msg.txt",
+        "url": "dl/singularity-upset/msg.txt",
+        "size": "111 B"
+      }
+    ],
+    "path": "challenges/misc/Singularity-Upset"
+  },
+  {
+    "slug": "are-we-there-yet",
+    "name": "Are We There Yet?",
+    "category": "Cryptography",
+    "difficulty": "medium",
+    "tags": [],
+    "quest": "Quest - Flight Plan",
+    "mode": "physical",
+    "demo": null,
+    "service": null,
+    "service_url": null,
+    "description": "Navigation has reported that the ship is beginning to drift from the expected course. The navigation system takes in a new flight plan each day and loads the instructions into memory. We keep backups of each day's flight plan in an encrypted archive in case something goes wrong, but the encryption key is split into multiple shares to prevent a single point of failure. There are 9 total shares but only 5 are required to reconstruct the key. 5 shares are physically located around the ship and the other 4 are distributed in other ship systems and materials.\n\nThe modulus for each share is `0xa105db01c4ca6f21c129479c720f425a4b20ec314b326ee6080079cbadcb4b71`.\n\n**DISCLAIMER:**\n\nAll physical challenge elements are located in publicly accessible competition areas and can be found without damaging, disassembling, moving, or tampering with venue property.\n\nDo **not**:\n\n* Enter staff-only, locked, restricted, or otherwise off-limits areas.\n* Open cabinets, ceiling tiles, wall panels, electrical boxes, equipment, or furniture.\n* Move heavy furniture or venue equipment.\n* Unplug, disconnect, dismantle, or modify anything.\n* Climb on furniture, fixtures, railings, or other structures.\n* Remove NFC tags or other challenge props from where they are placed.\n\nIf finding a challenge item would require any of the above, **it is not there**.\n\nWhen in doubt, ask a Game Master before interacting with something.",
+    "requirements": [],
+    "artifacts": [],
+    "path": "challenges/cryptography/are-we-there-yet"
+  },
+  {
+    "slug": "recalculating-make-a-u-turn",
+    "name": "Recalculating... Make a U-Turn",
+    "category": "Cryptography",
+    "difficulty": "medium",
+    "tags": [],
+    "quest": "Quest - Flight Plan",
+    "mode": "browser-demo",
+    "demo": "reed-solomon",
+    "service": null,
+    "service_url": null,
+    "description": "*Sigh* Just my luck... it looks like the flight plan backup was corrupted. Based on the archive's documentation, flight plan backups are encoded in 8-byte blocks that map to 12-symbol codewords via a Reed-Solomon-style code. Its arithmetic is done over the smallest prime field large enough to represent each symbol. The archive stores enough data to determine which symbols were damaged, but not their original values. Please recover the flight plan quickly, the captain is breathing down my neck!",
+    "requirements": {
+      "prerequisites": [
+        "Are We There Yet?"
+      ],
+      "anonymize": true
+    },
+    "artifacts": [
+      {
+        "name": "flight_plan.dat",
+        "url": "dl/recalculating-make-a-u-turn/flight_plan.dat",
+        "size": "1 kB"
+      }
+    ],
+    "path": "challenges/cryptography/recalculating-make-a-u-turn"
+  },
+  {
+    "slug": "course-correction",
+    "name": "Course Correction",
+    "category": "Cryptography",
+    "difficulty": "hard",
+    "tags": [],
+    "quest": "Quest - Flight Plan",
+    "mode": "download",
+    "demo": null,
+    "service": null,
+    "service_url": null,
+    "description": "I need your help again! I sent that flight plan backup to navigation and we're on a collision course with the nearest star! Navigation has been trying to override the flight plan but they're reporting that the navigation system is refusing the override key! The override key is distributed between the 63 controllers around the ship but it can be reconstructed from the data on any 31 of them. The controllers are reporting that 16 of the shares have been modified and are no longer valid. We need to find the valid shares and reconstruct the override key so we can get back on course! We will collide with the star in 24 hours so get to it!\n\nThe controllers store the shares in a custom graphical format. Engineering has provided the image files for each of the 63 controllers as well as the specification for the format. The specification is in the `encoding.md` file and the image files are in the `shares/` directory. They have also provided the modulus for the shares, which is `0x8c0cbcbc4f4769ccc6e6f767f426ff71febf667c07aa311582d768f2a5b9ea97`. I included a simulation of the navigation console in the `navigation_console.py` file. The simulation will accept the override key and report whether it is valid or not. You can use this to verify that you have reconstructed the correct override key.\n\nNavigation also supplied `navigation_log.zip`, an AES-256 encrypted ZIP archive containing `navigation_log.txt`. Open it with the exact override key text as the password to read the recovery log. Use an AES ZIP-compatible tool such as 7-Zip; the password is the hexadecimal override key without the flag wrapper.\n\nThe flag is flag{<override_key>}. The override key is a 16-byte hexadecimal string.",
+    "requirements": {
+      "prerequisites": [
+        "Recalculating... Make a U-Turn"
+      ],
+      "anonymize": true
+    },
+    "artifacts": [
+      {
+        "name": "dist.zip",
+        "url": "dl/course-correction/dist.zip",
+        "size": "29 kB"
+      },
+      {
+        "name": "encoding.md",
+        "url": "dl/course-correction/encoding.md",
+        "size": "3 kB"
+      },
+      {
+        "name": "navigation_console.py",
+        "url": "dl/course-correction/navigation_console.py",
+        "size": "1 kB"
+      },
+      {
+        "name": "navigation_log.zip",
+        "url": "dl/course-correction/navigation_log.zip",
+        "size": "421 B"
+      },
+      {
+        "name": "shares/share_1.png",
+        "url": "dl/course-correction/shares/share_1.png",
+        "size": "428 B"
+      },
+      {
+        "name": "shares/share_10.png",
+        "url": "dl/course-correction/shares/share_10.png",
+        "size": "440 B"
+      },
+      {
+        "name": "shares/share_11.png",
+        "url": "dl/course-correction/shares/share_11.png",
+        "size": "440 B"
+      },
+      {
+        "name": "shares/share_12.png",
+        "url": "dl/course-correction/shares/share_12.png",
+        "size": "434 B"
+      },
+      {
+        "name": "shares/share_13.png",
+        "url": "dl/course-correction/shares/share_13.png",
+        "size": "426 B"
+      },
+      {
+        "name": "shares/share_14.png",
+        "url": "dl/course-correction/shares/share_14.png",
+        "size": "432 B"
+      },
+      {
+        "name": "shares/share_15.png",
+        "url": "dl/course-correction/shares/share_15.png",
+        "size": "430 B"
+      },
+      {
+        "name": "shares/share_16.png",
+        "url": "dl/course-correction/shares/share_16.png",
+        "size": "425 B"
+      },
+      {
+        "name": "shares/share_17.png",
+        "url": "dl/course-correction/shares/share_17.png",
+        "size": "437 B"
+      },
+      {
+        "name": "shares/share_18.png",
+        "url": "dl/course-correction/shares/share_18.png",
+        "size": "428 B"
+      },
+      {
+        "name": "shares/share_19.png",
+        "url": "dl/course-correction/shares/share_19.png",
+        "size": "432 B"
+      },
+      {
+        "name": "shares/share_2.png",
+        "url": "dl/course-correction/shares/share_2.png",
+        "size": "437 B"
+      },
+      {
+        "name": "shares/share_20.png",
+        "url": "dl/course-correction/shares/share_20.png",
+        "size": "439 B"
+      },
+      {
+        "name": "shares/share_21.png",
+        "url": "dl/course-correction/shares/share_21.png",
+        "size": "432 B"
+      },
+      {
+        "name": "shares/share_22.png",
+        "url": "dl/course-correction/shares/share_22.png",
+        "size": "437 B"
+      },
+      {
+        "name": "shares/share_23.png",
+        "url": "dl/course-correction/shares/share_23.png",
+        "size": "438 B"
+      },
+      {
+        "name": "shares/share_24.png",
+        "url": "dl/course-correction/shares/share_24.png",
+        "size": "426 B"
+      },
+      {
+        "name": "shares/share_25.png",
+        "url": "dl/course-correction/shares/share_25.png",
+        "size": "440 B"
+      },
+      {
+        "name": "shares/share_26.png",
+        "url": "dl/course-correction/shares/share_26.png",
+        "size": "436 B"
+      },
+      {
+        "name": "shares/share_27.png",
+        "url": "dl/course-correction/shares/share_27.png",
+        "size": "439 B"
+      },
+      {
+        "name": "shares/share_28.png",
+        "url": "dl/course-correction/shares/share_28.png",
+        "size": "441 B"
+      },
+      {
+        "name": "shares/share_29.png",
+        "url": "dl/course-correction/shares/share_29.png",
+        "size": "435 B"
+      },
+      {
+        "name": "shares/share_3.png",
+        "url": "dl/course-correction/shares/share_3.png",
+        "size": "431 B"
+      },
+      {
+        "name": "shares/share_30.png",
+        "url": "dl/course-correction/shares/share_30.png",
+        "size": "432 B"
+      },
+      {
+        "name": "shares/share_31.png",
+        "url": "dl/course-correction/shares/share_31.png",
+        "size": "430 B"
+      },
+      {
+        "name": "shares/share_32.png",
+        "url": "dl/course-correction/shares/share_32.png",
+        "size": "440 B"
+      },
+      {
+        "name": "shares/share_33.png",
+        "url": "dl/course-correction/shares/share_33.png",
+        "size": "435 B"
+      },
+      {
+        "name": "shares/share_34.png",
+        "url": "dl/course-correction/shares/share_34.png",
+        "size": "436 B"
+      },
+      {
+        "name": "shares/share_35.png",
+        "url": "dl/course-correction/shares/share_35.png",
+        "size": "440 B"
+      },
+      {
+        "name": "shares/share_36.png",
+        "url": "dl/course-correction/shares/share_36.png",
+        "size": "441 B"
+      },
+      {
+        "name": "shares/share_37.png",
+        "url": "dl/course-correction/shares/share_37.png",
+        "size": "428 B"
+      },
+      {
+        "name": "shares/share_38.png",
+        "url": "dl/course-correction/shares/share_38.png",
+        "size": "426 B"
+      },
+      {
+        "name": "shares/share_39.png",
+        "url": "dl/course-correction/shares/share_39.png",
+        "size": "434 B"
+      },
+      {
+        "name": "shares/share_4.png",
+        "url": "dl/course-correction/shares/share_4.png",
+        "size": "431 B"
+      },
+      {
+        "name": "shares/share_40.png",
+        "url": "dl/course-correction/shares/share_40.png",
+        "size": "438 B"
+      },
+      {
+        "name": "shares/share_41.png",
+        "url": "dl/course-correction/shares/share_41.png",
+        "size": "428 B"
+      },
+      {
+        "name": "shares/share_42.png",
+        "url": "dl/course-correction/shares/share_42.png",
+        "size": "443 B"
+      },
+      {
+        "name": "shares/share_43.png",
+        "url": "dl/course-correction/shares/share_43.png",
+        "size": "432 B"
+      },
+      {
+        "name": "shares/share_44.png",
+        "url": "dl/course-correction/shares/share_44.png",
+        "size": "437 B"
+      },
+      {
+        "name": "shares/share_45.png",
+        "url": "dl/course-correction/shares/share_45.png",
+        "size": "424 B"
+      },
+      {
+        "name": "shares/share_46.png",
+        "url": "dl/course-correction/shares/share_46.png",
+        "size": "439 B"
+      },
+      {
+        "name": "shares/share_47.png",
+        "url": "dl/course-correction/shares/share_47.png",
+        "size": "430 B"
+      },
+      {
+        "name": "shares/share_48.png",
+        "url": "dl/course-correction/shares/share_48.png",
+        "size": "423 B"
+      },
+      {
+        "name": "shares/share_49.png",
+        "url": "dl/course-correction/shares/share_49.png",
+        "size": "431 B"
+      },
+      {
+        "name": "shares/share_5.png",
+        "url": "dl/course-correction/shares/share_5.png",
+        "size": "432 B"
+      },
+      {
+        "name": "shares/share_50.png",
+        "url": "dl/course-correction/shares/share_50.png",
+        "size": "432 B"
+      },
+      {
+        "name": "shares/share_51.png",
+        "url": "dl/course-correction/shares/share_51.png",
+        "size": "424 B"
+      },
+      {
+        "name": "shares/share_52.png",
+        "url": "dl/course-correction/shares/share_52.png",
+        "size": "432 B"
+      },
+      {
+        "name": "shares/share_53.png",
+        "url": "dl/course-correction/shares/share_53.png",
+        "size": "427 B"
+      },
+      {
+        "name": "shares/share_54.png",
+        "url": "dl/course-correction/shares/share_54.png",
+        "size": "430 B"
+      },
+      {
+        "name": "shares/share_55.png",
+        "url": "dl/course-correction/shares/share_55.png",
+        "size": "441 B"
+      },
+      {
+        "name": "shares/share_56.png",
+        "url": "dl/course-correction/shares/share_56.png",
+        "size": "426 B"
+      },
+      {
+        "name": "shares/share_57.png",
+        "url": "dl/course-correction/shares/share_57.png",
+        "size": "439 B"
+      },
+      {
+        "name": "shares/share_58.png",
+        "url": "dl/course-correction/shares/share_58.png",
+        "size": "435 B"
+      },
+      {
+        "name": "shares/share_59.png",
+        "url": "dl/course-correction/shares/share_59.png",
+        "size": "431 B"
+      },
+      {
+        "name": "shares/share_6.png",
+        "url": "dl/course-correction/shares/share_6.png",
+        "size": "423 B"
+      },
+      {
+        "name": "shares/share_60.png",
+        "url": "dl/course-correction/shares/share_60.png",
+        "size": "431 B"
+      },
+      {
+        "name": "shares/share_61.png",
+        "url": "dl/course-correction/shares/share_61.png",
+        "size": "435 B"
+      },
+      {
+        "name": "shares/share_62.png",
+        "url": "dl/course-correction/shares/share_62.png",
+        "size": "437 B"
+      },
+      {
+        "name": "shares/share_63.png",
+        "url": "dl/course-correction/shares/share_63.png",
+        "size": "433 B"
+      },
+      {
+        "name": "shares/share_7.png",
+        "url": "dl/course-correction/shares/share_7.png",
+        "size": "442 B"
+      },
+      {
+        "name": "shares/share_8.png",
+        "url": "dl/course-correction/shares/share_8.png",
+        "size": "432 B"
+      },
+      {
+        "name": "shares/share_9.png",
+        "url": "dl/course-correction/shares/share_9.png",
+        "size": "435 B"
+      }
+    ],
+    "path": "challenges/cryptography/course-correction"
+  },
+  {
+    "slug": "wavecode-1",
+    "name": "WaveCode 1",
+    "category": "Misc",
+    "difficulty": "easy",
+    "tags": [],
+    "quest": "Quest - WaveCode",
+    "mode": "browser-demo",
+    "demo": "wavecode-1",
+    "service": null,
+    "service_url": null,
+    "description": "Lost in space, your crew has picked up a RazorPowerCo navigation beacon.\nBefore the ship can lock on, you need to identify the strongest frequency\ncomponent in the recorded waveform.\n\nReport its frequency in hertz, rounded to the nearest whole number. Submit\nthat decimal integer inside the standard flag wrapper (lowercase `flag`\nfollowed by braces), with no units, spaces, or leading zeros.",
+    "requirements": [],
+    "artifacts": [
+      {
+        "name": "beacon.csv",
+        "url": "dl/wavecode-1/beacon.csv",
+        "size": "504 kB"
+      }
+    ],
+    "path": "challenges/misc/WaveCode-1"
+  },
+  {
+    "slug": "wavecode-2",
+    "name": "WaveCode 2",
+    "category": "Misc",
+    "difficulty": "medium",
+    "tags": [],
+    "quest": "Quest - WaveCode",
+    "mode": "browser-demo",
+    "demo": "wavecode-2",
+    "service": null,
+    "service_url": null,
+    "description": "We managed to get a lock on the navigation beacon's signal, but it just started transmitting a new tone. The signal appears to use a deprecated data encoding that represents messages as a sum of sine waves. I dug up the encoding specification in `encoding.md`, see if you can decode the new transmission.",
+    "requirements": {
+      "prerequisites": [
+        "WaveCode 1"
+      ],
+      "anonymize": true
+    },
+    "artifacts": [
+      {
+        "name": "beacon.csv",
+        "url": "dl/wavecode-2/beacon.csv",
+        "size": "126 kB"
+      },
+      {
+        "name": "encoding.md",
+        "url": "dl/wavecode-2/encoding.md",
+        "size": "702 B"
+      }
+    ],
+    "path": "challenges/misc/WaveCode-2"
+  },
+  {
+    "slug": "wavecode-3",
+    "name": "WaveCode 3",
+    "category": "Misc",
+    "difficulty": "hard",
+    "tags": [
+      "fft",
+      "dsp",
+      "transient-analysis"
+    ],
+    "quest": "Quest - WaveCode",
+    "mode": "download",
+    "demo": null,
+    "service": null,
+    "service_url": null,
+    "description": "Okay, this is bad. The beacon led us to RPC WAYFARER and she's running on fumes \u2014 life support is on its last few hours and her main computer is toast. The reactor restart authorization was never on paper; RazerPowerCo grew it into a Certus Quartz crystal, and the energy acceptor that used to charge it got fried when the reactor scrammed. The hull-strain logger caught the crystal's last interrogation before everything went dark, so those recordings are all we've got. Thing is, a certus-quartz resonator doesn't ring forever, and nobody aboard knows how to read one. I've gotta go help hand-crank the O2 scrubbers \u2014 can you get the authorization out of the recordings before the batteries give out?",
+    "requirements": {
+      "prerequisites": [
+        "WaveCode 2"
+      ],
+      "anonymize": true
+    },
+    "artifacts": [
+      {
+        "name": "0e4b0ee53f0640ce.wav",
+        "url": "dl/wavecode-3/0e4b0ee53f0640ce.wav",
+        "size": "178 kB"
+      },
+      {
+        "name": "10516b7a7ff9b204.wav",
+        "url": "dl/wavecode-3/10516b7a7ff9b204.wav",
+        "size": "178 kB"
+      },
+      {
+        "name": "crystal-format.md",
+        "url": "dl/wavecode-3/crystal-format.md",
+        "size": "3 kB"
+      },
+      {
+        "name": "d71b1d23309a0b2e.wav",
+        "url": "dl/wavecode-3/d71b1d23309a0b2e.wav",
+        "size": "178 kB"
+      },
+      {
+        "name": "encoding.md",
+        "url": "dl/wavecode-3/encoding.md",
+        "size": "661 B"
+      }
+    ],
+    "path": "challenges/misc/WaveCode-3"
+  },
+  {
+    "slug": "culture-shock-patient-zero",
+    "name": "Culture Shock - Patient Zero",
+    "category": "Misc",
+    "difficulty": "medium",
+    "tags": [],
+    "quest": "Quest - Culture Shock",
+    "mode": "service-http",
+    "demo": null,
+    "service": "culture-shock-patient-zero",
+    "service_url": null,
+    "description": "Our biologists recently discovered a strain of exobacteria living in the core of a large nearby asteroid! The colony seems to grow in a chaotic but predictable manner, almost like it's playing a game of life... While trying to study the exobacterium, an intern was supposed to record the colony's size and shape at each generation. Unfortunately, they fell asleep at their desk overnight and were only able to capture the generation available in `target.txt`. We don't have the resources to perform the experiment again, but the biologists did figure out the rules by which the colony changes between each generation.\n\nAt each new generation, each cell is born, dies, or survives depending on the state of its neighbors in a ring of cells with Chebyshev distance exactly 2, excluding the 8 cells directly adjacent. A new cell is born in an empty grid space if it has exactly 3 live neighbors, and a live cell survives if it has exactly 2 or 3 live neighbors. Live cells with less than 2 or more than 3 neighbors are unable to obtain the resources it needs to survive by under- or overpopulation and dies in the next generation. Cells outside the recorded grid are always dead.\n\nYou need to reconstruct the colony as it looked exactly **3 generations before** the captured snapshot. The biologists have provided a simple web page at `http://<host>:40817` to submit your proposal for the seed state. The proposal will then be simulated for 3 generations to verify that it reaches the target state.",
+    "requirements": [],
+    "artifacts": [
+      {
+        "name": "target.txt",
+        "url": "dl/culture-shock-patient-zero/target.txt",
+        "size": "248 B"
+      }
+    ],
+    "path": "challenges/misc/Culture Shock - Patient Zero"
+  },
+  {
+    "slug": "culture-shock-nowhere-to-grow",
+    "name": "Culture Shock - Nowhere to Grow",
+    "category": "Misc",
+    "difficulty": "medium",
+    "tags": [],
+    "quest": "Quest - Culture Shock",
+    "mode": "service-http",
+    "demo": null,
+    "service": "culture-shock-nowhere-to-grow",
+    "service_url": null,
+    "description": "By analyzing the growth behavior of the seed colony you submitted, the biologists were able to measure the average rate at which it will grow. Unfortunately, simulations using this average rate have shown that the colony will soon grow out of containment! Luckily, the Keeper of Tomorrow is stocked with an emergency supply of a substance called SCP-9516. Experimentation has shown that any organic matter that comes into contact with SCP-9516 will immediately be relocated to an unknown location in the universe. You need to use this substance to prevent the exobacteria colony from breaching containment by removing cells such that no living cells are found in a 2-cell margin from the grid border for 20 generations. We have 16 doses of SCP-9516 on the ship and each dose can only remove 1 cell, so choose carefully... The fate of the ship may be at stake!",
+    "requirements": {
+      "prerequisites": [
+        "Culture Shock - Patient Zero"
+      ],
+      "anonymize": true
+    },
+    "artifacts": [
+      {
+        "name": "colony.txt",
+        "url": "dl/culture-shock-nowhere-to-grow/colony.txt",
+        "size": "1 kB"
+      }
+    ],
+    "path": "challenges/misc/Culture Shock - Nowhere to Grow"
+  },
+  {
+    "slug": "culture-shock-adapt-or-die",
+    "name": "Culture Shock: Adapt or Die",
+    "category": "Misc",
+    "difficulty": "hard",
+    "tags": [],
+    "quest": "Quest - Culture Shock",
+    "mode": "service-http",
+    "demo": null,
+    "service": "culture-shock-adapt-or-die",
+    "service_url": null,
+    "description": "The biologists performed an experiment to test how the exobacterium's environment affects it by exposing a colony to intense radiation. The colony survived, but it seems to have mutated! The colony's growth has strayed from simulation, so its growth rules must have changed.\n\nThe biologists need the growth rule correction published before the next containment cycle. Build a culture on the probe board and ask the ship's imaging rig to run it forward one generation at a time; each observation costs a dose of reagent, and the doses are limited. The archive also holds a handful of cultures whose transitions have been pre-recorded which you can study for free. When you are confident, submit the notation that describes the new growth law \u2014 `B<birth counts>/S<survival counts>` over the same radius-2 ring the earlier survey used.",
+    "requirements": {
+      "prerequisites": [
+        "Culture Shock - Nowhere to Grow"
+      ],
+      "anonymize": true
+    },
+    "artifacts": [
+      {
+        "name": "specimen.txt",
+        "url": "dl/culture-shock-adapt-or-die/specimen.txt",
+        "size": "1 kB"
+      }
+    ],
+    "path": "challenges/misc/Culture Shock - Adapt or Die"
+  }
+]

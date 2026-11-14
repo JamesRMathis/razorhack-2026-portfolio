@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Correction — RazorHack 2026</title>
+<meta name="description" content="Cryptography · hard · RazorHack 2026">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../../index.html">RazorHack&nbsp;2026 <span>challenge portfolio</span></a>
+  <nav>
+    <a href="../../index.html#arcs">Arcs &amp; quests</a>
+    <a href="../../index.html#challenges">All challenges</a>
+  </nav>
+</header>
+
+<main class="challenge">
+  <p class="crumbs"><a href="../../index.html#arcs">Quest - Flight Plan</a> <span>/</span> Course Correction</p>
+  <h1>Course Correction</h1>
+  <ul class="chips">
+    <li class="chip">Cryptography</li>
+    <li class="chip diff-hard">Hard</li>
+    <li class="chip mode-download">Download &amp; solve</li>
+    <li class="chip req">requires prerequisites, anonymize</li>
+  </ul>
+
+  <div class="hook"><p>I need your help again! I sent that flight plan backup to navigation and we&#x27;re on a collision course with the nearest star! Navigation has been trying to override the flight plan but they&#x27;re reporting that the navigation system is refusing the override key! The override key is distributed between the 63 controllers around the ship but it can be reconstructed from the data on any 31 of them. The controllers are reporting that 16 of the shares have been modified and are no longer valid. We need to find the valid shares and reconstruct the override key so we can get back on course! We will collide with the star in 24 hours so get to it!</p>
+<p>The controllers store the shares in a custom graphical format. Engineering has provided the image files for each of the 63 controllers as well as the specification for the format. The specification is in the <code>encoding.md</code> file and the image files are in the <code>shares/</code> directory. They have also provided the modulus for the shares, which is <code>0x8c0cbcbc4f4769ccc6e6f767f426ff71febf667c07aa311582d768f2a5b9ea97</code>. I included a simulation of the navigation console in the <code>navigation_console.py</code> file. The simulation will accept the override key and report whether it is valid or not. You can use this to verify that you have reconstructed the correct override key.</p>
+<p>Navigation also supplied <code>navigation_log.zip</code>, an AES-256 encrypted ZIP archive containing <code>navigation_log.txt</code>. Open it with the exact override key text as the password to read the recovery log. Use an AES ZIP-compatible tool such as 7-Zip; the password is the hexadecimal override key without the flag wrapper.</p>
+<p>The flag is flag{&lt;override_key&gt;}. The override key is a 16-byte hexadecimal string.</p></div>
+
+  
+  <section class="panel">
+    <h2>Files provided</h2>
+    <ul class="downloads"><li><a href="../../dl/course-correction/dist.zip">dist.zip</a><span class="size">29 kB</span></li>
+<li><a href="../../dl/course-correction/encoding.md">encoding.md</a><span class="size">3 kB</span></li>
+<li><a href="../../dl/course-correction/navigation_console.py">navigation_console.py</a><span class="size">1 kB</span></li>
+<li><a href="../../dl/course-correction/navigation_log.zip">navigation_log.zip</a><span class="size">421 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_1.png">shares/share_1.png</a><span class="size">428 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_10.png">shares/share_10.png</a><span class="size">440 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_11.png">shares/share_11.png</a><span class="size">440 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_12.png">shares/share_12.png</a><span class="size">434 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_13.png">shares/share_13.png</a><span class="size">426 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_14.png">shares/share_14.png</a><span class="size">432 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_15.png">shares/share_15.png</a><span class="size">430 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_16.png">shares/share_16.png</a><span class="size">425 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_17.png">shares/share_17.png</a><span class="size">437 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_18.png">shares/share_18.png</a><span class="size">428 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_19.png">shares/share_19.png</a><span class="size">432 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_2.png">shares/share_2.png</a><span class="size">437 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_20.png">shares/share_20.png</a><span class="size">439 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_21.png">shares/share_21.png</a><span class="size">432 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_22.png">shares/share_22.png</a><span class="size">437 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_23.png">shares/share_23.png</a><span class="size">438 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_24.png">shares/share_24.png</a><span class="size">426 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_25.png">shares/share_25.png</a><span class="size">440 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_26.png">shares/share_26.png</a><span class="size">436 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_27.png">shares/share_27.png</a><span class="size">439 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_28.png">shares/share_28.png</a><span class="size">441 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_29.png">shares/share_29.png</a><span class="size">435 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_3.png">shares/share_3.png</a><span class="size">431 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_30.png">shares/share_30.png</a><span class="size">432 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_31.png">shares/share_31.png</a><span class="size">430 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_32.png">shares/share_32.png</a><span class="size">440 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_33.png">shares/share_33.png</a><span class="size">435 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_34.png">shares/share_34.png</a><span class="size">436 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_35.png">shares/share_35.png</a><span class="size">440 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_36.png">shares/share_36.png</a><span class="size">441 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_37.png">shares/share_37.png</a><span class="size">428 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_38.png">shares/share_38.png</a><span class="size">426 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_39.png">shares/share_39.png</a><span class="size">434 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_4.png">shares/share_4.png</a><span class="size">431 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_40.png">shares/share_40.png</a><span class="size">438 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_41.png">shares/share_41.png</a><span class="size">428 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_42.png">shares/share_42.png</a><span class="size">443 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_43.png">shares/share_43.png</a><span class="size">432 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_44.png">shares/share_44.png</a><span class="size">437 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_45.png">shares/share_45.png</a><span class="size">424 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_46.png">shares/share_46.png</a><span class="size">439 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_47.png">shares/share_47.png</a><span class="size">430 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_48.png">shares/share_48.png</a><span class="size">423 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_49.png">shares/share_49.png</a><span class="size">431 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_5.png">shares/share_5.png</a><span class="size">432 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_50.png">shares/share_50.png</a><span class="size">432 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_51.png">shares/share_51.png</a><span class="size">424 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_52.png">shares/share_52.png</a><span class="size">432 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_53.png">shares/share_53.png</a><span class="size">427 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_54.png">shares/share_54.png</a><span class="size">430 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_55.png">shares/share_55.png</a><span class="size">441 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_56.png">shares/share_56.png</a><span class="size">426 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_57.png">shares/share_57.png</a><span class="size">439 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_58.png">shares/share_58.png</a><span class="size">435 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_59.png">shares/share_59.png</a><span class="size">431 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_6.png">shares/share_6.png</a><span class="size">423 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_60.png">shares/share_60.png</a><span class="size">431 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_61.png">shares/share_61.png</a><span class="size">435 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_62.png">shares/share_62.png</a><span class="size">437 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_63.png">shares/share_63.png</a><span class="size">433 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_7.png">shares/share_7.png</a><span class="size">442 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_8.png">shares/share_8.png</a><span class="size">432 B</span></li>
+<li><a href="../../dl/course-correction/shares/share_9.png">shares/share_9.png</a><span class="size">435 B</span></li></ul>
+  </section>
+  
+  
+  
+  
+  <section class="panel">
+    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
+    <details class="writeup">
+      <summary>Show the writeup</summary>
+      <div class="writeup-body"><h2>Course Correction — Solution</h2>
+<h3>Extract the shares</h3>
+<p>Each PNG in <code>dist/shares/</code> is a 16-column RGB record enlarged by a factor of 32</p>
+<p>using nearest-neighbor scaling. Sample one pixel from each 32×32 block and flatten</p>
+<p>the logical pixels in row order, with channels ordered RGB.</p>
+<p>Check the first six bytes are <code>OVRDKY</code>. Read bytes 6–37 as the unsigned big-endian</p>
+<p>share index and bytes 48–79 as the unsigned big-endian share value. Ignore the</p>
+<p>reserved bytes and trailing padding. See <code>dist/encoding.md</code> for the full format.</p>
+<h3>Correct the modified shares</h3>
+<p>There are 63 shares of a polynomial of degree at most 30. The threshold is</p>
+<p>31, allowing correction of 16 unknown modified values because</p>
+<p><code>63 = 31 + 2 × 16</code>.</p>
+<p>Perform all arithmetic modulo:</p>
+<pre class="code">
+0x8c0cbcbc4f4769ccc6e6f767f426ff71febf667c07aa311582d768f2a5b9ea97
+</pre>
+<p>For the extracted pairs <code>(x_i, y_i)</code>, calculate:</p>
+<p>\[</p>
+<p>w_i=\left(\prod_{\ell\ne i}(x_i-x_\ell)\right)^{-1},</p>
+<p>\qquad</p>
+<p>S_j=\sum_i w_i y_i x_i^j,\quad j=0,\ldots,31.</p>
+<p>\]</p>
+<p>Run Berlekamp–Massey on these 32 syndromes to obtain the shortest recurrence</p>
+<p>polynomial <code>C(z)</code>, with constant coefficient one and the convention:</p>
+<p>\[</p>
+<p>S_j+C_1S_{j-1}+\cdots+C_LS_{j-L}=0.</p>
+<p>\]</p>
+<p>A share is modified when <code>C(x_i⁻¹) = 0</code>. Discard those shares, then interpolate</p>
+<p>using any 31 remaining shares. Recover the constant term with:</p>
+<p>\[</p>
+<p>s=f(0)=\sum_{i\in G}y_i</p>
+<p>\prod_{\substack{\ell\in G\\\ell\ne i}}</p>
+<p>\frac{-x_\ell}{x_i-x_\ell}\pmod p.</p>
+<p>\]</p>
+<p>Division means multiplication by a modular inverse. Verify that the interpolated</p>
+<p>polynomial matches every share except the identified modified shares.</p>
+<h3>Use the recovered key</h3>
+<p>Render <code>s</code> as lowercase hexadecimal without a <code>0x</code> prefix. Enter that text into</p>
+<p><code>dist/navigation_console.py</code>. Use the same text as the password to open</p>
+<p><code>dist/navigation_log.zip</code> with an AES ZIP-compatible tool such as 7-Zip, then read</p>
+<p><code>navigation_log.txt</code>.</p>
+<p>Submit the hexadecimal key wrapped as <code>flag{&lt;override_key&gt;}</code>.</p>
+<h3>Reference solver</h3>
+<p>From the repository root, run:</p>
+<pre class="code">
+python3 challenges/cryptography/course-correction/solution/solution.py
+</pre>
+<p>The solver reads <code>dist/shares/</code>, identifies the modified shares, and prints the</p>
+<p>recovered hexadecimal override key. It requires NumPy and Pillow.</p></div>
+    </details>
+  </section>
+
+  <nav class="pager"><a href="../recalculating-make-a-u-turn/">&larr; Recalculating... Make a U-Turn</a></nav>
+</main>
+<script src="../../assets/demos.js"></script>
+<footer class="site-foot">
+  <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
+  Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>
+  <p class="muted">The competition is over, so these instances are published in full: real artifacts and real flags.</p>
+</footer>
+</body>
+</html>

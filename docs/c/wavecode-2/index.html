@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaveCode 2 — RazorHack 2026</title>
+<meta name="description" content="Misc · medium · RazorHack 2026">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../../index.html">RazorHack&nbsp;2026 <span>challenge portfolio</span></a>
+  <nav>
+    <a href="../../index.html#arcs">Arcs &amp; quests</a>
+    <a href="../../index.html#challenges">All challenges</a>
+  </nav>
+</header>
+
+<main class="challenge">
+  <p class="crumbs"><a href="../../index.html#arcs">Quest - WaveCode</a> <span>/</span> WaveCode 2</p>
+  <h1>WaveCode 2</h1>
+  <ul class="chips">
+    <li class="chip">Misc</li>
+    <li class="chip diff-medium">Medium</li>
+    <li class="chip mode-browser-demo">Playable in browser</li>
+    <li class="chip req">requires prerequisites, anonymize</li>
+  </ul>
+
+  <div class="hook"><p>We managed to get a lock on the navigation beacon&#x27;s signal, but it just started transmitting a new tone. The signal appears to use a deprecated data encoding that represents messages as a sum of sine waves. I dug up the encoding specification in <code>encoding.md</code>, see if you can decode the new transmission.</p></div>
+
+  
+  <section class="panel">
+    <h2>Files provided</h2>
+    <ul class="downloads"><li><a href="../../dl/wavecode-2/beacon.csv">beacon.csv</a><span class="size">126 kB</span></li>
+<li><a href="../../dl/wavecode-2/encoding.md">encoding.md</a><span class="size">702 B</span></li></ul>
+  </section>
+  
+  <section class="panel">
+    <h2>Try it in your browser</h2>
+    <p class="panel-note">The real artifact, decoded by JavaScript in this page. Nothing is uploaded and there is no backend.</p>
+    <div class="demo" data-demo="wavecode-2">
+      <script type="application/json" class="demo-config">{"demo": "wavecode-2", "answer": "flag{distress_1e4ffc939df07235}", "artifacts": {"beacon.csv": "../../dl/wavecode-2/beacon.csv", "encoding.md": "../../dl/wavecode-2/encoding.md"}}</script>
+    </div>
+  </section>
+  
+  
+  
+  <section class="panel">
+    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
+    <details class="writeup">
+      <summary>Show the writeup</summary>
+      <div class="writeup-body"><h2>WaveCode 2 — GM writeup</h2>
+<h3>Build and solve</h3>
+<p>Python 3 standard library only. From the challenge directory:</p>
+<pre class="code">
+python3 src/main.py
+python3 solution/solution.py
+</pre>
+<p>The solver accepts an optional CSV path. It reads only that download and uses</p>
+<p>the rules in <code>dist/encoding.md</code>; it does not read source plaintext or metadata.</p>
+<p>It prints the recovered distress packet, including the secret AUTH field.</p>
+<p>Do not paste its output into public logs or a PR description.</p>
+<h3>Intended solution</h3>
+<ul>
+<li>Load timestamps and amplitudes from the CSV. Derive sample rate from spacing.</li>
+<li>Compute the full capture&#x27;s FFT. There is no windowing requirement because</li>
+</ul>
+<p>   every carrier lands on a bin.</p>
+<ul>
+<li>Read slots at 8, 12, 16, ... Hz. Convert each positive-frequency magnitude to</li>
+</ul>
+<p>   amplitude with <code>2*abs(X[k])/N</code>, then multiply by 128 and round to ASCII.</p>
+<ul>
+<li>Decode the first nine symbols and parse the four hexadecimal length digits.</li>
+<li>Decode that many additional symbols. Submit the packet&#x27;s AUTH value.</li>
+</ul>
+<p>The reference script implements an iterative radix-2 FFT without dependencies.</p>
+<p>A successful review must recover the complete source packet byte for byte and</p>
+<p>match AUTH exactly against <code>challenge.yml</code>. Publish only the CSV and encoding</p>
+<p>specification.</p>
+<h3>Story continuation</h3>
+<p>The packet points to a ship on emergency power with life support about to fail.</p>
+<p>The crew needs help reading a printed reactor-restart authorization card after</p>
+<p>its optical reader was destroyed. WaveCode 3 will supply that physical waveform</p>
+<p>and finder patterns; it is a separate challenge, not an extra step for this flag.</p></div>
+    </details>
+  </section>
+
+  <nav class="pager"><a href="../wavecode-1/">&larr; WaveCode 1</a><a href="../wavecode-3/">WaveCode 3 &rarr;</a></nav>
+</main>
+<script src="../../assets/demos.js"></script>
+<footer class="site-foot">
+  <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
+  Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>
+  <p class="muted">The competition is over, so these instances are published in full: real artifacts and real flags.</p>
+</footer>
+</body>
+</html>

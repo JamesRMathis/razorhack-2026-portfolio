@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culture Shock: Adapt or Die — RazorHack 2026</title>
+<meta name="description" content="Misc · hard · RazorHack 2026">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../../index.html">RazorHack&nbsp;2026 <span>challenge portfolio</span></a>
+  <nav>
+    <a href="../../index.html#arcs">Arcs &amp; quests</a>
+    <a href="../../index.html#challenges">All challenges</a>
+  </nav>
+</header>
+
+<main class="challenge">
+  <p class="crumbs"><a href="../../index.html#arcs">Quest - Culture Shock</a> <span>/</span> Culture Shock: Adapt or Die</p>
+  <h1>Culture Shock: Adapt or Die</h1>
+  <ul class="chips">
+    <li class="chip">Misc</li>
+    <li class="chip diff-hard">Hard</li>
+    <li class="chip mode-service-http">Live service</li>
+    <li class="chip req">requires prerequisites, anonymize</li>
+  </ul>
+
+  <div class="hook"><p>The biologists performed an experiment to test how the exobacterium&#x27;s environment affects it by exposing a colony to intense radiation. The colony survived, but it seems to have mutated! The colony&#x27;s growth has strayed from simulation, so its growth rules must have changed.</p>
+<p>The biologists need the growth rule correction published before the next containment cycle. Build a culture on the probe board and ask the ship&#x27;s imaging rig to run it forward one generation at a time; each observation costs a dose of reagent, and the doses are limited. The archive also holds a handful of cultures whose transitions have been pre-recorded which you can study for free. When you are confident, submit the notation that describes the new growth law — <code>B&lt;birth counts&gt;/S&lt;survival counts&gt;</code> over the same radius-2 ring the earlier survey used.</p></div>
+
+  
+  <section class="panel">
+    <h2>Files provided</h2>
+    <ul class="downloads"><li><a href="../../dl/culture-shock-adapt-or-die/specimen.txt">specimen.txt</a><span class="size">1 kB</span></li></ul>
+  </section>
+  
+  
+  <section class="panel">
+    <h2>Live service</h2>
+    <p class="panel-note">Not deployed yet. This repository ships a Render blueprint (<code>render.yaml</code>); after the first deploy put the URL in <code>tools/site_manifest.yml</code> and re-run <code>tools/build_site.py</code>.</p>
+    <pre class="code">cd challenges/misc/Culture Shock - Adapt or Die
+docker compose up --build</pre>
+  </section>
+  
+  
+  <section class="panel">
+    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
+    <details class="writeup">
+      <summary>Show the writeup</summary>
+      <div class="writeup-body"><h2>Solution — Culture Shock: Adapt or Die</h2>
+<p><strong>Flag:</strong> <code>flag{subject_to_change}</code></p>
+<p><strong>Answer:</strong> the growth law is <code>B2/S2345</code> — a dead cell is born when exactly 2 of</p>
+<p>its radius-2 ring neighbours are alive, and a live cell survives with 2, 3, 4 or</p>
+<p>5 live ring neighbours and dies otherwise.</p>
+<h3>Intended solve</h3>
+<p><code>python3 solution/solve.py --url http://localhost:40819</code> (bring the service up</p>
+<p>first with <code>docker compose up -d --build</code>).</p>
+<ul>
+<li><strong>Watch the archive.</strong> <code>GET /clips</code> returns six recorded cultures with one</li>
+</ul>
+<p>   transition each: a lone spore dies, a pair at arm&#x27;s length turns into six</p>
+<p>   cells, a tight trio changes, the textbook &quot;blinker&quot; and &quot;block&quot; do not behave</p>
+<p>   the way B3/S23 says they should, and a 16-cell halo bursts. This is enough to</p>
+<p>   prove the earlier challenges&#x27; law is no longer in force, and not enough to</p>
+<p>   identify the new one: of the 262,144 possible B/S laws, <strong>128</strong> are consistent</p>
+<p>   with the whole gallery (<code>src/make_clips.py</code> proves this and fails the build if</p>
+<p>   that number ever drops to 1).</p>
+<ul>
+<li><strong>Design one cheap experiment.</strong> The probe board is a free-drawn grid and</li>
+</ul>
+<p>   <code>POST /observe?generations=1</code> returns the colony one generation later, with no</p>
+<p>   rule metadata at all. A single board can answer every question at once: place</p>
+<p>   eighteen isolated sites, one for each neighbour count 0–8, half with a dead</p>
+<p>   center and half with a live center. <code>solution/solve.py</code> uses a 7-cell pitch</p>
+<p>   (a 6-cell pitch lets neighbouring sites share ring cells — a classic trap),</p>
+<p>   which puts each center at exactly the count it is meant to test. After one</p>
+<p>   observation the center of each site tells you whether that count births, keeps</p>
+<p>   or kills the cell, so the whole truth table falls out of a single image.</p>
+<ul>
+<li><strong>Read off the law</strong> and cross-check it against the handout: apply it to</li>
+</ul>
+<p>   <code>dist/specimen.txt</code> and compare with the service&#x27;s answer for that board.</p>
+<ul>
+<li><strong>Submit the notation</strong> — <code>B2/S2345</code> — to <code>POST /submit</code>, which returns the</li>
+</ul>
+<p>   flag.</p>
+<p><code>src/ringlife.py</code> (<code>matches_rule</code> / <code>parse_rule</code>) accepts <code>B2/S2345</code>,</p>
+<p><code>b2/s2345</code>, <code>2/2345</code> and <code>B2S2345</code>.</p>
+<h3>Why nothing leaks the law</h3>
+<ul>
+<li><code>src/index.html</code> contains <strong>no simulation code</strong>. There is no neighbour</li>
+</ul>
+<p>  counting, no rule constant, no rule string; the page posts a board and paints</p>
+<p>  the reply. <code>GET /clips</code> frames and <code>POST /observe</code> results are boards only.</p>
+<ul>
+<li><code>ringlife.serialize()</code> and the page&#x27;s <code>serialize()</code> emit <code># culture v3</code> with</li>
+</ul>
+<p>  dimensions and generation — no rule header (the earlier two challenges did put</p>
+<p>  the rule in that header, which is precisely what had to change for this one).</p>
+<ul>
+<li><code>dist/specimen.txt</code> is a plain board with no rule text, and `python3</li>
+</ul>
+<p>  src/make_specimen.py` refuses to write one that mentions a law.</p>
+<ul>
+<li><code>challenge.yml</code> hints describe *method* (spacing, one observation per</li>
+</ul>
+<p>  question), never the counts.</p>
+<h3>Resource limits and their honest weakness</h3>
+<ul>
+<li><code>POST /observe</code> accepts boards up to 1600 cells (40×40) and up to 5</li>
+</ul>
+<p>  generations, on a 5-second worker timeout.</p>
+<ul>
+<li>Each session has 12 doses of reagent; observations <strong>and</strong> law submissions both</li>
+</ul>
+<p>  cost one, and both stop working at zero. The budget is a pacing device, not a</p>
+<p>  security boundary: a script can discard the cookie and start over. That is</p>
+<p>  accepted, because enumerating 262,144 laws through cookie resets is far slower</p>
+<p>  than the two-observation solve above, and <code>/submit</code> deliberately gives no</p>
+<p>  partial credit (it never says which half of the notation was wrong) so a</p>
+<p>  guess carries no information.</p>
+<h3>GM verification</h3>
+<ul>
+<li><code>python3 src/make_clips.py</code> — regenerates <code>src/clips.json</code> and asserts the</li>
+</ul>
+<p>  gallery is (a) consistent with <code>B2/S2345</code>, (b) inconsistent with <code>B3/S23</code>, and</p>
+<p>  (c) not sufficient on its own to identify the law.</p>
+<ul>
+<li><code>python3 src/make_specimen.py</code> — regenerates <code>src/specimen.txt</code> and</li>
+</ul>
+<p>  <code>dist/specimen.txt</code>.</p>
+<ul>
+<li><code>python3 solution/solve.py --url http://localhost:40819</code> — end-to-end solve</li>
+</ul>
+<p>  from <code>dist/specimen.txt</code>, recovering <code>flag{subject_to_change}</code>.</p></div>
+    </details>
+  </section>
+
+  <nav class="pager"><a href="../culture-shock-nowhere-to-grow/">&larr; Culture Shock - Nowhere to Grow</a></nav>
+</main>
+<script src="../../assets/demos.js"></script>
+<footer class="site-foot">
+  <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
+  Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>
+  <p class="muted">The competition is over, so these instances are published in full: real artifacts and real flags.</p>
+</footer>
+</body>
+</html>

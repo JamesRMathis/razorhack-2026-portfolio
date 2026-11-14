@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are We There Yet? — RazorHack 2026</title>
+<meta name="description" content="Cryptography · medium · RazorHack 2026">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../../index.html">RazorHack&nbsp;2026 <span>challenge portfolio</span></a>
+  <nav>
+    <a href="../../index.html#arcs">Arcs &amp; quests</a>
+    <a href="../../index.html#challenges">All challenges</a>
+  </nav>
+</header>
+
+<main class="challenge">
+  <p class="crumbs"><a href="../../index.html#arcs">Quest - Flight Plan</a> <span>/</span> Are We There Yet?</p>
+  <h1>Are We There Yet?</h1>
+  <ul class="chips">
+    <li class="chip">Cryptography</li>
+    <li class="chip diff-medium">Medium</li>
+    <li class="chip mode-physical">In-person / physical</li>
+    
+  </ul>
+
+  <div class="hook"><p>Navigation has reported that the ship is beginning to drift from the expected course. The navigation system takes in a new flight plan each day and loads the instructions into memory. We keep backups of each day&#x27;s flight plan in an encrypted archive in case something goes wrong, but the encryption key is split into multiple shares to prevent a single point of failure. There are 9 total shares but only 5 are required to reconstruct the key. 5 shares are physically located around the ship and the other 4 are distributed in other ship systems and materials.</p>
+<p>The modulus for each share is <code>0xa105db01c4ca6f21c129479c720f425a4b20ec314b326ee6080079cbadcb4b71</code>.</p>
+<p><strong>DISCLAIMER:</strong></p>
+<p>All physical challenge elements are located in publicly accessible competition areas and can be found without damaging, disassembling, moving, or tampering with venue property.</p>
+<p>Do <strong>not</strong>:</p>
+<ul>
+<li>Enter staff-only, locked, restricted, or otherwise off-limits areas.</li>
+<li>Open cabinets, ceiling tiles, wall panels, electrical boxes, equipment, or furniture.</li>
+<li>Move heavy furniture or venue equipment.</li>
+<li>Unplug, disconnect, dismantle, or modify anything.</li>
+<li>Climb on furniture, fixtures, railings, or other structures.</li>
+<li>Remove NFC tags or other challenge props from where they are placed.</li>
+</ul>
+<p>If finding a challenge item would require any of the above, <strong>it is not there</strong>.</p>
+<p>When in doubt, ask a Game Master before interacting with something.</p></div>
+
+  
+  
+  
+  
+  <section class="panel">
+    <h2>In-person challenge</h2>
+    <p>This one was played with physical props at the venue &mdash; shares handed out by
+    game masters, printed share cards and NFC tags. There is no online instance, so the
+    panel below covers the design and the solve.</p>
+  </section>
+  
+  <section class="panel">
+    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
+    <details class="writeup">
+      <summary>Show the writeup</summary>
+      <div class="writeup-body"><h2>Are We There Yet?</h2>
+<p><strong>Category:</strong> Cryptography</p>
+<p><strong>Difficulty:</strong> Medium</p>
+<p><strong>Author:</strong> Lt. Niko Copernicus</p>
+<h3>Description</h3>
+<p>Navigation has reported that the ship is beginning to drift from the expected course. The navigation system takes in a new flight plan each day and loads the instructions into memory. We keep backups of each day&#x27;s flight plan in an encrypted archive in case something goes wrong, but the encryption key is split into multiple shares to prevent a single point of failure. There are 9 total shares but only 5 are required to reconstruct the key. 5 shares are physically located around the ship and the other 4 are distributed in other ship systems and materials.</p>
+<p>The modulus for each share is <code>0xa105db01c4ca6f21c129479c720f425a4b20ec314b326ee6080079cbadcb4b71</code>.</p>
+<p><strong>DISCLAIMER:</strong></p>
+<p>All physical challenge elements are located in publicly accessible competition areas and can be found without damaging, disassembling, moving, or tampering with venue property.</p>
+<p>Do <strong>not</strong>:</p>
+<ul>
+<li>Enter staff-only, locked, restricted, or otherwise off-limits areas.</li>
+<li>Open cabinets, ceiling tiles, wall panels, electrical boxes, equipment, or furniture.</li>
+<li>Move heavy furniture or venue equipment.</li>
+<li>Unplug, disconnect, dismantle, or modify anything.</li>
+<li>Climb on furniture, fixtures, railings, or other structures.</li>
+<li>Remove NFC tags or other challenge props from where they are placed.</li>
+</ul>
+<p>If finding a challenge item would require any of the above, <strong>it is not there</strong>.</p>
+<p>When in doubt, ask a Game Master before interacting with something.</p>
+<h3>Files Provided</h3>
+<p>No files provided. Shares will be distributed among other challenges and around the venue.</p>
+<h3>Flag</h3>
+<p><code>flag{sharing_is_caring}</code></p>
+<h3>Solution</h3>
+<p>The provided data describes a polynomial over the finite field modulo <code>p</code>:</p>
+<pre class="code">
+f(x) = a_0 + a_1*x + ... + a_(t-1)*x^(t-1) mod p
+</pre>
+<p>Each share is a point <code>(x_i, f(x_i))</code>. With at least <code>t</code> distinct shares, recover the constant</p>
+<p>term <code>a_0 = f(0)</code> using Lagrange interpolation:</p>
+<pre class="code">
+f(0) = sum(y_i * product((-x_j) / (x_i - x_j))) mod p
+</pre>
+<p>All division is performed in the finite field, so each denominator is replaced by its modular</p>
+<p>inverse modulo <code>p</code>. The instance has a threshold of five, so any five distinct valid shares are</p>
+<p>enough.</p>
+<p>After interpolation, convert the recovered integer to a big-endian byte string. Decoding those</p>
+<p>bytes as text yields the flag.</p>
+<h3>Solve Script</h3>
+<p>See <code>solution.py</code></p>
+<h3>Techniques / Tags</h3>
+<p><code>cryptography</code></p>
+<h3>Setup / Deployment Notes</h3>
+<p>The shares will be hidden in various other challenges and around the physical premises.</p>
+<ul>
+<li>x = 1</li>
+<li>x = 2 -&gt; Jayden</li>
+<li>x = 3</li>
+<li>x = 4 -&gt; Flyer</li>
+<li>x = 5 -&gt; Website</li>
+<li>x = 6</li>
+<li>x = 7</li>
+<li>x = 8</li>
+<li>x = 9 -&gt; Rowyn</li>
+</ul>
+<p>The generator&#x27;s seeded output does not reproduce the committed values; <code>shares.txt</code> is the source of truth. Regenerate the print artifacts with <code>src/print/make_share_cards.py</code> after editing it.</p>
+<h3>Printed share cards</h3>
+<p><code>src/print/</code> holds the printable NFC cards and tag payloads. By default print <code>share-01.pdf</code>, <code>share-03.pdf</code>, <code>share-06.pdf</code>, <code>share-07.pdf</code>, and <code>share-08.pdf</code> — the five shares with no other listed location. Write each tag from <code>nfc_payloads.txt</code> and mount it behind the dashed circle on the card. <code>src/print/README.md</code> has the full print, tag-writing, and placement procedure. Shares x = 2/4/5/9 are the crew/material handouts and do not get wall cards.</p></div>
+    </details>
+  </section>
+
+  <nav class="pager"><a href="../recalculating-make-a-u-turn/">Recalculating... Make a U-Turn &rarr;</a></nav>
+</main>
+<script src="../../assets/demos.js"></script>
+<footer class="site-foot">
+  <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
+  Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>
+  <p class="muted">The competition is over, so these instances are published in full: real artifacts and real flags.</p>
+</footer>
+</body>
+</html>

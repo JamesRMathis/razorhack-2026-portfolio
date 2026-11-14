@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recalculating... Make a U-Turn — RazorHack 2026</title>
+<meta name="description" content="Cryptography · medium · RazorHack 2026">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../../index.html">RazorHack&nbsp;2026 <span>challenge portfolio</span></a>
+  <nav>
+    <a href="../../index.html#arcs">Arcs &amp; quests</a>
+    <a href="../../index.html#challenges">All challenges</a>
+  </nav>
+</header>
+
+<main class="challenge">
+  <p class="crumbs"><a href="../../index.html#arcs">Quest - Flight Plan</a> <span>/</span> Recalculating... Make a U-Turn</p>
+  <h1>Recalculating... Make a U-Turn</h1>
+  <ul class="chips">
+    <li class="chip">Cryptography</li>
+    <li class="chip diff-medium">Medium</li>
+    <li class="chip mode-browser-demo">Playable in browser</li>
+    <li class="chip req">requires prerequisites, anonymize</li>
+  </ul>
+
+  <div class="hook"><p>*Sigh* Just my luck... it looks like the flight plan backup was corrupted. Based on the archive&#x27;s documentation, flight plan backups are encoded in 8-byte blocks that map to 12-symbol codewords via a Reed-Solomon-style code. Its arithmetic is done over the smallest prime field large enough to represent each symbol. The archive stores enough data to determine which symbols were damaged, but not their original values. Please recover the flight plan quickly, the captain is breathing down my neck!</p></div>
+
+  
+  <section class="panel">
+    <h2>Files provided</h2>
+    <ul class="downloads"><li><a href="../../dl/recalculating-make-a-u-turn/flight_plan.dat">flight_plan.dat</a><span class="size">1 kB</span></li></ul>
+  </section>
+  
+  <section class="panel">
+    <h2>Try it in your browser</h2>
+    <p class="panel-note">The real artifact, decoded by JavaScript in this page. Nothing is uploaded and there is no backend.</p>
+    <div class="demo" data-demo="reed-solomon">
+      <script type="application/json" class="demo-config">{"demo": "reed-solomon", "answer": "flag{reed_between_the_lines}", "artifacts": {"flight_plan.dat": "../../dl/recalculating-make-a-u-turn/flight_plan.dat"}}</script>
+    </div>
+  </section>
+  
+  
+  
+  <section class="panel">
+    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
+    <details class="writeup">
+      <summary>Show the writeup</summary>
+      <div class="writeup-body"><h2>Recalculating... Make a U-Turn — Solution</h2>
+<p><strong>Category:</strong> Cryptography</p>
+<p><strong>Difficulty:</strong> Medium</p>
+<p><strong>Author:</strong> Lt. Niko Copernicus</p>
+<h3>Intended Solution</h3>
+<p>The flight plan uses polynomial evaluation over the finite field GF(257), with erasures.</p>
+<ul>
+<li>Split each artifact line into twelve three-character symbols. Hexadecimal values are field</li>
+</ul>
+<p>   elements; <code>???</code> marks a missing symbol. Keep the original symbol positions.</p>
+<ul>
+<li>Interpret positions 1 through 12 as evaluation coordinates. Each row evaluates a polynomial</li>
+</ul>
+<p>   of degree at most seven modulo 257. The eight coefficients, in ascending degree order, are</p>
+<p>   the character values of an eight-character plaintext block.</p>
+<ul>
+<li>At most four symbols are erased per row, leaving at least eight distinct evaluations.</li>
+</ul>
+<p>   Use Lagrange interpolation modulo 257 to recover the coefficients. Extra</p>
+<p>   surviving evaluations can be used to check the result.</p>
+<ul>
+<li>Convert the coefficients to bytes, concatenate the blocks in order, and remove trailing</li>
+</ul>
+<p>   null padding. The reconstructed flight plan contains the flag.</p>
+<p>Competitors receive only the data file. Recognizing the fixed-width symbols and erasures,</p>
+<p>inferring the field and polynomial representation, and recognizing readable reconstructed</p>
+<p>text are part of the analysis. The reference solver supplies those inferred parameters;</p>
+<p>it does not read the generator, plaintext source, or metadata.</p>
+<h3>Solve Script</h3>
+<ul>
+<li>Run <code>python solution.py</code> from within the <code>solution</code> directory.</li>
+</ul>
+<h3>Known Issues / Notes</h3>
+<ul>
+<li>This format handles marked erasures, not arbitrary symbol errors. Do not introduce unmarked</li>
+</ul>
+<p>  corruption without changing the design and reference solver.</p></div>
+    </details>
+  </section>
+
+  <nav class="pager"><a href="../are-we-there-yet/">&larr; Are We There Yet?</a><a href="../course-correction/">Course Correction &rarr;</a></nav>
+</main>
+<script src="../../assets/demos.js"></script>
+<footer class="site-foot">
+  <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
+  Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>
+  <p class="muted">The competition is over, so these instances are published in full: real artifacts and real flags.</p>
+</footer>
+</body>
+</html>

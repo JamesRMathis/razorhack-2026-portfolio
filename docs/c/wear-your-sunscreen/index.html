@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wear Your Sunscreen — RazorHack 2026</title>
+<meta name="description" content="Cryptography · hard · RazorHack 2026">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../../index.html">RazorHack&nbsp;2026 <span>challenge portfolio</span></a>
+  <nav>
+    <a href="../../index.html#arcs">Arcs &amp; quests</a>
+    <a href="../../index.html#challenges">All challenges</a>
+  </nav>
+</header>
+
+<main class="challenge">
+  <p class="crumbs"><a href="../../index.html#arcs">Arc 3 - The Chaos</a> <span>/</span> Wear Your Sunscreen</p>
+  <h1>Wear Your Sunscreen</h1>
+  <ul class="chips">
+    <li class="chip">Cryptography</li>
+    <li class="chip diff-hard">Hard</li>
+    <li class="chip mode-download">Download &amp; solve</li>
+    <li class="chip tag">zip</li>
+    <li class="chip req">requires prerequisites, anonymize</li>
+  </ul>
+
+  <div class="hook"><p>The error logs are encrypted?? This is not good at all. It looks like the encryption keys stored on the telescope server were corrupted by radiation, so we have no way to decrypt the logs. \*Sigh\* I&#x27;ve gotta run to a meeting, could you please try to recover the keys and decrypt the logs?</p>
+<p>Here&#x27;s a copy of the observation metadata for easy reference:</p>
+<ul>
+<li>Telescope: HST</li>
+<li>Target: NGC 6543</li>
+<li>Instrument: WFPC2</li>
+<li>Filter: F814W</li>
+<li>Exposure Duration: 6.0s</li>
+<li>Processing Status: CALIBRATED FLAT-FIELDED SINGLE EXPOSURE</li>
+</ul></div>
+
+  
+  <section class="panel">
+    <h2>Files provided</h2>
+    <ul class="downloads"><li><a href="../../dl/wear-your-sunscreen/errorLogs.zip">errorLogs.zip</a><span class="size">24.7 MB</span></li></ul>
+  </section>
+  
+  
+  
+  
+  <section class="panel">
+    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
+    <details class="writeup">
+      <summary>Show the writeup</summary>
+      <div class="writeup-body"><h2>Wear Your Sunscreen</h2>
+<p><strong>Author:</strong> Lt. Niko Copernicus</p>
+<p><strong>Category:</strong> Cryptography</p>
+<p><strong>Difficulty:</strong> HARD</p>
+<h3>Description</h3>
+<p>The error logs are encrypted?? This is not good at all. It looks like the encryption keys stored on the telescope server were corrupted by radiation, so we have no way to decrypt the logs. \*Sigh\* I&#x27;ve gotta run to a meeting, could you please try to recover the keys and decrypt the logs?</p>
+<h3>Files Provided</h3>
+<ul>
+<li><code>errorLogs.zip</code> - A zip file containing the encrypted error logs.</li>
+</ul>
+<h3>Flag</h3>
+<p><code>flag{s0l4r_fl4r3}</code></p>
+<h3>Solution</h3>
+<ul>
+<li>The player is given a zip file containing encrypted error logs and is told that the encryption keys stored on the telescope server were corrupted by radiation.</li>
+<li>The player researches zip cracking tools and finds <code>bkcrack</code>, a tool that can recover the keys used to encrypt a zip file if the player has access to some known plaintext.</li>
+<li>The player uses the observation metadata from the site in <code>challenges/cryptography/Ticket-1024</code> to find a copy of the observation file also stored in the zip file on <a href="https://mast.stsci.edu/search/ui/#/hst">MAST</a>.</li>
+<li>The player uses <code>bkcrack</code> to recover the encryption keys using the known plaintext and the encrypted zip file.</li>
+<li>The player uses the recovered keys to decrypt the error logs and finds the flag.</li>
+</ul>
+<h3>Solve Script</h3>
+<p>See <code>solution/solution.sh</code> for a script that automates the solution process.</p>
+<p>Usage: <code>solution/solution.sh &lt;path_to_folder_with_bkcrack_executable&gt;</code></p>
+<h3>Hints</h3>
+<ul>
+<li>50pts: Hubble Space Telescope data is publicly available. Find an archive of HST data.</li>
+<li>100pts: Check MAST&#x27;s HST archive.</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>See <code>src/build.sh</code> for a script that builds the challenge zip file.</li>
+<li>TODO: The zip file must be rebuilt just before CTF start because MAST periodically updates observation data preventing bkcrack from working.</li>
+<li>If the solve script fails, rebuild the zip file to get the latest observation data and try again.</li>
+</ul>
+<h3>Techniques / Tags</h3>
+<p><code>bkcrack</code>, <code>zip</code>, <code>known-plaintext</code></p></div>
+    </details>
+  </section>
+
+  <nav class="pager"><a href="../swarm-key-shuffle/">&larr; Swarm Key Shuffle</a><a href="../singularity-upset/">Singularity Upset &rarr;</a></nav>
+</main>
+<script src="../../assets/demos.js"></script>
+<footer class="site-foot">
+  <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
+  Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>
+  <p class="muted">The competition is over, so these instances are published in full: real artifacts and real flags.</p>
+</footer>
+</body>
+</html>

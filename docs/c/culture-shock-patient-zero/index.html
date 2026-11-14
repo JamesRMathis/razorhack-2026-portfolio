@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Culture Shock - Patient Zero — RazorHack 2026</title>
+<meta name="description" content="Misc · medium · RazorHack 2026">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../../index.html">RazorHack&nbsp;2026 <span>challenge portfolio</span></a>
+  <nav>
+    <a href="../../index.html#arcs">Arcs &amp; quests</a>
+    <a href="../../index.html#challenges">All challenges</a>
+  </nav>
+</header>
+
+<main class="challenge">
+  <p class="crumbs"><a href="../../index.html#arcs">Quest - Culture Shock</a> <span>/</span> Culture Shock - Patient Zero</p>
+  <h1>Culture Shock - Patient Zero</h1>
+  <ul class="chips">
+    <li class="chip">Misc</li>
+    <li class="chip diff-medium">Medium</li>
+    <li class="chip mode-service-http">Live service</li>
+    
+  </ul>
+
+  <div class="hook"><p>Our biologists recently discovered a strain of exobacteria living in the core of a large nearby asteroid! The colony seems to grow in a chaotic but predictable manner, almost like it&#x27;s playing a game of life... While trying to study the exobacterium, an intern was supposed to record the colony&#x27;s size and shape at each generation. Unfortunately, they fell asleep at their desk overnight and were only able to capture the generation available in <code>target.txt</code>. We don&#x27;t have the resources to perform the experiment again, but the biologists did figure out the rules by which the colony changes between each generation.</p>
+<p>At each new generation, each cell is born, dies, or survives depending on the state of its neighbors in a ring of cells with Chebyshev distance exactly 2, excluding the 8 cells directly adjacent. A new cell is born in an empty grid space if it has exactly 3 live neighbors, and a live cell survives if it has exactly 2 or 3 live neighbors. Live cells with less than 2 or more than 3 neighbors are unable to obtain the resources it needs to survive by under- or overpopulation and dies in the next generation. Cells outside the recorded grid are always dead.</p>
+<p>You need to reconstruct the colony as it looked exactly <strong>3 generations before</strong> the captured snapshot. The biologists have provided a simple web page at <code>http://&lt;host&gt;:40817</code> to submit your proposal for the seed state. The proposal will then be simulated for 3 generations to verify that it reaches the target state.</p></div>
+
+  
+  <section class="panel">
+    <h2>Files provided</h2>
+    <ul class="downloads"><li><a href="../../dl/culture-shock-patient-zero/target.txt">target.txt</a><span class="size">248 B</span></li></ul>
+  </section>
+  
+  
+  <section class="panel">
+    <h2>Live service</h2>
+    <p class="panel-note">Not deployed yet. This repository ships a Render blueprint (<code>render.yaml</code>); after the first deploy put the URL in <code>tools/site_manifest.yml</code> and re-run <code>tools/build_site.py</code>.</p>
+    <pre class="code">cd challenges/misc/Culture Shock - Patient Zero
+docker compose up --build</pre>
+  </section>
+  
+  
+  <section class="panel">
+    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
+    <details class="writeup">
+      <summary>Show the writeup</summary>
+      <div class="writeup-body"><h2>Solution — Culture Shock - Patient Zero</h2>
+<p><strong>Flag:</strong> <code>flag{it&#x27;s_alive!!!1!}</code></p>
+<h3>What the challenge is</h3>
+<p>The player is handed <code>target.txt</code>: a <strong>12×12</strong> snapshot of the colony at generation 3. They must</p>
+<p>find a starting board (generation 0) that, when evolved <strong>3 generations</strong> under B3/S23 with a</p>
+<p>*radius-2 neighbor ring*, reproduces that snapshot exactly. Boards are compared on dimensions and</p>
+<p>cells only — the <code>generation:</code> field in a submission is ignored.</p>
+<p>The rule differs from ordinary Life in the neighborhood. A cell&#x27;s neighbors are the 16 cells at</p>
+<p>Chebyshev distance <strong>exactly 2</strong>:</p>
+<pre class="code">
+. . X X X . .        X = neighbor
+. . X . X . .        (the inner 3x3, including the 8 directly
+. X . O . X .         adjacent cells, is NOT counted)
+. . X . X . .
+. . X X X . .
+</pre>
+<p>Cells outside the grid are permanently dead (hard walls, no torus wrapping). This is the single</p>
+<p>most common way to get a &quot;correct-looking&quot; answer that still fails: wrapping the edges changes</p>
+<p>the evolution completely.</p>
+<h3>Solving it</h3>
+<ul>
+<li><strong>Read the rule out of the page.</strong> <code>src/index.html</code> (served at the challenge address) ships</li>
+</ul>
+<p>   the whole engine in plain JavaScript: <code>ringOffsets()</code>, <code>countneighbors()</code>, <code>step()</code>, plus the</p>
+<p>   exported plain-text board format. Nothing is minified or hidden — the difficulty is the</p>
+<p>   reverse problem, not the rule.</p>
+<ul>
+<li><strong>Confirm the target.</strong> <code>GET /target</code> (or <code>dist/target.txt</code>) gives the goal board. The 12×12</li>
+</ul>
+<p>   submission size is enforced, which tells you the board dimensions the seed must have.</p>
+<ul>
+<li><strong>Solve the reverse problem.</strong> Forward evolution is deterministic, so any candidate seed can</li>
+</ul>
+<p>   be checked cheaply. Three practical approaches:</p>
+<ul>
+<li><strong>Unroll and hand it to a SAT/SMT solver (what the reference does).</strong> Give every cell one</li>
+</ul>
+<p>     Boolean per generation. For each cell, sum its 16 radius-2 neighbors and assert the B3/S23</p>
+<p>     rule (<code>next ⇔ neighbors == 3 ∨ (alive ∧ neighbors == 2)</code>); assert that generation 3 equals</p>
+<p>     the target and let the solver find generation 0. Cardinality constraints (<code>PbEq</code> in z3, or a</p>
+<p>     cardinality encoding in PySAT) keep the model exact. On a 12×12 board this solves in a few</p>
+<p>     seconds.</p>
+<ul>
+<li><strong>Local search / hill climbing:</strong> score a candidate by how many cells of its 3rd generation</li>
+</ul>
+<p>     differ from the target, then flip a few cells and keep improvements. The rule is chaotic, so</p>
+<p>     restarts matter more than clever moves. Works for shallow searches but is unreliable here.</p>
+<ul>
+<li><strong>Reverse row search:</strong> a target cell depends on cells two rows/columns away, so you can</li>
+</ul>
+<p>     enumerate candidate rows from the top and prune partial boards that already contradict the</p>
+<p>     target. This is the deterministic alternative to SAT.</p>
+<p>   Because the forward map is many-to-one, many different gen-0 boards reach the same target —</p>
+<p>   you only need one.</p>
+<ul>
+<li><strong>Submit.</strong> POST the board to <code>/submit</code> in the same plain-text format the page exports:</li>
+</ul>
+<pre class="code">
+curl -s -X POST --data-binary @candidate.txt \
+     -H &#x27;Content-Type: text/plain&#x27; http://&lt;host&gt;:40817/submit
+</pre>
+<p>or just draw it in the editor and press <strong>Submit</strong>. A match returns the flag; anything else</p>
+<p>returns the generation-3 population versus the target&#x27;s so you can tell how close you were.</p>
+<h3>Reference solution</h3>
+<p><code>solution/solve.py</code> models the reverse problem directly with <strong>z3</strong>: it unrolls the automaton for</p>
+<p>3 generations over 12×12 Boolean variables, encodes every cell update with pseudo-Boolean</p>
+<p>cardinality constraints, asserts that generation 3 equals <code>dist/target.txt</code>, and lets z3 recover</p>
+<p>generation 0. It reads <strong>only the competitor handout</strong> (<code>dist/target.txt</code>) plus the shared rule</p>
+<p>engine (<code>src/ringlife.py</code>) — never <code>solution/seed.txt</code> or <code>src/target.txt</code> — then verifies the</p>
+<p>seed locally and POSTs it.</p>
+<pre class="code">
+pip install -r solution/requirements.txt   # z3-solver
+python3 solution/solve.py --url http://localhost:40817
+</pre>
+<p>It prints the recovered seed, a local verification line, and the flag.</p>
+<p><code>solution/seed.txt</code> is the <strong>recorded generator seed</strong> (16 live cells), kept so the challenge can</p>
+<p>be rebuilt deterministically. <code>solve.py</code> does not use it and normally finds a *different* valid</p>
+<p>seed (for example 43 live cells) — that is expected, because the forward map is many-to-one.</p>
+<h3>Regenerating the pair</h3>
+<pre class="code">
+python3 src/make_target.py            # deterministic: 12x12, 3 generations, RNG_SEED = 20261106, density 0.1
+cp src/target.txt dist/target.txt     # refresh the competitor handout
+</pre>
+<p><code>make_target.py</code> writes both <code>src/target.txt</code> (the answer key, never shipped) and</p>
+<p><code>solution/seed.txt</code> (the recorded seed). If you change <code>RING_RADIUS</code>, <code>WRAP</code>, the board size, or</p>
+<p><code>GENERATIONS</code>, regenerate — and keep <code>GENERATIONS</code> in sync across <code>src/app.py</code> and</p>
+<p><code>solution/solve.py</code>. Note that 3 generations on a larger board (for example 34×34) would be far harder than 12×12; the board</p>
+<p>was deliberately shrunk so the reverse search stays tractable for competitors.</p></div>
+    </details>
+  </section>
+
+  <nav class="pager"><a href="../culture-shock-nowhere-to-grow/">Culture Shock - Nowhere to Grow &rarr;</a></nav>
+</main>
+<script src="../../assets/demos.js"></script>
+<footer class="site-foot">
+  <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
+  Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>
+  <p class="muted">The competition is over, so these instances are published in full: real artifacts and real flags.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarm Key Shuffle — RazorHack 2026</title>
+<meta name="description" content="Cryptography · hard · RazorHack 2026">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../../index.html">RazorHack&nbsp;2026 <span>challenge portfolio</span></a>
+  <nav>
+    <a href="../../index.html#arcs">Arcs &amp; quests</a>
+    <a href="../../index.html#challenges">All challenges</a>
+  </nav>
+</header>
+
+<main class="challenge">
+  <p class="crumbs"><a href="../../index.html#arcs">Arc 3 - The Chaos</a> <span>/</span> Swarm Key Shuffle</p>
+  <h1>Swarm Key Shuffle</h1>
+  <ul class="chips">
+    <li class="chip">Cryptography</li>
+    <li class="chip diff-hard">Hard</li>
+    <li class="chip mode-service-tcp">Live service (TCP)</li>
+    <li class="chip tag">rsa</li>
+    <li class="chip tag">lattice</li>
+    <li class="chip tag">boneh-durfee</li>
+    <li class="chip tag">live-service</li>
+    <li class="chip req">requires prerequisites, anonymize</li>
+  </ul>
+
+  <div class="hook"><p>The drone cluster went quiet after we cracked that last key. When it came back, it stopped reusing anything. Every handshake hands out a fresh public key and an encrypted clearance token, and the relay drops you if you fumble the token. We&#x27;re tapped into one of their relay nodes, but the trick you used last time doesn&#x27;t work anymore. Get the token back before the swarm rotates.</p>
+<p>See <code>protocol.txt</code> for the key parameters.</p></div>
+
+  
+  <section class="panel">
+    <h2>Files provided</h2>
+    <ul class="downloads"><li><a href="../../dl/swarm-key-shuffle/protocol.txt">protocol.txt</a><span class="size">1 kB</span></li></ul>
+  </section>
+  
+  
+  <section class="panel">
+    <h2>Live service</h2>
+    <p class="panel-note">Not deployed yet. This repository ships a Render blueprint (<code>render.yaml</code>); after the first deploy put the URL in <code>tools/site_manifest.yml</code> and re-run <code>tools/build_site.py</code>.</p><p class="panel-note">This one speaks raw TCP, which Render web services cannot host. Run it locally, or put it behind a TCP-capable host.</p>
+    <pre class="code">cd challenges/cryptography/Swarm-Key-Shuffle
+docker compose up --build</pre>
+  </section>
+  
+  
+  <section class="panel">
+    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
+    <details class="writeup">
+      <summary>Show the writeup</summary>
+      <div class="writeup-body"><h2>Swarm Key Shuffle</h2>
+<p><strong>Author:</strong> Lt. Niko Copernicus</p>
+<p><strong>Category:</strong> Cryptography</p>
+<p><strong>Difficulty:</strong> HARD</p>
+<h3>Description</h3>
+<p>The drone cluster went quiet after we cracked that last key. When it came back, it stopped reusing anything. Every handshake hands out a fresh public key and an encrypted clearance token, and the relay drops you if you fumble the token. We&#x27;re tapped into one of their relay nodes, but the trick you used last time doesn&#x27;t work anymore. Get the token back before the swarm rotates.</p>
+<p>The relay is live. See <code>protocol.txt</code> for the commands and key rules.</p>
+<h3>Files Provided</h3>
+<ul>
+<li><code>protocol.txt</code> - Relay commands, key parameters, and session limits.</li>
+</ul>
+<h3>Flag</h3>
+<p><code>flag{shuffle_off_this_mortal_lattice}</code></p>
+<h3>Solution</h3>
+<ul>
+<li>Connect to the relay and send <code>KEY</code>. The relay returns a 1024-bit <code>N</code>, a large <code>e</code>, an encrypted <code>C</code>, and a session id.</li>
+<li>The relay samples <code>d</code> with <code>0.255 &lt;= log_N(d) &lt;= 0.265</code> (service-side only; the public protocol does not state the bound). This is the same small-<code>d</code> shape as Droning On, but further out.</li>
+<li>Wiener&#x27;s attack only reaches <code>d &lt; N^0.25 / 3</code>, so continued fractions fail.</li>
+<li>Use Boneh–Durfee for <code>d &lt; N^0.292</code>. Build the Herrmann–May lattice for <code>f(x, y) = x(N + 1 + y) + 1</code>, run LLL/BKZ, and take resultants of two short polynomials.</li>
+<li>A root <code>y0 = -(p + q)</code> gives <code>phi(N) = N + 1 + y0</code>, so <code>d = e^-1 mod phi(N)</code>. Verify with <code>pow(2, e*d, N) == 2</code>.</li>
+<li>Decrypt the token: <code>pow(C, d, N)</code> as 16 big-endian bytes.</li>
+<li>Send <code>AUTH &lt;session&gt; &lt;token-hex&gt;</code>. The relay releases the flag.</li>
+</ul>
+<p>Each session uses a fresh key and token, so the attack must run against the live values. Validate an implementation on locally generated keys with known parameters before spending a relay session.</p>
+<h3>Solve Script</h3>
+<p>See <code>solution/solution.py</code> for a script that automates the solution process.</p>
+<p>Usage: <code>solution/solution.py --host &lt;host&gt; --port &lt;port&gt;</code></p>
+<p>Install its dependencies with <code>python3 -m pip install -r solution/requirements.txt</code> (<code>fpylll</code>, <code>cysignals</code>, <code>sympy</code>). The script reads only the relay protocol and prints the flag. Runtime is roughly 20 seconds per key on a laptop.</p>
+<h3>Hints</h3>
+<ul>
+<li>25pts: The key pattern is familiar, but the private exponent must be outside the bounds for Wiener&#x27;s Attack since it doesn&#x27;t work.</li>
+<li>75pts: Boneh-Durfee covers d &lt; N^0.292.</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>See <code>src/main.py</code> for the relay. It generates each session, validates the token, and releases the flag.</li>
+<li><code>docker-compose.yml</code> mounts the GM-only <code>src/flag.txt</code> into the container read-only. The flag is never in <code>dist/</code>.</li>
+<li>No test vector is published; validate the lattice on keys you generate yourself.</li>
+<li>Session limits: sessions expire after 120 s if never used (1800 s once an AUTH is sent), 5 attempts,</li>
+</ul>
+<p>  5 sessions per connection, one <code>KEY</code> every 3 s, a global KEY issuance token bucket (50 burst /</p>
+<p>  20 per second), and a global concurrent-session cap of 10000.</p>
+<ul>
+<li>Limits are deliberately NAT-safe: nothing is keyed on client IP, so participants sharing the campus</li>
+</ul>
+<p>  egress address are unaffected. <code>MAX_TOTAL_SESSIONS</code> is a global pool with a short unused-session TTL</p>
+<p>  instead of a per-IP cap.</p>
+<ul>
+<li>Rebuild and re-solve after changing the delta band or lattice parameters. The reference solver uses <code>m = 5</code>, <code>t = 2</code>, and a <code>delta = 0.27</code> bound.</li>
+</ul>
+<h3>Techniques / Tags</h3>
+<p><code>rsa</code>, <code>lattice</code>, <code>boneh-durfee</code>, <code>lll</code>, <code>fpylll</code>, <code>live-service</code></p></div>
+    </details>
+  </section>
+
+  <nav class="pager"><a href="../droning-on/">&larr; Droning On</a><a href="../wear-your-sunscreen/">Wear Your Sunscreen &rarr;</a></nav>
+</main>
+<script src="../../assets/demos.js"></script>
+<footer class="site-foot">
+  <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
+  Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>
+  <p class="muted">The competition is over, so these instances are published in full: real artifacts and real flags.</p>
+</footer>
+</body>
+</html>

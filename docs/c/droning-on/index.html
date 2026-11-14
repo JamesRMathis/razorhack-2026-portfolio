@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Droning On — RazorHack 2026</title>
+<meta name="description" content="Cryptography · hard · RazorHack 2026">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../../index.html">RazorHack&nbsp;2026 <span>challenge portfolio</span></a>
+  <nav>
+    <a href="../../index.html#arcs">Arcs &amp; quests</a>
+    <a href="../../index.html#challenges">All challenges</a>
+  </nav>
+</header>
+
+<main class="challenge">
+  <p class="crumbs"><a href="../../index.html#arcs">Arc 3 - The Chaos</a> <span>/</span> Droning On</p>
+  <h1>Droning On</h1>
+  <ul class="chips">
+    <li class="chip">Cryptography</li>
+    <li class="chip diff-hard">Hard</li>
+    <li class="chip mode-browser-demo">Playable in browser</li>
+    
+  </ul>
+
+  <div class="hook"><p>There seems to be an enemy drone cluster blockading a planet that has vital resources. Communications intercepted some of the inter-drone messages, but they&#x27;re all encrypted and I can&#x27;t figure out what they&#x27;re using. Take a crack at it for me.</p></div>
+
+  
+  <section class="panel">
+    <h2>Files provided</h2>
+    <ul class="downloads"><li><a href="../../dl/droning-on/encrypted.txt">encrypted.txt</a><span class="size">788 B</span></li></ul>
+  </section>
+  
+  <section class="panel">
+    <h2>Try it in your browser</h2>
+    <p class="panel-note">The real artifact, decoded by JavaScript in this page. Nothing is uploaded and there is no backend.</p>
+    <div class="demo" data-demo="wiener">
+      <script type="application/json" class="demo-config">{"demo": "wiener", "answer": "flag{choose_e_not_d}", "artifacts": {"encrypted.txt": "../../dl/droning-on/encrypted.txt"}}</script>
+    </div>
+  </section>
+  
+  
+  
+  <section class="panel">
+    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
+    <details class="writeup">
+      <summary>Show the writeup</summary>
+      <div class="writeup-body"><h2>Droning On</h2>
+<p><strong>Category:</strong> Cryptography</p>
+<p><strong>Difficulty:</strong> Hard</p>
+<p><strong>Author:</strong> Lt. Niko Copernicus</p>
+<h3>Description (what the competitor will see)</h3>
+<p>There seems to be an enemy drone cluster blockading a planet that has vital resources. Communications intercepted some of the inter-drone messages, but they&#x27;re all encrypted and I can&#x27;t figure out what they&#x27;re using. Take a crack at it for me.</p>
+<h3>Files Provided</h3>
+<ul>
+<li><code>encrypted.txt</code> - The intercepted message and the public key of the drone that sent it</li>
+</ul>
+<h3>Flag</h3>
+<p><code>flag{choose_e_not_d}</code></p>
+<h3>Solution</h3>
+<ul>
+<li>Player realizes this is probably also RSA, but now e is much larger than is standard.</li>
+<li>Player researches large e values and finds that it likely means d is small, allowing Wiener&#x27;s attack to be used.</li>
+<li>Player implements Wiener&#x27;s attack and recovers the private key.</li>
+<li>Player uses the private key to decrypt the message and recover the flag.</li>
+</ul>
+<h3>Notes</h3>
+<p>d = 0x4a7e11f545856dd6fb7ab6eb43170632f259228c056d3c96d81abcefd0ac8365</p>
+<h3>Solve Script</h3>
+<p>See <code>solution/solution.py</code></p>
+<h3>Techniques / Tags</h3>
+<p><code>rsa</code></p></div>
+    </details>
+  </section>
+
+  <nav class="pager"><a href="../swarm-key-shuffle/">Swarm Key Shuffle &rarr;</a></nav>
+</main>
+<script src="../../assets/demos.js"></script>
+<footer class="site-foot">
+  <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
+  Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>
+  <p class="muted">The competition is over, so these instances are published in full: real artifacts and real flags.</p>
+</footer>
+</body>
+</html>

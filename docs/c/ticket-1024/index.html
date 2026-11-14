@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket #1024 — RazorHack 2026</title>
+<meta name="description" content="Cryptography · medium · RazorHack 2026">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../../index.html">RazorHack&nbsp;2026 <span>challenge portfolio</span></a>
+  <nav>
+    <a href="../../index.html#arcs">Arcs &amp; quests</a>
+    <a href="../../index.html#challenges">All challenges</a>
+  </nav>
+</header>
+
+<main class="challenge">
+  <p class="crumbs"><a href="../../index.html#arcs">Arc 1 - The Prologue</a> <span>/</span> Ticket #1024</p>
+  <h1>Ticket #1024</h1>
+  <ul class="chips">
+    <li class="chip">Cryptography</li>
+    <li class="chip diff-medium">Medium</li>
+    <li class="chip mode-service-http">Live service</li>
+    
+  </ul>
+
+  <div class="hook"><p>The on-board telescope is acting up again??? They only call when something breaks! I guess I could pull another all-nighter... actually, could you take this over for me? I have way too much on my plate. I have no idea what went wrong, but you can connect to the telescope&#x27;s control panel (the address in the connection info) and go through the error logs. They&#x27;re only available for admin users but I forgot the credentials... but I&#x27;m sure you&#x27;re smart enough to figure it out.</p></div>
+
+  
+  
+  
+  <section class="panel">
+    <h2>Live service</h2>
+    <p class="panel-note">Not deployed yet. This repository ships a Render blueprint (<code>render.yaml</code>); after the first deploy put the URL in <code>tools/site_manifest.yml</code> and re-run <code>tools/build_site.py</code>.</p>
+    <pre class="code">cd challenges/cryptography/Ticket-1024
+docker compose up --build</pre>
+  </section>
+  
+  
+  <section class="panel">
+    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
+    <details class="writeup">
+      <summary>Show the writeup</summary>
+      <div class="writeup-body"><h2>Ticket #1024</h2>
+<p><strong>Category:</strong> Cryptography</p>
+<p><strong>Difficulty:</strong> Medium</p>
+<p><strong>Author:</strong> Lt. Niko Copernicus</p>
+<h3>Description (what the competitor will see)</h3>
+<p>The on-board telescope is acting up again??? They only call when something breaks! I guess I could pull another all-nighter... actually, could you take this over for me? I have way too much on my plate. I have no idea what went wrong, but you can connect to the telescope&#x27;s <a href="http://localhost:8000">control panel</a> and go through the error logs. The only problem is I forgot the credentials for the admin account... but I&#x27;m sure you&#x27;re smart enough to figure it out.&lt;!--TODO: add actual url--&gt;</p>
+<h3>Files Provided</h3>
+<ul>
+<li>N/A</li>
+</ul>
+<h3>Flag</h3>
+<p><code>flag{ecb_not_for_me}</code></p>
+<h3>Solution</h3>
+<ul>
+<li>Player connects to control panel and sees forms to request access.</li>
+<li>Player receives access cookie. They are then presented with visuals one would expect to see in a viewing session.</li>
+<li>Player views page cookies and sees that the <code>session</code> cookie is a base16-encoded string with <code>.</code> characters delimiting groups of 16, hinting at the block-based encryption.</li>
+<li>Player requests access with a different crew ID. They then view the page cookies again and see that the <code>session</code> cookie has changed, but is still a base16-encoded string with <code>.</code> characters delimiting groups of 16.</li>
+<li>Player looks into block-based encryption and realizes that the <code>session</code> cookie is likely encrypted using DES in ECB mode, which is vulnerable to a cut-and-paste attack.</li>
+<li>Player tests where the block boundary after the crew ID ends is by creating accounts with increasing lengths of any character (e.g., <code>a</code>, <code>aa</code>, <code>aaa</code>, etc.) and observing the resulting <code>session</code> cookie. When the second block stops changing, they have found the block boundary. They find that the block boundary is after 2 characters of the crew ID.</li>
+<li>Player creates a new account starting with 2 random characters and then appends the string <code>&amp;role=admin     </code> to the end of the crew ID. They will have to guess the format of the session string but it is a standard format they will see on tutorial sites. The extra spaces are for padding to the block size. They then log in and view the <code>session</code> cookie, which now has the <code>&amp;role=admin</code> string in it in 2 blocks.</li>
+<li>Player removes the remaining blocks from the <code>session</code> cookie after the <code>&amp;role=admin</code> string, allowing them to log in as the admin user and view the flag. The correct <code>session</code> cookie will be <code>41c80772a821a1bf.1de386aad9beb3bc.31b6b7b132031ac6.99f355f0b23adb80</code>.</li>
+</ul>
+<h3>Solve Script</h3>
+<ul>
+<li>See <code>solution/solution.py</code> for a script that automates the above steps and retrieves the flag.</li>
+</ul>
+<h3>Hints</h3>
+<ul>
+<li>Free: The server uses spaces to pad the crew ID to the block size of the encryption algorithm.</li>
+</ul>
+<h3>Notes</h3>
+<ul>
+<li>The password for the zip file is <code>N15c@D$YT8ASpc@7%0</code></li>
+<li>TODO: The zip file must be rebuilt just before CTF start because MAST periodically updates observation data preventing bkcrack from working. The current observation data used was downloaded 8-3-2026 and is there for testing only</li>
+<li>Zip build command: <code>zip -0 -e errorLogs.zip observation.fits error.log</code> in <code>src/static</code></li>
+</ul>
+<h3>Techniques / Tags</h3>
+<p><code>ecb</code></p></div>
+    </details>
+  </section>
+
+  <nav class="pager"><a href="../../index.html">&larr; All challenges</a></nav>
+</main>
+<script src="../../assets/demos.js"></script>
+<footer class="site-foot">
+  <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
+  Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>
+  <p class="muted">The competition is over, so these instances are published in full: real artifacts and real flags.</p>
+</footer>
+</body>
+</html>

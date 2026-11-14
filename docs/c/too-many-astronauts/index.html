@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Too Many Astronauts in the Station — RazorHack 2026</title>
+<meta name="description" content="Cryptography · hard · RazorHack 2026">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="../../index.html">RazorHack&nbsp;2026 <span>challenge portfolio</span></a>
+  <nav>
+    <a href="../../index.html#arcs">Arcs &amp; quests</a>
+    <a href="../../index.html#challenges">All challenges</a>
+  </nav>
+</header>
+
+<main class="challenge">
+  <p class="crumbs"><a href="../../index.html#arcs">Arc 2 - Buildup</a> <span>/</span> Too Many Astronauts in the Station</p>
+  <h1>Too Many Astronauts in the Station</h1>
+  <ul class="chips">
+    <li class="chip">Cryptography</li>
+    <li class="chip diff-hard">Hard</li>
+    <li class="chip mode-physical">In-person / physical</li>
+    <li class="chip req">requires anonymize</li>
+  </ul>
+
+  <div class="hook"><p>Lt. Copernicus apparently has a message for you, but he wouldn&#x27;t say anything about it. When I tried getting more details, he said &quot;SHHHHH THEYRE LISTENING&quot;. He said that several members of the crew, including him, have a piece of the message and you have to figure out how to put them together. Go talk to these people and see if you can get the message out of them:</p>
+<ul>
+<li>Jebediah Kerman</li>
+<li>Grace</li>
+<li>WALL-D</li>
+<li>Voyager 2</li>
+<li>Tyrian Sol</li>
+<li>Lt. Niko Copernicus</li>
+<li>Lt. Rico Kopernicus (no relation)</li>
+<li>Andy Roid</li>
+<li>Davie Bowman</li>
+</ul></div>
+
+  
+  
+  
+  
+  <section class="panel">
+    <h2>In-person challenge</h2>
+    <p>This one was played with physical props at the venue &mdash; shares handed out by
+    game masters, printed share cards and NFC tags. There is no online instance, so the
+    panel below covers the design and the solve.</p>
+  </section>
+  
+  <section class="panel">
+    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
+    <details class="writeup">
+      <summary>Show the writeup</summary>
+      <div class="writeup-body"><h2>Too Many Astronauts in the Station</h2>
+<p><strong>Category:</strong> Cryptography</p>
+<p><strong>Difficulty:</strong> Hard</p>
+<p><strong>Author:</strong> Lt. Niko Copernicus</p>
+<h3>Competitor experience</h3>
+<p>The competitor-facing story and crew list are in <code>../README.md</code> and <code>../challenge.yml</code>.</p>
+<p>Participants visit the nine listed crew members, played by GMs, to collect nine</p>
+<p>ciphertext/public-key handouts. There are no CTFd downloads and no live service.</p>
+<p>Participants can obtain the full set directly from the GMs; cross-team sharing is</p>
+<p>not required.</p>
+<h3>GM delivery</h3>
+<p>The nine <code>src/&lt;name&gt;.txt</code> files are the participant handouts. Each contains only</p>
+<p><code>C</code>, <code>e</code>, and <code>n</code>. Give each crew member one distinct handout and record the</p>
+<p>crew-character-to-handout assignment before the event. Every team must be able</p>
+<p>to collect the same complete set. The matching files in <code>solution/pub_keys/</code></p>
+<p>are the reference solver&#x27;s copies of those handouts.</p>
+<p>Only distribute the individual handout files. Keep <code>plain.txt</code>, the generator,</p>
+<p><code>publishedFactors.pkl</code>, challenge metadata, and this solution private.</p>
+<h3>Intended solution (GM-only)</h3>
+<ul>
+<li>Collect all nine ciphertexts and their corresponding RSA public keys.</li>
+<li>Observe that all keys use exponent <code>e = 9</code> and encrypt the same unpadded message</li>
+</ul>
+<p>   under different, pairwise-coprime moduli.</p>
+<ul>
+<li>Apply the Chinese Remainder Theorem to recover the message&#x27;s ninth power.</li>
+<li>Take the exact integer ninth root and decode the resulting bytes to recover</li>
+</ul>
+<p>   the message and flag.</p>
+<p>The reference solver prints <code>True</code> when the recovered value is a perfect ninth</p>
+<p>power, then prints the decoded message. The flag must match <code>flags[0]</code> in</p>
+<p><code>../challenge.yml</code> exactly.</p>
+<h2>Solve Script</h2>
+<ul>
+<li>Run <code>python solution.py</code> from within the <code>solution/</code> directory.</li>
+</ul></div>
+    </details>
+  </section>
+
+  <nav class="pager"><a href="../../index.html">&larr; All challenges</a></nav>
+</main>
+<script src="../../assets/demos.js"></script>
+<footer class="site-foot">
+  <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
+  Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>
+  <p class="muted">The competition is over, so these instances are published in full: real artifacts and real flags.</p>
+</footer>
+</body>
+</html>

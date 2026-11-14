@@ -1,0 +1,71 @@
+# Render Blueprint for the RazorHack 2026 showcase fork.
+#
+# Deploy:  Render Dashboard -> New + -> Blueprint -> pick this repository.
+# Render reads this file, builds each Dockerfile and asks for any `sync: false`
+# env var (the flag) the first time.
+#
+# Swarm Key Shuffle is deliberately absent: it is a raw-TCP relay and Render web
+# services only speak HTTP. It has a docker-compose.yml for local play; use a
+# TCP-capable host (fly.io, a small VPS, or a Cloudflare Tunnel) if you want it
+# public. Everything else here is a normal Flask app.
+
+services:
+  - type: web
+    name: razorhack-ticket-1024
+    runtime: docker
+    plan: free            # switch to `starter` to avoid cold starts
+    region: ohio
+    rootDir: challenges/cryptography/Ticket-1024
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: FLAG
+        sync: false       # entered once in the Render dashboard
+      - key: PYTHONUNBUFFERED
+        value: "1"
+
+  - type: web
+    name: razorhack-culture-shock-patient-zero
+    runtime: docker
+    plan: free
+    region: ohio
+    rootDir: challenges/misc/Culture Shock - Patient Zero
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: FLAG
+        sync: false
+      - key: PYTHONUNBUFFERED
+        value: "1"
+
+  - type: web
+    name: razorhack-culture-shock-nowhere-to-grow
+    runtime: docker
+    plan: free
+    region: ohio
+    rootDir: challenges/misc/Culture Shock - Nowhere to Grow
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: FLAG
+        sync: false
+      - key: PYTHONUNBUFFERED
+        value: "1"
+
+  - type: web
+    name: razorhack-culture-shock-adapt-or-die
+    runtime: docker
+    plan: free
+    region: ohio
+    rootDir: challenges/misc/Culture Shock - Adapt or Die
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: FLAG
+        sync: false
+      - key: PYTHONUNBUFFERED
+        value: "1"

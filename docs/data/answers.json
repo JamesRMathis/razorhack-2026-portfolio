@@ -1,0 +1,17 @@
+{
+  "ticket-1024": "flag{ecb_not_for_me}",
+  "too-many-astronauts": "flag{switch_up_ur_plaintext}",
+  "droning-on": "flag{choose_e_not_d}",
+  "swarm-key-shuffle": "flag{shuffle_off_this_mortal_lattice}",
+  "wear-your-sunscreen": "flag{s0l4r_fl4r3}",
+  "singularity-upset": "flag{BRUH}",
+  "are-we-there-yet": "flag{sharing_is_caring}",
+  "recalculating-make-a-u-turn": "flag{reed_between_the_lines}",
+  "course-correction": "flag{73e735e93f3ff5ffcb423148e379ef3f}",
+  "wavecode-1": "flag{1373}",
+  "wavecode-2": "flag{distress_1e4ffc939df07235}",
+  "wavecode-3": "flag{please_sine_here_to_keep_breathing}",
+  "culture-shock-patient-zero": "flag{it's_alive!!!1!}",
+  "culture-shock-nowhere-to-grow": "flag{and_stay_there!}",
+  "culture-shock-adapt-or-die": "flag{subject_to_change}"
+}

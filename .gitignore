@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local scratch
+build/
+*.log
+
+# OS noise
+.DS_Store
