@@ -577,7 +577,7 @@ def build_catalog(cards):
 
     return (
         PAGE_HEAD.format(
-            title="RazorHack 2026 — Lt. Niko Copernicus challenge portfolio",
+            title="RazorHack 2026 — Lt. Niko Copernicus (James Mathis) challenge portfolio",
             description="15 CTF challenges built and run for RazorHack 2026 at the University of Arkansas.",
             root="./",
         )
@@ -585,7 +585,7 @@ def build_catalog(cards):
 <main class="catalog">
   <section class="hero">
     <p class="eyebrow">RazorHack 2026 &middot; University of Arkansas &middot; Nov 6&ndash;8</p>
-    <h1>Lt. Niko Copernicus<br><span>15 CTF challenges</span></h1>
+    <h1>Lt. Niko Copernicus <span class="alias">(James Mathis)</span><br><span>15 CTF challenges</span></h1>
     <p class="lede">
       I wrote, built and game-mastered these challenges for RazorHack 2026 inside the
       <em>Lost in Space / RazerPowerCo</em> story arc. They range from a 7-bit parity puzzle
