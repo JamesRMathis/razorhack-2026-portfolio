@@ -66,9 +66,16 @@ python3 tools/build_site.py
 The generator renders the card preview with poppler's `pdftoppm`
 (`sudo apt install poppler-utils`).
 
-Five challenges have a **real solver in the browser** (Hamming(7,4), GF(257) erasure
-decoding, Wiener's attack, FFT peak finding, sum-of-sines channel decoding) running
-against the actual artifact — no backend involved.
+Five challenges run a **real solver in the browser** (Hamming(7,4), GF(257) erasure
+decoding, Wiener's attack, FFT peak finding, sum-of-sines channel decoding) against the
+actual artifact — no backend involved. Each one prints its working as numbered steps
+(parity syndromes, the Vandermonde system, continued-fraction convergents, the FFT peak
+table, the channel amplitude table) and derives the flag from that run; nothing checks
+input against a stored answer.
+
+`node tools/check_demos.js` re-runs all five solvers against the shipped artifacts in a
+small DOM shim and asserts that they recover the expected flags, that each page renders
+its step list, and that the built pages carry no stored answer.
 
 ## Deploy the live services (Render)
 

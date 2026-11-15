@@ -11,7 +11,7 @@ Inputs
 Outputs
 -------
 ``docs/data/challenges.json``  machine-readable card index
-``docs/data/answers.json``     post-event answer key for the in-browser checkers
+``docs/data/answers.json``     post-event answer key (reference only; the demos compute their own)
 ``docs/dl/<slug>/...``         curated copies of each ``dist/``
 ``docs/c/<slug>/index.html``   one shareable page per challenge
 ``docs/index.html``            the catalog
@@ -267,13 +267,14 @@ def demo_panel(card):
         return ""
     config = {
         "demo": card["demo"],
-        "answer": card.get("answer"),
         "artifacts": {a["name"]: "../../" + a["url"] for a in card["artifacts"]},
     }
     return f"""
   <section class="panel">
     <h2>Try it in your browser</h2>
-    <p class="panel-note">The real artifact, decoded by JavaScript in this page. Nothing is uploaded and there is no backend.</p>
+    <p class="panel-note">The real artifact, solved by JavaScript in this page, with every
+    intermediate value printed as it goes. Nothing is uploaded, there is no backend, and the
+    flag shown at the end is derived from that run — no stored answer is read.</p>
     <div class="demo" data-demo="{esc(card['demo'])}">
       <script type="application/json" class="demo-config">{json.dumps(config)}</script>
     </div>

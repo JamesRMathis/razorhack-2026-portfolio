@@ -2,8 +2,12 @@
  * In-browser solvers for the RazorHack 2026 showcase.
  *
  * Every demo downloads the real artifact from docs/dl/<slug>/ and runs the actual
- * attack in this page. There is no backend and nothing is uploaded. These are the
- * author's own post-event solutions, so the method is not hidden.
+ * attack in this page, printing each intermediate value as it goes. There is no
+ * backend, nothing is uploaded, and no stored answer is consulted: the flag shown
+ * at the end is derived from the computation the page just performed.
+ *
+ * The compute functions (`solve*`) are pure — text in, structured result out — so
+ * the same code the browser renders can be exercised from node.
  */
 (function () {
   "use strict";
@@ -31,40 +35,6 @@
     status.textContent = text;
   }
 
-  function addActions(root, buttons) {
-    const bar = element("div", "demo-actions");
-    for (const spec of buttons) {
-      const button = element("button", "button small", spec.label);
-      button.type = "button";
-      if (spec.onClick) button.addEventListener("click", spec.onClick);
-      bar.appendChild(button);
-    }
-    root.appendChild(bar);
-    return bar;
-  }
-
-  function answerRow(root, answer, onSubmit) {
-    const row = element("div", "demo-answer");
-    const input = element("input");
-    input.type = "text";
-    input.placeholder = "flag{...}";
-    input.setAttribute("aria-label", "Your answer");
-    input.autocomplete = "off";
-    const button = element("button", "button small", "Check");
-    button.type = "button";
-    button.addEventListener("click", function () {
-      const given = input.value.trim().toLowerCase();
-      if (given) onSubmit(given, answer);
-    });
-    input.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") button.click();
-    });
-    row.appendChild(input);
-    row.appendChild(button);
-    root.appendChild(row);
-    return row;
-  }
-
   function loadArtifact(url) {
     return fetch(url, { cache: "no-cache" }).then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status + " for " + url);
@@ -72,8 +42,93 @@
     });
   }
 
+  /* A numbered list of solver steps, rendered before the result. */
+  function stepList(root) {
+    const section = element("section", "demo-work");
+    section.appendChild(element("h3", null, "Solver working"));
+    const list = element("ol", "demo-steps");
+    section.appendChild(list);
+    root.appendChild(section);
+    return list;
+  }
+
+  function step(list, title, preText) {
+    const item = element("li", "demo-step");
+    item.appendChild(element("h4", null, title));
+    if (preText !== undefined) item.appendChild(element("pre", "artifact", preText));
+    list.appendChild(item);
+    return item;
+  }
+
+  function stepTable(item, headers, rows) {
+    const table = element("table");
+    const head = element("tr");
+    for (const header of headers) head.appendChild(element("th", null, header));
+    table.appendChild(head);
+    for (const row of rows) {
+      const tr = element("tr");
+      for (const cell of row) tr.appendChild(element("td", null, String(cell)));
+      table.appendChild(tr);
+    }
+    item.appendChild(table);
+    return table;
+  }
+
+  /* The outcome of the computation, plus a box that checks whatever the visitor
+   * types against *that* value (never against a canned string in the page). */
+  function result(root, flag, status, doneText) {
+    root.appendChild(element("p", "demo-flag", "Recovered flag: " + flag));
+    say(status, "good", doneText || "Solver finished — " + flag);
+
+    const row = element("div", "demo-answer");
+    const input = element("input");
+    input.type = "text";
+    input.placeholder = "type the flag to confirm";
+    input.setAttribute("aria-label", "Confirm the recovered flag");
+    input.autocomplete = "off";
+    const button = element("button", "button small", "Confirm");
+    button.type = "button";
+    const check = function () {
+      const given = input.value.trim().toLowerCase().replace(/\s+/g, "");
+      if (!given) return;
+      if (given === flag.toLowerCase()) {
+        say(status, "good", "Match — " + flag);
+      } else {
+        say(status, "bad", "Not that one. The working above produced a different value.");
+      }
+    };
+    button.addEventListener("click", check);
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") check();
+    });
+    row.appendChild(input);
+    row.appendChild(button);
+    root.appendChild(row);
+  }
+
   /* ------------------------------------------------------------------ *
-   * FFT (iterative radix-2)
+   * Flag extraction / formatting
+   * ------------------------------------------------------------------ */
+
+  const FLAG_RE = /flag\{[^}]*\}/i;
+
+  function flagFromPayload(payload) {
+    const match = payload.match(FLAG_RE);
+    if (match) return match[0];
+    const inner = payload.replace(/\s+/g, " ").trim();
+    return inner ? "flag{" + inner + "}" : "";
+  }
+
+  function shortHex(value, keep) {
+    const digits = value.toString(16);
+    const limit = keep || 16;
+    return digits.length <= limit * 2
+      ? "0x" + digits
+      : "0x" + digits.slice(0, limit) + "…" + digits.slice(-6);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * FFT (iterative radix-2) and CSV parsing
    * ------------------------------------------------------------------ */
 
   function fftMagnitudes(samples) {
@@ -102,12 +157,12 @@
         for (let k = 0; k < half; k++) {
           const a = start + k;
           const b = a + half;
-          const tr = re[b] * curR - im[b] * curI;
-          const ti = re[b] * curI + im[b] * curR;
-          re[b] = re[a] - tr;
-          im[b] = im[a] - ti;
-          re[a] += tr;
-          im[a] += ti;
+          const xr = re[b] * curR - im[b] * curI;
+          const xi = re[b] * curI + im[b] * curR;
+          re[b] = re[a] - xr;
+          im[b] = im[a] - xi;
+          re[a] += xr;
+          im[a] += xi;
           const nextR = curR * wr - curI * wi;
           curI = curR * wi + curI * wr;
           curR = nextR;
@@ -115,9 +170,9 @@
       }
     }
 
-    const mags = new Float64Array(n >> 1);
-    for (let i = 0; i < (n >> 1); i++) mags[i] = Math.hypot(re[i], im[i]);
-    return mags;
+    const out = new Float64Array(n >> 1);
+    for (let i = 0; i < out.length; i++) out[i] = Math.hypot(re[i], im[i]);
+    return out;
   }
 
   function parseCsv(text) {
@@ -135,8 +190,8 @@
       lastTime = time;
       samples.push(value);
     }
-    const step = samples.length > 1 ? (lastTime - firstTime) / (samples.length - 1) : 1;
-    return { samples: samples, sampleRate: 1 / step };
+    const spacing = samples.length > 1 ? (lastTime - firstTime) / (samples.length - 1) : 1;
+    return { samples: samples, sampleRate: 1 / spacing, firstTime: firstTime, lastTime: lastTime };
   }
 
   /* ------------------------------------------------------------------ *
@@ -193,25 +248,6 @@
     return out;
   }
 
-  function wienerAttack(e, n) {
-    for (const candidate of convergents(continuedFractions(e, n))) {
-      const k = candidate.k;
-      const d = candidate.d;
-      if (k === 0n || d === 0n) continue;
-      if ((e * d - 1n) % k !== 0n) continue;
-      const phi = (e * d - 1n) / k;
-      const s = n - phi + 1n;
-      const discriminant = s * s - 4n * n;
-      if (discriminant < 0n) continue;
-      const root = integerSqrt(discriminant);
-      if (root * root !== discriminant) continue;
-      const p = (s + root) / 2n;
-      const q = (s - root) / 2n;
-      if (p * q === n) return { d: d, p: p, q: q };
-    }
-    return null;
-  }
-
   function bigIntToText(value) {
     let hex = value.toString(16);
     if (hex.length % 2) hex = "0" + hex;
@@ -239,18 +275,22 @@
     return ((oldS % FIELD) + FIELD) % FIELD;
   }
 
-  function interpolate(points) {
-    const count = points.length;
-    const matrix = points.map(function (point) {
+  function interpolationMatrix(points) {
+    return points.map(function (point) {
       const row = [];
       let power = 1;
-      for (let i = 0; i < count; i++) {
+      for (let i = 0; i < points.length; i++) {
         row.push(power);
         power = (power * point.x) % FIELD;
       }
       row.push(point.y % FIELD);
       return row;
     });
+  }
+
+  function interpolate(points) {
+    const count = points.length;
+    const matrix = interpolationMatrix(points);
 
     for (let col = 0; col < count; col++) {
       let pivot = -1;
@@ -272,23 +312,6 @@
     return matrix.map(function (row) { return row[count]; });
   }
 
-
-  /* ------------------------------------------------------------------ *
-   * Answer checking shared by every demo
-   * ------------------------------------------------------------------ */
-
-  function reportAnswer(given, expected, status) {
-    const normalise = function (value) {
-      return value.trim().toLowerCase().replace(/\s+/g, "");
-    };
-    if (!expected) return;
-    if (normalise(given) === normalise(expected)) {
-      say(status, "good", "Correct — " + expected);
-    } else {
-      say(status, "bad", "Not the flag for this instance. The output above is the recovered data; wrap the payload in flag{...}.");
-    }
-  }
-
   /* ------------------------------------------------------------------ *
    * Demo: Hamming(7,4) — Singularity Upset
    * ------------------------------------------------------------------ */
@@ -302,45 +325,87 @@
       "1,1,1": -1, "0,1,1": 0, "1,0,1": 1, "0,0,1": 2,
       "1,1,0": 3, "0,1,0": 4, "1,0,0": 5, "0,0,0": 6
     };
-    const index = table[[s1, s2, s3].join(",")];
+    const key = [s1, s2, s3].join(",");
+    const index = table[key];
     const fixed = bits.slice();
     const corrected = index !== undefined && index >= 0;
     if (corrected) fixed[index] ^= 1;
     return {
-      nibble: (fixed[2] << 3) | (fixed[4] << 2) | (fixed[5] << 1) | fixed[6],
-      corrected: corrected
+      bits: bits,
+      syndrome: key,
+      index: index,
+      corrected: corrected,
+      nibble: (fixed[2] << 3) | (fixed[4] << 2) | (fixed[5] << 1) | fixed[6]
+    };
+  }
+
+  function solveHamming(text) {
+    const words = text.split(/\r?\n/)
+      .map(function (line) { return line.trim(); })
+      .filter(function (line) { return /^[01]{7}$/.test(line); });
+    if (!words.length) throw new Error("no 7-bit codewords found");
+
+    const pairs = [];
+    const bytes = [];
+    let repaired = 0;
+    for (let i = 0; i + 1 < words.length; i += 2) {
+      const high = decodeHamming(words[i]);
+      const low = decodeHamming(words[i + 1]);
+      if (high.corrected) repaired++;
+      if (low.corrected) repaired++;
+      const byte = (high.nibble << 4) | low.nibble;
+      bytes.push(byte);
+      pairs.push({ high: high, low: low, byte: byte });
+    }
+
+    const message = new TextDecoder().decode(new Uint8Array(bytes));
+    return {
+      words: words,
+      pairs: pairs,
+      bytes: bytes,
+      repaired: repaired,
+      message: message,
+      flag: flagFromPayload(message)
     };
   }
 
   function runHamming(root, config, status) {
     say(status, "", "Downloading msg.txt…");
     loadArtifact(config.artifacts["msg.txt"]).then(function (text) {
-      const words = text.split(/\r?\n/)
-        .map(function (line) { return line.trim(); })
-        .filter(function (line) { return /^[01]{7}$/.test(line); });
+      const solved = solveHamming(text);
+      const steps = stepList(root);
 
-      if (!words.length) throw new Error("no 7-bit codewords found");
+      step(steps, "1 · Read the codewords",
+        "Each line is one 7-bit Hamming(7,4) word: 4 data bits, 3 parity bits.\n" +
+        "Words in file: " + solved.words.length + "\n\n" +
+        solved.words.slice(0, 4).join("\n"));
 
-      const bytes = [];
-      let repaired = 0;
-      for (let i = 0; i + 1 < words.length; i += 2) {
-        const high = decodeHamming(words[i]);
-        const low = decodeHamming(words[i + 1]);
-        if (high.corrected) repaired++;
-        if (low.corrected) repaired++;
-        bytes.push((high.nibble << 4) | low.nibble);
-      }
+      const item = step(steps, "2 · Check each word's parity syndromes");
+      item.appendChild(element("p", null,
+        "s1, s2 and s3 re-derive the parity checks. A nonzero syndrome names the " +
+        "flipped bit; 0,0,0 means the word was already clean. First six words:"));
+      stepTable(item, ["word", "s1 s2 s3", "flip", "nibble"],
+        solved.pairs.slice(0, 3).flatMap(function (pair) {
+          return [pair.high, pair.low].map(function (word) {
+            return [
+              word.bits.join(""),
+              word.syndrome.replace(/,/g, " "),
+              word.corrected ? "bit " + word.index : "none",
+              word.nibble.toString(2).padStart(4, "0")
+            ];
+          });
+        }));
+      item.appendChild(element("p", "panel-note",
+        solved.pairs.length * 2 + " words checked · " + solved.repaired +
+        " were carrying a flipped bit and were repaired."));
 
-      const message = new TextDecoder().decode(new Uint8Array(bytes));
-      root.appendChild(element("p", "panel-note",
-        words.length + " codewords · " + bytes.length + " bytes · " +
-        repaired + " flipped bits located by the parity syndromes."));
-      root.appendChild(element("pre", "artifact", message));
+      step(steps, "3 · Pack two nibbles per byte",
+        solved.bytes.map(function (value) {
+          return "0x" + value.toString(16).padStart(2, "0");
+        }).join(" ") + "\n\nASCII: " + JSON.stringify(solved.message));
 
-      say(status, "good", "Recovered payload: " + message);
-      answerRow(root, config.answer, function (given, expected) {
-        reportAnswer(given, expected, status);
-      });
+      result(root, solved.flag, status,
+        "Solver finished — the flag is the ASCII text it packed.");
     }).catch(function (error) {
       say(status, "bad", "Could not run the demo: " + error.message);
     });
@@ -350,86 +415,170 @@
    * Demo: GF(257) erasure decoding — Recalculating... Make a U-Turn
    * ------------------------------------------------------------------ */
 
+  function solveReedSolomon(text) {
+    const rows = text.split(/\r?\n/)
+      .map(function (line) { return line.trim(); })
+      .filter(function (line) { return line.length > 0; });
+
+    const blocks = [];
+    let erasures = 0;
+    let message = "";
+
+    for (const row of rows) {
+      const cells = row.match(/\?\?\?|[0-9a-fA-F]{3}/g) || [];
+      if (cells.length !== 12) throw new Error("unexpected codeword width: " + row);
+      const points = [];
+      for (let i = 0; i < cells.length; i++) {
+        if (cells[i] === "???") { erasures++; continue; }
+        points.push({ x: i + 1, y: parseInt(cells[i], 16) });
+      }
+      if (points.length < 8) throw new Error("too many erasures to decode a block");
+      const coefficients = interpolate(points.slice(0, 8));
+      if (!coefficients) throw new Error("singular system — wrong erasure set");
+      blocks.push({ cells: cells, points: points.slice(0, 8), coefficients: coefficients });
+      message += coefficients.map(function (value) {
+        return String.fromCharCode(value);
+      }).join("");
+    }
+
+    return {
+      rows: rows,
+      blocks: blocks,
+      erasures: erasures,
+      printable: message.replace(/\u0000/g, ""),
+      flag: flagFromPayload(message)
+    };
+  }
+
   function runReedSolomon(root, config, status) {
     say(status, "", "Downloading flight_plan.dat…");
     loadArtifact(config.artifacts["flight_plan.dat"]).then(function (text) {
-      const rows = text.split(/\r?\n/)
-        .map(function (line) { return line.trim(); })
-        .filter(function (line) { return line.length > 0; });
+      const solved = solveReedSolomon(text);
+      const steps = stepList(root);
+      const first = solved.blocks[0];
 
-      let erasures = 0;
-      let message = "";
+      step(steps, "1 · Read the damaged codewords",
+        solved.rows[0] + "\n" + solved.rows[1] + "\n\n" +
+        "12 symbols per block, three hex digits each; \"???\" is an erasure.\n" +
+        "Blocks: " + solved.rows.length + " · erasures: " + solved.erasures);
 
-      for (const row of rows) {
-        const cells = row.match(/\?\?\?|[0-9a-fA-F]{3}/g) || [];
-        if (cells.length !== 12) throw new Error("unexpected codeword width: " + row);
-        const points = [];
-        for (let i = 0; i < cells.length; i++) {
-          if (cells[i] === "???") { erasures++; continue; }
-          points.push({ x: i + 1, y: parseInt(cells[i], 16) });
-        }
-        if (points.length < 8) throw new Error("too many erasures to decode a block");
-        const coefficients = interpolate(points.slice(0, 8));
-        if (!coefficients) throw new Error("singular system — wrong erasure set");
-        message += coefficients.map(function (value) {
-          return String.fromCharCode(value);
-        }).join("");
-      }
+      const item = step(steps, "2 · Solve one block in GF(257)");
+      item.appendChild(element("p", null,
+        "The eight surviving symbols give eight points (x, y). A degree-7 " +
+        "polynomial fits them exactly, so build the 8×8 Vandermonde system and " +
+        "eliminate over the prime field 257. Points used from block 1:"));
+      stepTable(item, ["x", "y (dec)", "y (hex)"],
+        first.points.map(function (point) {
+          return [point.x, point.y, "0x" + point.y.toString(16).padStart(3, "0")];
+        }));
 
-      const printable = message.replace(/\u0000+$/g, "");
-      root.appendChild(element("p", "panel-note",
-        rows.length + " blocks · " + erasures + " erasures · decoded with an 8-point " +
-        "Lagrange/Vandermonde system over GF(257)."));
+      step(steps, "3 · Read the coefficients back as ASCII",
+        first.coefficients.map(function (value, index) {
+          const glyph = value >= 32 && value < 127 ? JSON.stringify(String.fromCharCode(value)) : "·";
+          return "a" + index + " = " + String(value).padStart(3, " ") + "  → " + glyph;
+        }).join("\n"));
 
-      const output = element("pre", "artifact", printable.replace(/\u0000/g, ""));
-      root.appendChild(output);
+      step(steps, "4 · Repeat for all " + solved.blocks.length + " blocks", solved.printable);
 
-      say(status, "good", "Recovered flight plan above — it ends in the flag.");
-      answerRow(root, config.answer, function (given, expected) {
-        reportAnswer(given, expected, status);
-      });
+      result(root, solved.flag, status,
+        "Solver finished — the flight plan it rebuilt carries the flag.");
     }).catch(function (error) {
       say(status, "bad", "Could not run the demo: " + error.message);
     });
   }
 
-
   /* ------------------------------------------------------------------ *
    * Demo: RSA with small d — Droning On
    * ------------------------------------------------------------------ */
 
+  function wienerAttack(e, n) {
+    const tried = [];
+    for (const candidate of convergents(continuedFractions(e, n))) {
+      const k = candidate.k;
+      const d = candidate.d;
+      if (k === 0n || d === 0n) { tried.push(null); continue; }
+      if ((e * d - 1n) % k !== 0n) { tried.push(null); continue; }
+      const phi = (e * d - 1n) / k;
+      const s = n - phi + 1n;
+      const discriminant = s * s - 4n * n;
+      if (discriminant < 0n) { tried.push(null); continue; }
+      const root = integerSqrt(discriminant);
+      if (root * root !== discriminant) { tried.push(null); continue; }
+      const p = (s + root) / 2n;
+      const q = (s - root) / 2n;
+      if (p * q !== n) { tried.push(null); continue; }
+      tried.push({ k: k, d: d, p: p, q: q });
+      return { k: k, d: d, p: p, q: q, tried: tried, index: tried.length - 1 };
+    }
+    return null;
+  }
+
+  function solveWiener(text) {
+    const values = {};
+    for (const line of text.split(/\r?\n/)) {
+      const match = line.match(/^\s*([enc])\s*=\s*(0x[0-9a-fA-F]+|\d+)/);
+      if (match) values[match[1]] = BigInt(match[2]);
+    }
+    if (!values.e || !values.n || !values.c) throw new Error("missing e, n or c");
+
+    const attack = wienerAttack(values.e, values.n);
+    if (!attack) throw new Error("Wiener's attack did not converge");
+
+    const terms = continuedFractions(values.e, values.n);
+    const plaintext = bigIntToText(modPow(values.c, attack.d, values.n));
+
+    return {
+      e: values.e,
+      n: values.n,
+      c: values.c,
+      terms: terms,
+      convergents: convergents(terms).slice(0, 6),
+      totalConvergents: convergents(terms).length,
+      attack: attack,
+      plaintext: plaintext,
+      flag: flagFromPayload(plaintext)
+    };
+  }
+
   function runWiener(root, config, status) {
     say(status, "", "Downloading encrypted.txt…");
     loadArtifact(config.artifacts["encrypted.txt"]).then(function (text) {
-      const values = {};
-      for (const line of text.split(/\r?\n/)) {
-        const match = line.match(/^\s*([enc])\s*=\s*(0x[0-9a-fA-F]+|\d+)/);
-        if (match) values[match[1]] = BigInt(match[2]);
-      }
-      if (!values.e || !values.n || !values.c) throw new Error("missing e, n or c");
+      const solved = solveWiener(text);
+      const steps = stepList(root);
 
-      const attack = wienerAttack(values.e, values.n);
-      if (!attack) throw new Error("Wiener's attack did not converge");
+      step(steps, "1 · Read the public key and ciphertext",
+        "e = " + shortHex(solved.e, 8) + "\n" +
+        "n = " + shortHex(solved.n, 8) + "\n" +
+        "c = " + shortHex(solved.c, 8) + "\n\n" +
+        "e and n are " + solved.e.toString(2).length + " bits; the private exponent d is " +
+        solved.attack.d.toString(2).length + " bits, which is what makes this breakable.");
 
-      const plaintext = bigIntToText(modPow(values.c, attack.d, values.n));
+      const item = step(steps, "2 · Expand e/n as a continued fraction");
+      item.appendChild(element("p", null,
+        "Wiener's theorem: when d < n^0.25, d/k appears as a convergent of e/n. " +
+        "The first six convergents (k, d) are:"));
+      stepTable(item, ["#", "k", "d"],
+        solved.convergents.map(function (pair, index) {
+          return [index + 1, shortHex(pair.k, 6), shortHex(pair.d, 6)];
+        }));
 
-      root.appendChild(element("p", "panel-note",
-        "The continued fraction of e/n produced d as a convergent; p and q fall out " +
-        "of the resulting quadratic, and c decrypts with d."));
+      const win = step(steps, "3 · Test each convergent as (k, d)");
+      win.appendChild(element("p", null,
+        "For a candidate (k, d), φ(n) = (ed − 1)/k must be a whole number, and " +
+        "n − φ + 1 with a square discriminant gives p and q. Convergent #" +
+        (solved.attack.index + 1) + " passed that test:"));
+      stepTable(win, ["value", "recovered"], [
+        ["d", shortHex(solved.attack.d, 10)],
+        ["p", shortHex(solved.attack.p, 10)],
+        ["q", shortHex(solved.attack.q, 10)],
+        ["p·q", solved.attack.p * solved.attack.q === solved.n ? "= n ✓" : "≠ n"]
+      ]);
 
-      const table = element("table");
-      table.innerHTML =
-        "<tr><th>value</th><th>recovered</th></tr>" +
-        "<tr><td>d</td><td><code>" + attack.d.toString(16).slice(0, 24) + "…</code></td></tr>" +
-        "<tr><td>p</td><td><code>" + attack.p.toString(16).slice(0, 24) + "…</code></td></tr>" +
-        "<tr><td>q</td><td><code>" + attack.q.toString(16).slice(0, 24) + "…</code></td></tr>";
-      root.appendChild(table);
-      root.appendChild(element("pre", "artifact", plaintext));
+      step(steps, "4 · Decrypt with the recovered d",
+        "m = c^d mod n, then read the bytes as text:\n\n" + solved.plaintext.trim());
 
-      say(status, "good", "Decrypted plaintext shown above.");
-      answerRow(root, config.answer, function (given, expected) {
-        reportAnswer(given, expected, status);
-      });
+      result(root, solved.flag, status,
+        "Solver finished — the decrypted dispatch contains the flag.");
     }).catch(function (error) {
       say(status, "bad", "Could not run the demo: " + error.message);
     });
@@ -482,86 +631,152 @@
     ctx.fillText((sampleRate / 2).toFixed(0) + " Hz", width - 80, height - 4);
   }
 
+  function solveWavecode1(text) {
+    const parsed = parseCsv(text);
+    const magnitudes = fftMagnitudes(parsed.samples);
+    const binHz = parsed.sampleRate / parsed.samples.length;
+
+    const peaks = [];
+    for (let i = 2; i < magnitudes.length; i++) {
+      if (magnitudes[i] > magnitudes[i - 1] && magnitudes[i] >= magnitudes[i + 1]) {
+        peaks.push({ bin: i, hz: i * binHz, magnitude: magnitudes[i] });
+      }
+    }
+    peaks.sort(function (a, b) { return b.magnitude - a.magnitude; });
+    const top = peaks.filter(function (peak) { return peak.magnitude > 1; }).slice(0, 5);
+    const strongest = top[0];
+    const rounded = Math.round(strongest.hz);
+
+    return {
+      parsed: parsed,
+      magnitudes: magnitudes,
+      binHz: binHz,
+      top: top,
+      strongest: strongest,
+      rounded: rounded,
+      flag: "flag{" + rounded + "}"
+    };
+  }
+
   function runWavecode1(root, config, status) {
     say(status, "", "Downloading beacon.csv and running the FFT…");
     loadArtifact(config.artifacts["beacon.csv"]).then(function (text) {
-      const parsed = parseCsv(text);
-      const magnitudes = fftMagnitudes(parsed.samples);
-      const binHz = parsed.sampleRate / parsed.samples.length;
+      const solved = solveWavecode1(text);
+      const steps = stepList(root);
 
-      const peaks = [];
-      for (let i = 2; i < magnitudes.length; i++) {
-        if (magnitudes[i] > magnitudes[i - 1] && magnitudes[i] >= magnitudes[i + 1]) {
-          peaks.push({ bin: i, hz: i * binHz, magnitude: magnitudes[i] });
-        }
-      }
-      peaks.sort(function (a, b) { return b.magnitude - a.magnitude; });
-      const top = peaks.slice(0, 5);
+      step(steps, "1 · Measure the recording",
+        "Samples: " + solved.parsed.samples.length +
+        "\nSample rate: " + solved.parsed.sampleRate.toFixed(3) + " Hz" +
+        "\nDuration: " + (solved.parsed.lastTime - solved.parsed.firstTime).toFixed(6) + " s" +
+        "\nBin width: " + solved.binHz.toFixed(4) + " Hz (sampleRate / sampleCount)" +
+        "\nNyquist: " + (solved.parsed.sampleRate / 2).toFixed(1) + " Hz");
 
       const canvas = element("canvas");
-      root.appendChild(canvas);
-      const strongest = top[0];
-      drawSpectrum(canvas, magnitudes, parsed.sampleRate, {
-        bin: strongest.bin,
-        label: strongest.hz.toFixed(1) + " Hz"
+      const spectrum = step(steps, "2 · Transform to the frequency domain");
+      spectrum.appendChild(element("p", null,
+        "The CSV holds one summed amplitude per timestamp. An iterative radix-2 " +
+        "FFT turns those samples into the spectrum below (square-root vertical " +
+        "scale, so small components stay visible)."));
+      spectrum.appendChild(canvas);
+
+      const item = step(steps, "3 · List the strongest spectral peaks");
+      stepTable(item, ["rank", "bin", "frequency", "magnitude"],
+        solved.top.map(function (peak, index) {
+          return [index + 1, peak.bin, peak.hz.toFixed(2) + " Hz", peak.magnitude.toFixed(1)];
+        }));
+
+      step(steps, "4 · Convert the winner into the submission format",
+        "Strongest peak: bin " + solved.strongest.bin + " → " +
+        solved.strongest.hz.toFixed(3) + " Hz\n" +
+        "Round to the nearest whole number: " + solved.rounded + "\n" +
+        "Wrap it the way the prompt describes: flag{<number>}");
+
+      drawSpectrum(canvas, solved.magnitudes, solved.parsed.sampleRate, {
+        bin: solved.strongest.bin,
+        label: solved.strongest.hz.toFixed(1) + " Hz"
       });
 
-      const table = element("table");
-      table.innerHTML = "<tr><th>rank</th><th>frequency</th><th>magnitude</th></tr>" +
-        top.map(function (peak, index) {
-          return "<tr><td>" + (index + 1) + "</td><td>" + peak.hz.toFixed(2) + " Hz</td><td>" +
-            peak.magnitude.toFixed(1) + "</td></tr>";
-        }).join("");
-      root.appendChild(table);
-
-      say(status, "good", "Strongest component: " + strongest.hz.toFixed(2) +
-        " Hz - round it to the nearest whole number.");
-      answerRow(root, config.answer, function (given, expected) {
-        reportAnswer(given, expected, status);
-      });
+      result(root, solved.flag, status,
+        "Solver finished — the peak frequency, rounded, is the flag.");
     }).catch(function (error) {
       say(status, "bad", "Could not run the demo: " + error.message);
     });
   }
 
-
   /* ------------------------------------------------------------------ *
    * Demo: sum-of-sines channel decoding — WaveCode 2
    * ------------------------------------------------------------------ */
 
+  function solveWavecode2(text) {
+    const parsed = parseCsv(text);
+    const magnitudes = fftMagnitudes(parsed.samples);
+    const binHz = parsed.sampleRate / parsed.samples.length;
+    const count = parsed.samples.length;
+
+    const channels = [];
+    for (let index = 0; index < 512; index++) {
+      const hz = 8 + 4 * index;
+      if (hz >= parsed.sampleRate / 2) break;
+      const bin = Math.round(hz / binHz);
+      const magnitude = magnitudes[bin] || 0;
+      const symbol = Math.round((magnitude * 2 / count) * 128);
+      channels.push({ index: index, hz: hz, bin: bin, magnitude: magnitude, symbol: symbol });
+    }
+
+    let used = channels.length;
+    while (used > 0 && channels[used - 1].symbol === 0) used--;
+    const frame = String.fromCharCode.apply(null, channels.slice(0, used).map(function (channel) {
+      return channel.symbol;
+    }));
+
+    return {
+      parsed: parsed,
+      magnitudes: magnitudes,
+      binHz: binHz,
+      channels: channels.slice(0, used),
+      frame: frame,
+      flag: flagFromPayload(frame)
+    };
+  }
+
   function runWavecode2(root, config, status) {
     say(status, "", "Downloading beacon.csv and reading the channel amplitudes…");
     loadArtifact(config.artifacts["beacon.csv"]).then(function (text) {
-      const parsed = parseCsv(text);
-      const magnitudes = fftMagnitudes(parsed.samples);
-      const binHz = parsed.sampleRate / parsed.samples.length;
-      const count = parsed.samples.length;
-
-      const symbols = [];
-      for (let channel = 0; channel < 512; channel++) {
-        const frequency = 8 + 4 * channel;
-        if (frequency >= parsed.sampleRate / 2) break;
-        const bin = Math.round(frequency / binHz);
-        const magnitude = magnitudes[bin] || 0;
-        symbols.push(Math.round((magnitude * 2 / count) * 128));
-      }
-
-      let end = symbols.length;
-      while (end > 0 && symbols[end - 1] === 0) end--;
-      const frame = String.fromCharCode.apply(null, symbols.slice(0, end));
-
+      const solved = solveWavecode2(text);
+      const steps = stepList(root);
       const canvas = element("canvas");
-      root.appendChild(canvas);
-      drawSpectrum(canvas, magnitudes, parsed.sampleRate, null);
 
-      root.appendChild(element("p", "panel-note",
-        "Each 4 Hz channel starting at 8 Hz carries one ASCII symbol in its amplitude."));
-      root.appendChild(element("pre", "artifact", frame));
+      const spectrum = step(steps, "1 · Measure the recording, then transform it");
+      spectrum.appendChild(element("p", null,
+        "Samples: " + solved.parsed.samples.length +
+        " · sample rate: " + solved.parsed.sampleRate.toFixed(1) + " Hz" +
+        " · bin width: " + solved.binHz.toFixed(4) + " Hz. " +
+        "Instead of one peak, this beacon carries a symbol in the amplitude of " +
+        "every 4 Hz channel starting at 8 Hz."));
+      spectrum.appendChild(canvas);
 
-      say(status, "good", "Decoded frame: " + frame);
-      answerRow(root, config.answer, function (given, expected) {
-        reportAnswer(given, expected, status);
-      });
+      const item = step(steps, "2 · Read one ASCII symbol per channel");
+      stepTable(item, ["channel", "frequency", "bin", "|X|", "symbol"],
+        solved.channels.slice(0, 12).map(function (channel) {
+          return [
+            channel.index,
+            channel.hz + " Hz",
+            channel.bin,
+            channel.magnitude.toFixed(2),
+            channel.symbol + (channel.symbol >= 32 && channel.symbol < 127
+              ? " (" + String.fromCharCode(channel.symbol) + ")" : "")
+          ];
+        }));
+      item.appendChild(element("p", "panel-note",
+        "Showing the first 12 of " + solved.channels.length + " channels. " +
+        "The amplitude is scaled by 2/N × 128, which maps it onto a byte."));
+
+      step(steps, "3 · Concatenate the symbols into a frame", solved.frame);
+
+      drawSpectrum(canvas, solved.magnitudes, solved.parsed.sampleRate, null);
+
+      result(root, solved.flag, status,
+        "Solver finished — the frame it decoded ends with the flag.");
     }).catch(function (error) {
       say(status, "bad", "Could not run the demo: " + error.message);
     });
@@ -571,7 +786,7 @@
    * Dispatcher
    * ------------------------------------------------------------------ */
 
-  // Exported so the solvers can be unit-tested in node (see tools/verify_site.py).
+  // Exported so the solvers can be unit-tested in node.
   const solvers = {
     fftMagnitudes: fftMagnitudes,
     parseCsv: parseCsv,
@@ -583,7 +798,14 @@
     convergents: convergents,
     modInverse: modInverse,
     interpolate: interpolate,
-    decodeHamming: decodeHamming
+    interpolationMatrix: interpolationMatrix,
+    decodeHamming: decodeHamming,
+    flagFromPayload: flagFromPayload,
+    solveHamming: solveHamming,
+    solveReedSolomon: solveReedSolomon,
+    solveWiener: solveWiener,
+    solveWavecode1: solveWavecode1,
+    solveWavecode2: solveWavecode2
   };
   if (typeof module !== "undefined" && module.exports) module.exports = solvers;
   if (typeof window !== "undefined") window.CTFSolvers = solvers;
@@ -615,4 +837,3 @@
     runner(root, config, status);
   }
 })();
-

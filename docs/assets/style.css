@@ -226,7 +226,43 @@ pre.code { max-height: none; }
   width: 100%; height: auto; background: #070b16;
   border: 1px solid var(--line); border-radius: 10px;
 }
+/* ---------- demos: solver working ---------- */
+
+.demo-work { margin: 0.4rem 0 0; }
+.demo-work h3 {
+  margin: 0 0 0.7rem; font-size: 0.8rem; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--muted); font-weight: 600;
+}
+.demo-steps {
+  list-style: none; counter-reset: demo-step; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 0.75rem;
+}
+.demo-step {
+  position: relative; padding: 0.75rem 0.9rem 0.85rem 2.9rem;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px;
+}
+.demo-step::before {
+  counter-increment: demo-step; content: counter(demo-step);
+  position: absolute; left: 0.8rem; top: 0.72rem;
+  width: 1.5rem; height: 1.5rem; line-height: 1.5rem; text-align: center;
+  border-radius: 50%; background: #12312f; border: 1px solid #2f6f68;
+  color: var(--accent); font: 700 0.78rem/1.5rem ui-monospace, monospace;
+}
+.demo-step h4 { margin: 0 0 0.5rem; font-size: 0.92rem; }
+.demo-step p { margin: 0 0 0.6rem; font-size: 0.88rem; color: var(--muted); }
+.demo-step p:last-child { margin-bottom: 0; }
+.demo-step pre.artifact { margin: 0; }
+.demo-step table { margin: 0.2rem 0; }
+.demo-step table + p { margin-top: 0.6rem; }
+.demo-step canvas { margin-top: 0.2rem; }
+.demo-flag {
+  margin: 1rem 0 0.7rem; padding: 0.7rem 0.9rem;
+  background: #0b2a26; border: 1px solid #2f6f68; border-radius: 10px;
+  color: var(--accent); font-weight: 600; font-size: 0.95rem;
+}
+
 .demo-answer { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+
 .demo-answer input {
   flex: 1 1 18rem; background: var(--bg-soft); border: 1px solid var(--line);
   border-radius: 8px; color: var(--text); padding: 0.5rem 0.7rem;

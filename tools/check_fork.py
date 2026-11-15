@@ -18,6 +18,8 @@ Exit code is non-zero if anything fails, so it can run in CI.
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -107,6 +109,19 @@ def main() -> int:
     ]
     if extra:
         notes.append(f"challenge folders not listed in the manifest: {', '.join(sorted(extra))}")
+
+    # The in-browser solvers have their own harness; run it when node is around.
+    if shutil.which("node"):
+        demo_check = subprocess.run(
+            ["node", str(ROOT / "tools" / "check_demos.js")],
+            capture_output=True, text=True,
+        )
+        if demo_check.returncode != 0:
+            fail("tools/check_demos.js reported a problem:\n" + demo_check.stdout.strip())
+        else:
+            notes.append("in-browser solvers verified with tools/check_demos.js")
+    else:
+        notes.append("node not found — skipped tools/check_demos.js")
 
     for note in notes:
         print(f"note: {note}")
