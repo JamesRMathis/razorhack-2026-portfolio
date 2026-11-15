@@ -13,7 +13,7 @@ the competitors are not told what it is now. They can:
 There is no simulation code in the browser: this module is the only thing that
 knows the law, and the law never appears in any response.
 
-    FLAG=flag{...} python3 src/app.py
+    FLAG=flag{subject_to_change} python3 src/app.py
 
 Simulations run on a worker thread so a pathological board can be timed out
 instead of blocking the request handler.

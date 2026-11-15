@@ -4,7 +4,7 @@ The player submits a board state; the service evolves it 3 generations under
 B3/S23 with the radius-2 neighbor ring and returns the flag if the result is
 exactly the target board.
 
-    FLAG=flag{...} python3 src/app.py
+    FLAG="flag{it's_alive!!!1!}" python3 src/app.py
 
 The simulation runs on a worker thread so a pathological board can be timed out
 instead of blocking the request handler.

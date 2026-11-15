@@ -6,7 +6,7 @@
 
 ## Description (what the competitor will see)
 
-The on-board telescope is acting up again??? They only call when something breaks! I guess I could pull another all-nighter... actually, could you take this over for me? I have way too much on my plate. I have no idea what went wrong, but you can connect to the telescope's [control panel](http://localhost:8000) and go through the error logs. The only problem is I forgot the credentials for the admin account... but I'm sure you're smart enough to figure it out.<!--TODO: add actual url-->
+The on-board telescope is acting up again??? They only call when something breaks! I guess I could pull another all-nighter... actually, could you take this over for me? I have way too much on my plate. I have no idea what went wrong, but you can connect to the telescope's [control panel](https://razorhack-ticket-1024.onrender.com) and go through the error logs. The only problem is I forgot the credentials for the admin account... but I'm sure you're smart enough to figure it out.
 
 ## Files Provided
 
@@ -38,7 +38,7 @@ The on-board telescope is acting up again??? They only call when something break
 ## Notes
 
 - The password for the zip file is `N15c@D$YT8ASpc@7%0`
-- TODO: The zip file must be rebuilt just before CTF start because MAST periodically updates observation data preventing bkcrack from working. The current observation data used was downloaded 8-3-2026 and is there for testing only
+- The zip was rebuilt just before CTF start so it carried the MAST observation data published as of 2026-11-06; MAST keeps adding observations, so rebuilding later changes the known-plaintext bytes. The 8-3-2026 data shipped in `dist/` is the verified set.
 - Zip build command: `zip -0 -e errorLogs.zip observation.fits error.log` in `src/static`
 
 ## Techniques / Tags

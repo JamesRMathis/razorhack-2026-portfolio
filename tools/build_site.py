@@ -303,7 +303,7 @@ def service_panel(card):
         snippet = (
             f"cd challenges/{relative}\n"
             "fly launch --copy-config --no-deploy\n"
-            "fly secrets set FLAG='flag{...}'\n"
+            f"fly secrets set FLAG='{card.get('answer') or 'flag{...}'}'\n"
             "fly ips allocate-v4        # raw nc needs a dedicated IPv4 (~$2/mo)\n"
             "fly deploy\n"
             f"# players: nc {app_name}.fly.dev 31337\n"

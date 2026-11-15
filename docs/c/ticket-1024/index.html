@@ -49,7 +49,7 @@ docker compose up --build</pre>
 <p><strong>Difficulty:</strong> Medium</p>
 <p><strong>Author:</strong> Lt. Niko Copernicus</p>
 <h3>Description (what the competitor will see)</h3>
-<p>The on-board telescope is acting up again??? They only call when something breaks! I guess I could pull another all-nighter... actually, could you take this over for me? I have way too much on my plate. I have no idea what went wrong, but you can connect to the telescope&#x27;s <a href="http://localhost:8000">control panel</a> and go through the error logs. The only problem is I forgot the credentials for the admin account... but I&#x27;m sure you&#x27;re smart enough to figure it out.&lt;!--TODO: add actual url--&gt;</p>
+<p>The on-board telescope is acting up again??? They only call when something breaks! I guess I could pull another all-nighter... actually, could you take this over for me? I have way too much on my plate. I have no idea what went wrong, but you can connect to the telescope&#x27;s <a href="https://razorhack-ticket-1024.onrender.com">control panel</a> and go through the error logs. The only problem is I forgot the credentials for the admin account... but I&#x27;m sure you&#x27;re smart enough to figure it out.</p>
 <h3>Files Provided</h3>
 <ul>
 <li>N/A</li>
@@ -78,7 +78,7 @@ docker compose up --build</pre>
 <h3>Notes</h3>
 <ul>
 <li>The password for the zip file is <code>N15c@D$YT8ASpc@7%0</code></li>
-<li>TODO: The zip file must be rebuilt just before CTF start because MAST periodically updates observation data preventing bkcrack from working. The current observation data used was downloaded 8-3-2026 and is there for testing only</li>
+<li>The zip was rebuilt just before CTF start so it carried the MAST observation data published as of 2026-11-06; MAST keeps adding observations, so rebuilding later changes the known-plaintext bytes. The 8-3-2026 data shipped in <code>dist/</code> is the verified set.</li>
 <li>Zip build command: <code>zip -0 -e errorLogs.zip observation.fits error.log</code> in <code>src/static</code></li>
 </ul>
 <h3>Techniques / Tags</h3>

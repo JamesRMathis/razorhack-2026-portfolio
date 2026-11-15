@@ -2,7 +2,7 @@
 
 The player starts from the colony in dist/colony.txt and submits a board with at most REMOVAL_LIMIT live cells removed (no cells may be added). The service evolves the submission for CONTAINMENT_GENERATIONS generations under B3/S23 with the radius-2 neighbor ring. If no generation has a live cell in the 2-cell exclusion border, it returns the flag.
 
-    FLAG=flag{...} python3 src/app.py
+    FLAG=flag{and_stay_there!} python3 src/app.py
 
 The simulation runs on a worker thread so a pathological board can be timed out instead of blocking the request handler.
 """

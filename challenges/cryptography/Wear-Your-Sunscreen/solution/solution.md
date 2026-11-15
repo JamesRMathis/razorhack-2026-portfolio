@@ -37,7 +37,7 @@ Usage: `solution/solution.sh <path_to_folder_with_bkcrack_executable>`
 ## Notes
 
 - See `src/build.sh` for a script that builds the challenge zip file.
-- TODO: The zip file must be rebuilt just before CTF start because MAST periodically updates observation data preventing bkcrack from working.
+- The zip was rebuilt just before CTF start, because MAST periodically adds observation data and that would change the known-plaintext bytes.
 - If the solve script fails, rebuild the zip file to get the latest observation data and try again.
 
 ## Techniques / Tags

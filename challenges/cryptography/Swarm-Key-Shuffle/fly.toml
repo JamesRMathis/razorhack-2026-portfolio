@@ -2,7 +2,7 @@
 #
 #   cd "challenges/cryptography/Swarm-Key-Shuffle"
 #   fly launch --copy-config --no-deploy
-#   fly secrets set FLAG='flag{...}'
+#   fly secrets set FLAG='flag{shuffle_off_this_mortal_lattice}'
 #   fly ips allocate-v4          # raw TCP needs a dedicated IPv4 (see below)
 #   fly deploy
 #

@@ -30,7 +30,7 @@ The site is already generated and committed under `docs/`.
    * Source: *Deploy from a branch*
    * Branch: `main`, folder: **`/docs`**
 3. Wait for the Pages build; the site is served at
-   `https://<user>.github.io/<repo>/`.
+   `https://jamesrmathis.github.io/razorhack-2026-portfolio/`.
 
 `docs/.nojekyll` is included so no Jekyll processing is needed — the folder is plain
 HTML/CSS/JS.
@@ -96,7 +96,7 @@ PaaS that hands you an arbitrary TCP port.
 cd "challenges/cryptography/Swarm-Key-Shuffle"
 fly auth login                            # once per machine
 fly launch --copy-config --no-deploy     # uses the committed fly.toml
-fly secrets set FLAG='flag{...}'          # never commit the flag to fly.toml
+fly secrets set FLAG='flag{shuffle_off_this_mortal_lattice}'   # never commit the flag to fly.toml
 fly ips allocate-v4                       # raw `nc` needs a dedicated IPv4
 fly deploy
 
