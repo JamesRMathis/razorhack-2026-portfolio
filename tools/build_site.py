@@ -423,8 +423,6 @@ def card_actions(card):
         actions.append('<span class="badge play">Play in browser</span>')
     elif card["artifacts"]:
         actions.append('<span class="badge dl">Download</span>')
-    if card["mode"].startswith("service"):
-        actions.append('<span class="badge live">Live service</span>')
     if card["mode"] == "physical":
         actions.append('<span class="badge prop">In person</span>')
     return " ".join(actions)
