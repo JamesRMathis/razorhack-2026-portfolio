@@ -358,6 +358,7 @@ def gallery_panel(card, root):
         f'<li><strong>{esc(stat["value"])}</strong>{esc(stat["label"])}</li>'
         for stat in gallery.get("stats") or []
     )
+    flyer = flyer_html(card)
 
     items = []
     for photo in gallery["photos"]:
@@ -383,7 +384,7 @@ def gallery_panel(card, root):
           <h3>{esc(photo["title"])}</h3>
           <p>{caption}</p>
           <dl>
-            <dt>found</dt><dd>{esc(photo["taken"])} UTC</dd>
+            <dt>where</dt><dd class="where">{esc(photo["placement"])}</dd>
             <dt>point</dt><dd class="hex" title="{esc(photo["value"])}">{short_hex(photo["value"])}</dd>
             <dt>x</dt><dd>{photo["share"]}</dd>
           </dl>
@@ -395,11 +396,49 @@ def gallery_panel(card, root):
     <h2>{esc(gallery["title"])}</h2>
     <p class="gallery-lede">{esc(gallery["lede"])}</p>
     <ul class="gallery-stats">{stats}</ul>
+    {flyer}
     <p class="panel-note">Click a photo for the full-size frame.</p>
     <ol class="shares">{''.join(items)}
     </ol>
     <p class="gallery-outro">{esc(gallery.get("outro", ""))}</p>
   </section>"""
+
+
+def flyer_html(card):
+    """Publish one printable prop as a download plus a rendered preview."""
+    flyer = (card.get("gallery") or {}).get("flyer")
+    if not flyer:
+        return ""
+    source = ROOT / flyer["source"]
+    if not source.is_file():
+        raise SystemExit(f"flyer source missing: {source}")
+    target_dir = DOCS / "dl" / card["slug"]
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target = target_dir / flyer["download_name"]
+    shutil.copy2(source, target)
+
+    preview = f'{ROOT}/docs/assets/shares/{flyer["preview"]}'
+    if not Path(preview).is_file():
+        raise SystemExit(f"flyer preview missing: {preview}")
+    preview_url = f'../../assets/shares/{flyer["preview"]}'
+    download_url = f'../../dl/{card["slug"]}/{flyer["download_name"]}'
+    text = esc(flyer["text"])
+
+    return f"""
+    <div class="flyer">
+      <a class="flyer-shot" href="{esc(preview_url)}" data-lightbox data-caption="{text}">
+        <img src="{esc(preview_url)}" width="{flyer["preview_width"]}"
+             height="{flyer["preview_height"]}" loading="lazy" decoding="async"
+             alt="{esc(flyer["title"])}">
+      </a>
+      <div class="flyer-text">
+        <h3>{esc(flyer["title"])}</h3>
+        <p>{text}</p>
+        <p class="flyer-dl"><a class="button small" href="{esc(download_url)}" download>
+          Download {esc(flyer["download_name"])}
+          <span class="size">{human_size(target.stat().st_size)}</span></a></p>
+      </div>
+    </div>"""
 
 
 def writeup_panel(card):

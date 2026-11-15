@@ -54,13 +54,17 @@ That refreshes:
 * `docs/data/challenges.json`, `docs/data/answers.json`
 
 The physical *Are We There Yet?* page also carries a photo gallery of the five wall
-shares. Those images and their captions are generated separately, because the source
-photographs live in a 32 MB GM archive that is not committed:
+shares, plus one printed share card (`share-01.pdf`) as an example of the physical prop.
+The photos and their captions are generated separately, because the source photographs
+live in a 32 MB GM archive that is not committed:
 
 ```bash
 python3 tools/make_share_gallery.py   # zip + shares.txt -> docs/assets/shares/ + tools/share_gallery.yml
 python3 tools/build_site.py
 ```
+
+The generator renders the card preview with poppler's `pdftoppm`
+(`sudo apt install poppler-utils`).
 
 Five challenges have a **real solver in the browser** (Hamming(7,4), GF(257) erasure
 decoding, Wiener's attack, FFT peak finding, sum-of-sines channel decoding) running

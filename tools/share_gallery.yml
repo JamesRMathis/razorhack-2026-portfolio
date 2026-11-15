@@ -14,17 +14,15 @@ stats:
   label: bit prime field
 - value: '126'
   label: valid 5-of-9 subsets
-- value: '4:50'
-  label: minutes to photograph all five
+- value: '5'
+  label: taped up around the venue
 photos:
 - slug: share-08
   share: 8
-  taken: '13:11:37'
-  title: Share 8 — conference room, seen through the glass wall
-  placement: Panelled wall inside a glass-fronted meeting room
-  caption: Taped to the whiteboard wall of a glass-fronted meeting room, with the RazorHack deck map posted
-    above it. Photographed from the corridor, so the card is readable from outside the room and nobody
-    has to open a door.
+  title: Share 8 — meeting room glass wall
+  placement: Hallway side of a glass wall
+  caption: Mounted on the hallway side of a glass wall so the tag can be tapped from the corridor without
+    opening the door. Photographed from inside the meeting room, with the room reflected in the glass.
   value: '0x664a920124ab2d0731ad5f763831b6fd4a2ca20ed8e7b39daf92b699a2a85dd0'
   width: 800
   height: 1065
@@ -32,7 +30,6 @@ photos:
   full_height: 1598
 - slug: share-07
   share: 7
-  taken: '13:13:35'
   title: Share 7 — the lounge window
   placement: Interior window, beside a beaded curtain
   caption: Backed onto a courtyard window with the campus heating plant steaming away outside. The card
@@ -44,7 +41,6 @@ photos:
   full_height: 1598
 - slug: share-06
   share: 6
-  taken: '13:14:51'
   title: Share 6 — the ground-floor door
   placement: Exterior glass door by the sidewalk
   caption: 'On a ground-level glass door facing the sidewalk and the road. Visible from outside without
@@ -56,7 +52,6 @@ photos:
   full_height: 1598
 - slug: share-03
   share: 3
-  taken: '13:16:09'
   title: Share 3 — the stairwell landing
   placement: Window at an open stair landing
   caption: Mid-flight in an open stairwell, framed by a purple streamer left over from the venue's event
@@ -69,18 +64,28 @@ photos:
   full_height: 1598
 - slug: share-01
   share: 1
-  taken: '13:16:27'
   title: Share 1 — the vending machine
   placement: Taped to the front glass of a vending machine
-  caption: 'The last of the five: taped to the glass of a Coca-Cola vending machine in a tiled hallway.
-    Every player who wanted a drink walked straight past it. This one produced the most ''is this actually
-    part of the CTF?'' messages of the event.'
+  caption: 'The last of the five: taped to the glass of a Coca-Cola vending machine in a tiled hallway,
+    between the energy drinks and the water bottles. Every player who wanted a drink walked straight past
+    it.'
   value: '0x93c472d19327f95d33f48df3c5d828b6325af911d9971a9745efdd6e373116b0'
   width: 800
   height: 1065
   full_width: 1200
   full_height: 1598
-outro: The printed card never carried the value. Each one shows only the public share index, the threshold,
-  the modulus and a QR code; the actual (x, y) point lives on an NTAG213 tag written behind the dashed
-  circle. The values listed here come straight from src/shares.txt, the same table the reference solver
-  reads, so the pictures and the challenge cannot disagree.
+flyer:
+  title: What a player actually found
+  text: 'One printed share card, the same PDF that went to the printer, with share 01 as the example:
+    a RazerPowerCo navigation form carrying the index, the five-of-nine threshold, the public modulus
+    and the wording that told players to hold their phone against the dashed circle. No key material is
+    printed on the paper — the tag behind that circle is the share.'
+  source: challenges/cryptography/are-we-there-yet/src/print/share-01.pdf
+  download_name: share-01.pdf
+  preview: share-card-01.jpg
+  preview_width: 720
+  preview_height: 932
+outro: The printed card never carried the value. Each one shows only the share index, the threshold, the
+  public modulus and the instructions; the actual (x, y) point lives on an NTAG213 tag written behind
+  the dashed circle. The values listed here come straight from src/shares.txt, the same table the reference
+  solver reads, so the pictures and the challenge cannot disagree.

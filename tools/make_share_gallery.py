@@ -21,6 +21,8 @@ Run from the repository root:
 from __future__ import annotations
 
 import io
+import subprocess
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -39,24 +41,22 @@ LARGE_WIDTH = 1200
 QUALITY = 82
 
 # Curated copy, in the order the GM walked the venue: 08 -> 07 -> 06 -> 03 -> 01.
-# `source` is the file name inside the zip; `taken` is the capture time (UTC).
+# `source` is the file name inside the zip.
 PHOTOS = [
     {
         "share": 8,
         "source": "PXL_20261107_131137884.MP.jpg",
-        "taken": "13:11:37",
-        "title": "Share 8 — conference room, seen through the glass wall",
-        "placement": "Panelled wall inside a glass-fronted meeting room",
+        "title": "Share 8 — meeting room glass wall",
+        "placement": "Hallway side of a glass wall",
         "caption": (
-            "Taped to the whiteboard wall of a glass-fronted meeting room, with the "
-            "RazorHack deck map posted above it. Photographed from the corridor, so the "
-            "card is readable from outside the room and nobody has to open a door."
+            "Mounted on the hallway side of a glass wall so the tag can be tapped from the "
+            "corridor without opening the door. Photographed from inside the meeting room, "
+            "with the room reflected in the glass."
         ),
     },
     {
         "share": 7,
         "source": "PXL_20261107_131335336.MP.jpg",
-        "taken": "13:13:35",
         "title": "Share 7 — the lounge window",
         "placement": "Interior window, beside a beaded curtain",
         "caption": (
@@ -68,7 +68,6 @@ PHOTOS = [
     {
         "share": 6,
         "source": "PXL_20261107_131451677.MP.jpg",
-        "taken": "13:14:51",
         "title": "Share 6 — the ground-floor door",
         "placement": "Exterior glass door by the sidewalk",
         "caption": (
@@ -80,7 +79,6 @@ PHOTOS = [
     {
         "share": 3,
         "source": "PXL_20261107_131609773.MP.jpg",
-        "taken": "13:16:09",
         "title": "Share 3 — the stairwell landing",
         "placement": "Window at an open stair landing",
         "caption": (
@@ -92,14 +90,12 @@ PHOTOS = [
     {
         "share": 1,
         "source": "PXL_20261107_131627356.MP.jpg",
-        "taken": "13:16:27",
         "title": "Share 1 — the vending machine",
         "placement": "Taped to the front glass of a vending machine",
         "caption": (
             "The last of the five: taped to the glass of a Coca-Cola vending machine in a "
-            "tiled hallway. Every player who wanted a drink walked straight past it. This "
-            "one produced the most 'is this actually part of the CTF?' messages of the "
-            "event."
+            "tiled hallway, between the energy drinks and the water bottles. Every player "
+            "who wanted a drink walked straight past it."
         ),
     },
 ]
@@ -109,7 +105,7 @@ STATS = [
     {"value": "5", "label": "needed to reconstruct"},
     {"value": "256", "label": "bit prime field"},
     {"value": "126", "label": "valid 5-of-9 subsets"},
-    {"value": "4:50", "label": "minutes to photograph all five"},
+    {"value": "5", "label": "taped up around the venue"},
 ]
 
 LEDE = (
@@ -122,12 +118,27 @@ LEDE = (
 
 
 OUTRO = (
-    "The printed card never carried the value. Each one shows only the public share "
-    "index, the threshold, the modulus and a QR code; the actual (x, y) point lives on an "
-    "NTAG213 tag written behind the dashed circle. The values listed here come straight "
+    "The printed card never carried the value. Each one shows only the share index, the "
+    "threshold, the public modulus and the instructions; the actual (x, y) point lives on "
+    "an NTAG213 tag written behind the dashed circle. The values listed here come straight "
     "from src/shares.txt, the same table the reference solver reads, so the pictures and "
     "the challenge cannot disagree."
 )
+
+# One printable card is published as an example of the physical prop.
+FLYER = {
+    "source": "src/print/share-01.pdf",
+    "download_name": "share-01.pdf",
+    "preview": "share-card-01",
+    "title": "What a player actually found",
+    "text": (
+        "One printed share card, the same PDF that went to the printer, with share 01 as "
+        "the example: a RazerPowerCo navigation form carrying the index, the five-of-nine "
+        "threshold, the public modulus and the wording that told players to hold their "
+        "phone against the dashed circle. No key material is printed on the paper — the "
+        "tag behind that circle is the share."
+    ),
+}
 
 
 def read_shares() -> dict[int, int]:
@@ -145,6 +156,30 @@ def read_shares() -> dict[int, int]:
 def resized(image: Image.Image, width: int) -> Image.Image:
     height = round(image.height * width / image.width)
     return image.resize((width, height), Image.LANCZOS)
+
+
+def render_flyer() -> tuple[int, int]:
+    """Render page 1 of the printed card to a JPEG preview (needs poppler's pdftoppm)."""
+    pdf = CHALLENGE / FLYER["source"]
+    if not pdf.is_file():
+        raise SystemExit(f"missing share card PDF {pdf}")
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            subprocess.run(
+                ["pdftoppm", "-r", "110", "-png", "-f", "1", "-l", "1",
+                 str(pdf), str(Path(tmp) / "card")],
+                check=True, capture_output=True,
+            )
+        except FileNotFoundError as error:
+            raise SystemExit("pdftoppm not found — install poppler-utils to rebuild the "
+                             "share card preview") from error
+        rendered = sorted(Path(tmp).glob("card*.png"))[0]
+        image = Image.open(rendered).convert("RGB")
+
+    preview = resized(image, 720)
+    preview.save(OUT_DIR / f"{FLYER['preview']}.jpg",
+                 "JPEG", quality=86, optimize=True, progressive=True)
+    return preview.width, preview.height
 
 
 def main() -> None:
@@ -176,7 +211,6 @@ def main() -> None:
             photos.append({
                 "slug": slug,
                 "share": entry["share"],
-                "taken": entry["taken"],
                 "title": entry["title"],
                 "placement": entry["placement"],
                 "caption": entry["caption"],
@@ -194,12 +228,22 @@ def main() -> None:
         "# Source photos: challenges/cryptography/are-we-there-yet/src/share_location_pics.zip\n"
         "# Share values:  challenges/cryptography/are-we-there-yet/src/shares.txt\n"
     )
+    preview_width, preview_height = render_flyer()
     body = yaml.safe_dump(
         {
             "title": "The five wall shares, as hidden on site",
             "lede": LEDE,
             "stats": STATS,
             "photos": photos,
+            "flyer": {
+                "title": FLYER["title"],
+                "text": FLYER["text"],
+                "source": str((CHALLENGE / FLYER["source"]).relative_to(ROOT)),
+                "download_name": FLYER["download_name"],
+                "preview": f"{FLYER['preview']}.jpg",
+                "preview_width": preview_width,
+                "preview_height": preview_height,
+            },
             "outro": OUTRO,
         },
         sort_keys=False,

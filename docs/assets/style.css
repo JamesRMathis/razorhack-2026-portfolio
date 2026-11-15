@@ -272,7 +272,28 @@ pre.code { max-height: none; }
 }
 .share-body dt { color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
 .share-body dd { margin: 0; font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.share-body dd.where { font-family: inherit; font-size: 0.78rem; color: #b9c3dd; }
 .share-body dd.hex { color: var(--accent-2); cursor: help; }
+
+/* ---------- flyer / printable prop ---------- */
+
+.flyer {
+  display: flex; gap: 1.2rem; align-items: flex-start; flex-wrap: wrap;
+  margin: 0 0 1.6rem; padding: 1rem;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.flyer-shot {
+  flex: 0 0 205px; display: block; line-height: 0;
+  border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+}
+.flyer-shot img { width: 100%; height: auto; display: block; transition: transform 0.25s ease; }
+.flyer-shot:hover img { transform: scale(1.02); }
+.flyer-text { flex: 1 1 22rem; min-width: 0; }
+.flyer-text h3 { margin: 0 0 0.45rem; font-size: 1rem; }
+.flyer-text p { margin: 0 0 0.85rem; color: var(--muted); font-size: 0.89rem; max-width: 58ch; }
+.flyer-dl { margin: 0; }
+.flyer-dl .size { color: var(--muted); font-weight: 400; font-size: 0.8rem; margin-left: 0.35rem; }
 
 /* ---------- lightbox ---------- */
 
@@ -306,5 +327,7 @@ pre.code { max-height: none; }
   .share-body { padding: 0.7rem 0.75rem 0.85rem; }
   .share-body p { display: none; }
   .lightbox-close { top: 0.2rem; right: 0.2rem; }
+  .flyer { flex-direction: column; gap: 0.9rem; }
+  .flyer-shot { flex: 0 0 auto; width: 100%; max-width: 300px; }
 }
 
