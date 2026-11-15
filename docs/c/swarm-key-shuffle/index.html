@@ -42,7 +42,7 @@
   
   <section class="panel">
     <h2>Live service</h2>
-    <p class="panel-note">Not deployed yet. This repository ships a Render blueprint (<code>render.yaml</code>); after the first deploy put the URL in <code>tools/site_manifest.yml</code> and re-run <code>tools/build_site.py</code>.</p><p class="panel-note">This is a raw TCP relay, so Render web services cannot host it. It ships a <code>fly.toml</code> for <a href="https://fly.io" rel="noopener">Fly.io</a>, which accepts arbitrary TCP ports.</p>
+    <p class="panel-note">Not deployed yet. Fly is the deployment target for this one; the commands are below.</p><p class="panel-note">This is a raw TCP relay, so Render web services cannot host it. It ships a <code>fly.toml</code> for <a href="https://fly.io" rel="noopener">Fly.io</a>, which accepts arbitrary TCP ports.</p>
     <pre class="code">cd challenges/cryptography/Swarm-Key-Shuffle
 fly launch --copy-config --no-deploy
 fly secrets set FLAG=&#x27;flag{...}&#x27;

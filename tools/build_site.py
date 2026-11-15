@@ -285,6 +285,9 @@ def service_panel(card):
     if card.get("service_url"):
         live = (f'<p class="live"><a class="button" href="{esc(card["service_url"])}" '
                 f'rel="noopener">Open the live service &rarr;</a></p>')
+    elif card["mode"] == "service-tcp":
+        live = ('<p class="panel-note">Not deployed yet. Fly is the deployment target for this '
+                'one; the commands are below.</p>')
     else:
         live = ('<p class="panel-note">Not deployed yet. This repository ships a Render '
                 'blueprint (<code>render.yaml</code>); after the first deploy put the URL in '

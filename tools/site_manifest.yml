@@ -17,6 +17,7 @@ instances:
     mode: service-http
     quest: "Arc 1 - The Prologue"
     service: "ticket-1024"
+    service_url: "https://razorhack-ticket-1024.onrender.com"
 
   - slug: too-many-astronauts
     path: challenges/cryptography/Too-Many-Astronauts
@@ -84,15 +85,18 @@ instances:
     mode: service-http
     quest: "Quest - Culture Shock"
     service: "culture-shock-patient-zero"
+    service_url: "https://razorhack-culture-shock-patient-zero.onrender.com"
 
   - slug: culture-shock-nowhere-to-grow
     path: "challenges/misc/Culture Shock - Nowhere to Grow"
     mode: service-http
     quest: "Quest - Culture Shock"
     service: "culture-shock-nowhere-to-grow"
+    service_url: "https://razorhack-culture-shock-nowhere-to-grow.onrender.com"
 
   - slug: culture-shock-adapt-or-die
     path: "challenges/misc/Culture Shock - Adapt or Die"
     mode: service-http
     quest: "Quest - Culture Shock"
     service: "culture-shock-adapt-or-die"
+    service_url: "https://razorhack-culture-shock-adapt-or-die.onrender.com"

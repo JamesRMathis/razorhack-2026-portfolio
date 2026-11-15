@@ -9,7 +9,7 @@
     "mode": "service-http",
     "demo": null,
     "service": "ticket-1024",
-    "service_url": null,
+    "service_url": "https://razorhack-ticket-1024.onrender.com",
     "description": "The on-board telescope is acting up again??? They only call when something breaks! I guess I could pull another all-nighter... actually, could you take this over for me? I have way too much on my plate. I have no idea what went wrong, but you can connect to the telescope's control panel (the address in the connection info) and go through the error logs. They're only available for admin users but I forgot the credentials... but I'm sure you're smart enough to figure it out.",
     "requirements": [],
     "artifacts": [],
@@ -653,7 +653,7 @@
     "mode": "service-http",
     "demo": null,
     "service": "culture-shock-patient-zero",
-    "service_url": null,
+    "service_url": "https://razorhack-culture-shock-patient-zero.onrender.com",
     "description": "Our biologists recently discovered a strain of exobacteria living in the core of a large nearby asteroid! The colony seems to grow in a chaotic but predictable manner, almost like it's playing a game of life... While trying to study the exobacterium, an intern was supposed to record the colony's size and shape at each generation. Unfortunately, they fell asleep at their desk overnight and were only able to capture the generation available in `target.txt`. We don't have the resources to perform the experiment again, but the biologists did figure out the rules by which the colony changes between each generation.\n\nAt each new generation, each cell is born, dies, or survives depending on the state of its neighbors in a ring of cells with Chebyshev distance exactly 2, excluding the 8 cells directly adjacent. A new cell is born in an empty grid space if it has exactly 3 live neighbors, and a live cell survives if it has exactly 2 or 3 live neighbors. Live cells with less than 2 or more than 3 neighbors are unable to obtain the resources it needs to survive by under- or overpopulation and dies in the next generation. Cells outside the recorded grid are always dead.\n\nYou need to reconstruct the colony as it looked exactly **3 generations before** the captured snapshot. The biologists have provided a simple web page at `http://<host>:40817` to submit your proposal for the seed state. The proposal will then be simulated for 3 generations to verify that it reaches the target state.",
     "requirements": [],
     "artifacts": [
@@ -675,7 +675,7 @@
     "mode": "service-http",
     "demo": null,
     "service": "culture-shock-nowhere-to-grow",
-    "service_url": null,
+    "service_url": "https://razorhack-culture-shock-nowhere-to-grow.onrender.com",
     "description": "By analyzing the growth behavior of the seed colony you submitted, the biologists were able to measure the average rate at which it will grow. Unfortunately, simulations using this average rate have shown that the colony will soon grow out of containment! Luckily, the Keeper of Tomorrow is stocked with an emergency supply of a substance called SCP-9516. Experimentation has shown that any organic matter that comes into contact with SCP-9516 will immediately be relocated to an unknown location in the universe. You need to use this substance to prevent the exobacteria colony from breaching containment by removing cells such that no living cells are found in a 2-cell margin from the grid border for 20 generations. We have 16 doses of SCP-9516 on the ship and each dose can only remove 1 cell, so choose carefully... The fate of the ship may be at stake!",
     "requirements": {
       "prerequisites": [
@@ -702,7 +702,7 @@
     "mode": "service-http",
     "demo": null,
     "service": "culture-shock-adapt-or-die",
-    "service_url": null,
+    "service_url": "https://razorhack-culture-shock-adapt-or-die.onrender.com",
     "description": "The biologists performed an experiment to test how the exobacterium's environment affects it by exposing a colony to intense radiation. The colony survived, but it seems to have mutated! The colony's growth has strayed from simulation, so its growth rules must have changed.\n\nThe biologists need the growth rule correction published before the next containment cycle. Build a culture on the probe board and ask the ship's imaging rig to run it forward one generation at a time; each observation costs a dose of reagent, and the doses are limited. The archive also holds a handful of cultures whose transitions have been pre-recorded which you can study for free. When you are confident, submit the notation that describes the new growth law \u2014 `B<birth counts>/S<survival counts>` over the same radius-2 ring the earlier survey used.",
     "requirements": {
       "prerequisites": [
