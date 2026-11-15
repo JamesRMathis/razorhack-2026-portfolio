@@ -9,3 +9,7 @@ build/
 
 # OS noise
 .DS_Store
+
+# GM photo archive (32 MB of originals) — the site ships resized copies
+# generated from it by tools/make_share_gallery.py
+challenges/cryptography/are-we-there-yet/src/share_location_pics.zip

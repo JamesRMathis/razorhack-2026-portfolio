@@ -51,6 +51,7 @@ instances:
     path: challenges/cryptography/are-we-there-yet
     mode: physical
     quest: "Quest - Flight Plan"
+    gallery: share_gallery.yml
 
   - slug: recalculating-make-a-u-turn
     path: challenges/cryptography/recalculating-make-a-u-turn

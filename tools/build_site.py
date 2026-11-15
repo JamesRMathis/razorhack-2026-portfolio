@@ -227,10 +227,12 @@ CHALLENGE_TEMPLATE = """
   {demo_panel}
   {service_panel}
   {physical_panel}
+  {gallery_panel}
   {writeup_panel}
 
   <nav class="pager">{pager}</nav>
 </main>
+<script src="{root}assets/app.js"></script>
 <script src="{root}assets/demos.js"></script>
 """
 
@@ -332,6 +334,74 @@ def physical_panel(card):
   </section>"""
 
 
+def load_gallery(name):
+    path = ROOT / "tools" / name
+    if not path.is_file():
+        raise SystemExit(f"missing gallery data file {path}")
+    with path.open(encoding="utf-8") as handle:
+        return yaml.safe_load(handle)
+
+
+def short_hex(value, keep=8):
+    body = value[2:] if value.startswith("0x") else value
+    if len(body) <= keep * 2:
+        return value
+    return f"0x{body[:keep]}&hellip;{body[-6:]}"
+
+
+def gallery_panel(card, root):
+    gallery = card.get("gallery")
+    if not gallery:
+        return ""
+
+    stats = "".join(
+        f'<li><strong>{esc(stat["value"])}</strong>{esc(stat["label"])}</li>'
+        for stat in gallery.get("stats") or []
+    )
+
+    items = []
+    for photo in gallery["photos"]:
+        slug = photo["slug"]
+        small = f'{root}assets/shares/{slug}-800.jpg'
+        large = f'{root}assets/shares/{slug}-1200.jpg'
+        for path in (small, large):
+            if not (ROOT / "docs" / path.replace(root, "", 1)).is_file():
+                raise SystemExit(f"gallery image missing: {path}")
+        alt = esc(photo["title"])
+        caption = esc(photo["caption"])
+        items.append(f"""
+      <li class="share">
+        <a class="share-shot" href="{esc(large)}" data-lightbox data-caption="{caption}">
+          <img src="{esc(small)}"
+               srcset="{esc(small)} 800w, {esc(large)} 1200w"
+               sizes="(min-width: 1000px) 250px, (min-width: 640px) 45vw, 90vw"
+               width="{photo["width"]}" height="{photo["height"]}"
+               loading="lazy" decoding="async" alt="{alt}">
+          <span class="share-tag">share {photo["share"]:02d}</span>
+        </a>
+        <div class="share-body">
+          <h3>{esc(photo["title"])}</h3>
+          <p>{caption}</p>
+          <dl>
+            <dt>found</dt><dd>{esc(photo["taken"])} UTC</dd>
+            <dt>point</dt><dd class="hex" title="{esc(photo["value"])}">{short_hex(photo["value"])}</dd>
+            <dt>x</dt><dd>{photo["share"]}</dd>
+          </dl>
+        </div>
+      </li>""")
+
+    return f"""
+  <section class="panel">
+    <h2>{esc(gallery["title"])}</h2>
+    <p class="gallery-lede">{esc(gallery["lede"])}</p>
+    <ul class="gallery-stats">{stats}</ul>
+    <p class="panel-note">Click a photo for the full-size frame.</p>
+    <ol class="shares">{''.join(items)}
+    </ol>
+    <p class="gallery-outro">{esc(gallery.get("outro", ""))}</p>
+  </section>"""
+
+
 def writeup_panel(card):
     if not card["writeupHtml"]:
         return ""
@@ -384,6 +454,7 @@ def build_pages(cards):
                     demo_panel=demo_panel(card),
                     service_panel=service_panel(card),
                     physical_panel=physical_panel(card),
+                    gallery_panel=gallery_panel(card, "../../"),
                     writeup_panel=writeup_panel(card),
                     pager=pager_html,
                 )
@@ -564,6 +635,7 @@ def main() -> None:
             "demo": entry.get("demo"),
             "service": entry.get("service"),
             "service_url": entry.get("service_url"),
+            "gallery": load_gallery(entry["gallery"]) if entry.get("gallery") else None,
             "description": (metadata.get("description") or "").strip(),
             "requirements": metadata.get("requirements") or [],
             "artifacts": copy_artifacts(entry["slug"], challenge_dir),
@@ -578,7 +650,7 @@ def main() -> None:
     build_pages(cards)
 
     index = [
-        {key: value for key, value in card.items() if key not in {"writeupHtml", "answer"}}
+        {key: value for key, value in card.items() if key not in {"writeupHtml", "answer", "gallery"}}
         for card in cards
     ]
     (DOCS / "data" / "challenges.json").write_text(
