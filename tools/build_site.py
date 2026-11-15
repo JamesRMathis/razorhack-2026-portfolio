@@ -418,14 +418,8 @@ def card_hook(card, limit=190):
 
 
 def card_actions(card):
-    actions = [f'<a class="button small" href="c/{esc(card["slug"])}/index.html">Details</a>']
-    if card["mode"] == "browser-demo":
-        actions.append('<span class="badge play">Play in browser</span>')
-    elif card["artifacts"]:
-        actions.append('<span class="badge dl">Download</span>')
-    if card["mode"] == "physical":
-        actions.append('<span class="badge prop">In person</span>')
-    return " ".join(actions)
+    # The header chips already state the mode, so the action row only needs the link.
+    return f'<a class="button small" href="c/{esc(card["slug"])}/index.html">Details</a>'
 
 
 def build_catalog(cards):

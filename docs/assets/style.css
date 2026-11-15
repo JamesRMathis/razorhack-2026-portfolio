@@ -95,7 +95,7 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
   border: 1px solid var(--line); border-radius: var(--radius);
   padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem;
 
-/* ---------- chips / badges / buttons ---------- */
+/* ---------- chips / buttons ---------- */
 
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; margin: 0; }
 .chip {
@@ -111,15 +111,6 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
 .chip.mode-browser-demo { color: var(--accent); border-color: #1d5b55; }
 .chip.mode-service-http, .chip.mode-service-tcp { color: var(--accent-2); border-color: #2b3f77; }
 .chip.req { color: #c7b6ff; border-color: #453a73; }
-
-.badge {
-  font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
-  padding: 0.2rem 0.55rem; border-radius: 6px;
-  border: 1px solid var(--line); color: var(--muted);
-}
-.badge.play { color: var(--accent); border-color: #1d5b55; }
-.badge.dl { color: #ffd28a; border-color: #5f4820; }
-.badge.prop { color: #c7b6ff; border-color: #453a73; }
 
 .button {
   display: inline-block; padding: 0.5rem 0.95rem; border-radius: 9px;
