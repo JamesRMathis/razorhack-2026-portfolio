@@ -6,3 +6,4 @@ challenge.yml
 docker-compose.yml
 fly.toml
 .gitignore
+src/flag.txt
