@@ -91,10 +91,36 @@ code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospac
   gap: 1.1rem; margin-top: 1.25rem;
 }
 .card {
+  position: relative;
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--line); border-radius: var(--radius);
   padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
+.card:hover,
+.card:focus-within {
+  transform: translateY(-3px);
+  border-color: #3f5288;
+  box-shadow: 0 16px 32px rgba(4, 7, 15, 0.5);
+}
+
+/* The title link stretches over the whole card, so anywhere is clickable. */
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.card-link { outline-offset: 2px; }
+.card:hover .card-link { color: var(--accent); }
+.card-more {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  color: var(--accent-2); font-size: 0.9rem; font-weight: 600;
+}
+.card-more > span { transition: transform 0.18s ease; }
+.card:hover .card-more,
+.card:focus-within .card-more { color: var(--accent); }
+.card:hover .card-more > span { transform: translateX(4px); }
 
 /* ---------- chips / buttons ---------- */
 

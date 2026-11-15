@@ -286,7 +286,7 @@ def service_panel(card):
     relative = card["path"].split("challenges/", 1)[1]
     if card.get("service_url"):
         live = (f'<p class="live"><a class="button" href="{esc(card["service_url"])}" '
-                f'rel="noopener">Open the live service &rarr;</a></p>')
+                f'target="_blank" rel="noopener">Open the live service &rarr;</a></p>')
     elif card["mode"] == "service-tcp":
         live = ('<p class="panel-note">Not deployed yet. Fly is the deployment target for this '
                 'one; the commands are below.</p>')
@@ -510,7 +510,7 @@ def build_pages(cards):
 CATALOG_CARD = """
       <article class="card mode-{mode}" data-mode="{mode}" data-difficulty="{difficulty}" data-name="{name_lower}">
         <header>
-          <h3><a href="c/{slug}/index.html">{name}</a></h3>
+          <h3><a class="card-link" href="c/{slug}/index.html">{name}</a></h3>
           <ul class="chips small">
             <li class="chip">{category}</li>
             <li class="chip diff-{difficulty}">{difficulty_label}</li>
@@ -531,8 +531,9 @@ def card_hook(card, limit=190):
 
 
 def card_actions(card):
-    # The header chips already state the mode, so the action row only needs the link.
-    return f'<a class="button small" href="c/{esc(card["slug"])}/index.html">Details</a>'
+    # The whole card is a link (see .card-link::after), so this row is a visual
+    # affordance only — no second focus stop duplicating the title link.
+    return ('<span class="card-more">Details <span aria-hidden="true">&rarr;</span></span>')
 
 
 def build_catalog(cards):
