@@ -13,7 +13,8 @@
   "use strict";
 
   /* ------------------------------------------------------------------ *
-   * Shared UI helpers
+   * Shared UI helpers — the walkthrough renders itself, step by step.
+   * There is no flag input: these demos explain a solve, they do not grade it.
    * ------------------------------------------------------------------ */
 
   function element(tag, className, text) {
@@ -21,6 +22,81 @@
     if (className) node.className = className;
     if (text !== undefined) node.textContent = text;
     return node;
+  }
+
+  function para(parent, text, className) {
+    const node = element("p", className || null, text);
+    parent.appendChild(node);
+    return node;
+  }
+
+  function note(parent, text) {
+    return para(parent, text, "demo-note");
+  }
+
+  function codeBlock(parent, text, className) {
+    const node = element("pre", className || "artifact", text);
+    parent.appendChild(node);
+    return node;
+  }
+
+  /* A row of labelled figures, e.g. "samples 16384". */
+  function stats(parent, items) {
+    const row = element("ul", "demo-stats");
+    for (const item of items) {
+      const cell = element("li");
+      cell.appendChild(element("span", "demo-stat-value", String(item.value)));
+      cell.appendChild(element("span", "demo-stat-label", item.label));
+      row.appendChild(cell);
+    }
+    parent.appendChild(row);
+    return row;
+  }
+
+  /* A colour-coded callout used to emphasise a key insight. */
+  function callout(parent, tone, text) {
+    const node = element("p", "demo-callout" + (tone ? " " + tone : ""), text);
+    parent.appendChild(node);
+    return node;
+  }
+
+  /* A legend explaining the colours used by a cell grid. */
+  function legend(parent, entries) {
+    const row = element("ul", "demo-legend");
+    for (const entry of entries) {
+      const item = element("li");
+      item.appendChild(element("span", "cell " + entry.cls, " "));
+      item.appendChild(element("span", "demo-legend-label", entry.label));
+      row.appendChild(item);
+    }
+    parent.appendChild(row);
+    return row;
+  }
+
+  /* A grid of small monospace cells — bits, symbols, coefficients. */
+  function cellGrid(parent, cells) {
+    const grid = element("div", "cell-grid");
+    for (const spec of cells) {
+      const cell = element("span", "cell" + (spec.cls ? " " + spec.cls : ""), spec.text);
+      if (spec.title) cell.setAttribute("title", spec.title);
+      grid.appendChild(cell);
+    }
+    parent.appendChild(grid);
+    return grid;
+  }
+
+  function table(parent, headers, rows, highlight) {
+    const tableEl = element("table", "demo-table");
+    const head = element("tr");
+    for (const header of headers) head.appendChild(element("th", null, header));
+    tableEl.appendChild(head);
+    rows.forEach(function (row, index) {
+      const tr = element("tr", index === highlight ? "is-highlight" : null);
+      for (const cellValue of row) tr.appendChild(element("td", null, String(cellValue)));
+      tableEl.appendChild(tr);
+    });
+    parent.appendChild(tableEl);
+    return tableEl;
   }
 
   function makeStatus(root) {
@@ -35,6 +111,16 @@
     status.textContent = text;
   }
 
+  /* Ask MathJax to typeset any LaTeX the demo just produced. */
+  function typesetMath(node) {
+    if (typeof window === "undefined" || !window.MathJax || !window.MathJax.typesetPromise) {
+      return;
+    }
+    try {
+      window.MathJax.typesetPromise([node]).catch(function () { /* ignore */ });
+    } catch (error) { /* ignore */ }
+  }
+
   function loadArtifact(url) {
     return fetch(url, { cache: "no-cache" }).then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status + " for " + url);
@@ -42,68 +128,32 @@
     });
   }
 
-  /* A numbered list of solver steps, rendered before the result. */
+  /* The ordered list of walkthrough steps. Each step becomes a numbered card. */
   function stepList(root) {
     const section = element("section", "demo-work");
-    section.appendChild(element("h3", null, "Solver working"));
     const list = element("ol", "demo-steps");
     section.appendChild(list);
     root.appendChild(section);
     return list;
   }
 
-  function step(list, title, preText) {
+  function step(list, title) {
     const item = element("li", "demo-step");
     item.appendChild(element("h4", null, title));
-    if (preText !== undefined) item.appendChild(element("pre", "artifact", preText));
     list.appendChild(item);
     return item;
   }
 
-  function stepTable(item, headers, rows) {
-    const table = element("table");
-    const head = element("tr");
-    for (const header of headers) head.appendChild(element("th", null, header));
-    table.appendChild(head);
-    for (const row of rows) {
-      const tr = element("tr");
-      for (const cell of row) tr.appendChild(element("td", null, String(cell)));
-      table.appendChild(tr);
-    }
-    item.appendChild(table);
-    return table;
-  }
-
-  /* The outcome of the computation, plus a box that checks whatever the visitor
-   * types against *that* value (never against a canned string in the page). */
+  /* The conclusion: the value the walkthrough recovered, shown large and clear. */
   function result(root, flag, status, doneText) {
-    root.appendChild(element("p", "demo-flag", "Recovered flag: " + flag));
-    say(status, "good", doneText || "Solver finished — " + flag);
-
-    const row = element("div", "demo-answer");
-    const input = element("input");
-    input.type = "text";
-    input.placeholder = "type the flag to confirm";
-    input.setAttribute("aria-label", "Confirm the recovered flag");
-    input.autocomplete = "off";
-    const button = element("button", "button small", "Confirm");
-    button.type = "button";
-    const check = function () {
-      const given = input.value.trim().toLowerCase().replace(/\s+/g, "");
-      if (!given) return;
-      if (given === flag.toLowerCase()) {
-        say(status, "good", "Match — " + flag);
-      } else {
-        say(status, "bad", "Not that one. The working above produced a different value.");
-      }
-    };
-    button.addEventListener("click", check);
-    input.addEventListener("keydown", function (event) {
-      if (event.key === "Enter") check();
-    });
-    row.appendChild(input);
-    row.appendChild(button);
-    root.appendChild(row);
+    const card = element("div", "demo-result");
+    const label = element("p", "demo-result-label", "Recovered flag: ");
+    label.appendChild(element("code", "demo-result-flag", flag));
+    card.appendChild(label);
+    if (doneText) card.appendChild(element("p", "demo-result-note", doneText));
+    root.appendChild(card);
+    say(status, "", "");
+    typesetMath(root);
   }
 
   /* ------------------------------------------------------------------ *
@@ -370,44 +420,82 @@
   }
 
   function runHamming(root, config, status) {
-    say(status, "", "Downloading msg.txt…");
+    say(status, "", "Reading msg.txt…");
     loadArtifact(config.artifacts["msg.txt"]).then(function (text) {
       const solved = solveHamming(text);
       const steps = stepList(root);
 
-      step(steps, "1 · Read the codewords",
-        "Each line is one 7-bit Hamming(7,4) word: 4 data bits, 3 parity bits.\n" +
-        "Words in file: " + solved.words.length + "\n\n" +
-        solved.words.slice(0, 4).join("\n"));
+      /* Step 1 — the file and its self-describing header. */
+      const read = step(steps, "Read the self-describing capture");
+      const header = text.split(/\r?\n/).filter(function (line) {
+        return line.trim() && !/^[01]{7}$/.test(line.trim());
+      });
+      if (header.length) codeBlock(read, header.join("\n"), "artifact");
+      note(read, "The file advertises its own code: 7-bit words carrying 4 data bits " +
+        "with odd parity — a Hamming(7,4) codeword. It holds " + solved.words.length +
+        " words, which pack into " + solved.bytes.length + " bytes.");
+      stats(read, [
+        { value: solved.words.length, label: "codewords" },
+        { value: solved.bytes.length, label: "bytes" },
+        { value: solved.repaired, label: "bits repaired" }
+      ]);
 
-      const item = step(steps, "2 · Check each word's parity syndromes");
-      item.appendChild(element("p", null,
-        "s1, s2 and s3 re-derive the parity checks. A nonzero syndrome names the " +
-        "flipped bit; 0,0,0 means the word was already clean. First six words:"));
-      stepTable(item, ["word", "s1 s2 s3", "flip", "nibble"],
-        solved.pairs.slice(0, 3).flatMap(function (pair) {
-          return [pair.high, pair.low].map(function (word) {
-            return [
-              word.bits.join(""),
-              word.syndrome.replace(/,/g, " "),
-              word.corrected ? "bit " + word.index : "none",
-              word.nibble.toString(2).padStart(4, "0")
-            ];
+      /* Step 2 — syndrome table and repair, one bit grid per word. */
+      const fix = step(steps, "Locate and repair the flipped bits");
+      para(fix, "Each word has three parity checks, s1, s2 and s3. Recomputing them " +
+        "yields a syndrome: a nonzero value points straight at the corrupted bit, and " +
+        "0 0 0 means the word was already clean. Every word in the file:");
+      legend(fix, [
+        { cls: "cell-data", label: "data bit" },
+        { cls: "cell-parity", label: "parity bit" },
+        { cls: "cell-flipped", label: "repaired bit" }
+      ]);
+      const DATA_POSITIONS = { 2: true, 4: true, 5: true, 6: true };
+      solved.pairs.forEach(function (pair, pairIndex) {
+        [pair.high, pair.low].forEach(function (word, which) {
+          const row = element("div", "bit-row");
+          row.appendChild(element("span", "bit-label",
+            "b" + pairIndex + (which === 0 ? "·hi" : "·lo")));
+          word.bits.forEach(function (bitValue, index) {
+            let cls = DATA_POSITIONS[index] ? "cell-data" : "cell-parity";
+            let shown = bitValue;
+            if (word.corrected && index === word.index) {
+              cls += " cell-flipped";
+              shown = bitValue ^ 1;
+            }
+            row.appendChild(element("span", "cell " + cls, String(shown)));
           });
-        }));
-      item.appendChild(element("p", "panel-note",
-        solved.pairs.length * 2 + " words checked · " + solved.repaired +
-        " were carrying a flipped bit and were repaired."));
+          const label = word.corrected
+            ? "syndrome " + word.syndrome.replace(/,/g, "") + " → bit " + (word.index + 1)
+            : "syndrome 000 → clean";
+          row.appendChild(element("span",
+            "bit-syn" + (word.corrected ? " is-fixed" : ""), label));
+          fix.appendChild(row);
+        });
+      });
 
-      step(steps, "3 · Pack two nibbles per byte",
-        solved.bytes.map(function (value) {
-          return "0x" + value.toString(16).padStart(2, "0");
-        }).join(" ") + "\n\nASCII: " + JSON.stringify(solved.message));
+      /* Step 3 — pack the nibbles into bytes. */
+      const pack = step(steps, "Pack two nibbles into each byte");
+      para(pack, "Two repaired words make one byte: the high nibble first, then the " +
+        "low nibble. Reading the bytes back as ASCII reveals the message:");
+      table(pack, ["byte", "high", "low", "hex", "ascii"],
+        solved.pairs.map(function (pair, index) {
+          const value = pair.byte;
+          const glyph = value >= 32 && value < 127
+            ? JSON.stringify(String.fromCharCode(value)) : "·";
+          return [
+            index + 1,
+            pair.high.nibble.toString(2).padStart(4, "0"),
+            pair.low.nibble.toString(2).padStart(4, "0"),
+            "0x" + value.toString(16).padStart(2, "0"),
+            glyph
+          ];
+        }));
 
       result(root, solved.flag, status,
-        "Solver finished — the flag is the ASCII text it packed.");
+        "Hamming(7,4) rebuilt every byte from the corrupted bits; the ASCII spells the flag.");
     }).catch(function (error) {
-      say(status, "bad", "Could not run the demo: " + error.message);
+      say(status, "bad", "Could not run the walkthrough: " + error.message);
     });
   }
 
@@ -451,39 +539,77 @@
   }
 
   function runReedSolomon(root, config, status) {
-    say(status, "", "Downloading flight_plan.dat…");
+    say(status, "", "Reading flight_plan.dat…");
     loadArtifact(config.artifacts["flight_plan.dat"]).then(function (text) {
       const solved = solveReedSolomon(text);
       const steps = stepList(root);
       const first = solved.blocks[0];
 
-      step(steps, "1 · Read the damaged codewords",
-        solved.rows[0] + "\n" + solved.rows[1] + "\n\n" +
-        "12 symbols per block, three hex digits each; \"???\" is an erasure.\n" +
-        "Blocks: " + solved.rows.length + " · erasures: " + solved.erasures);
+      /* Step 1 — damaged codewords. */
+      const read = step(steps, "Read the damaged codewords");
+      para(read, "Every line is one 12-symbol codeword. Each symbol is a three-digit " +
+        "hex field; a \"???\" marks an erasure — damage that is flagged, but whose value " +
+        "is gone. The first two blocks:");
+      legend(read, [
+        { cls: "cell-data", label: "surviving symbol" },
+        { cls: "cell-erased", label: "erased (???)" }
+      ]);
+      solved.rows.slice(0, 2).forEach(function (row, rowIndex) {
+        const match = row.match(/\?\?\?|[0-9a-fA-F]{3}/g) || [];
+        const line = element("div", "symbol-row");
+        line.appendChild(element("span", "bit-label", "blk " + (rowIndex + 1)));
+        match.forEach(function (cellValue) {
+          line.appendChild(element("span",
+            "cell cell-symbol" + (cellValue === "???" ? " cell-erased" : ""),
+            cellValue === "???" ? "···" : cellValue));
+        });
+        read.appendChild(line);
+      });
+      stats(read, [
+        { value: solved.blocks.length, label: "blocks" },
+        { value: solved.erasures, label: "erasures" },
+        { value: 257, label: "field prime" }
+      ]);
 
-      const item = step(steps, "2 · Solve one block in GF(257)");
-      item.appendChild(element("p", null,
-        "The eight surviving symbols give eight points (x, y). A degree-7 " +
-        "polynomial fits them exactly, so build the 8×8 Vandermonde system and " +
-        "eliminate over the prime field 257. Points used from block 1:"));
-      stepTable(item, ["x", "y (dec)", "y (hex)"],
+      /* Step 2 — the interpolation problem. */
+      const frame = step(steps, "Frame one block as an interpolation problem");
+      para(frame, "Positions 1–12 are evaluation points of a degree-7 polynomial over " +
+        "GF(257), the smallest prime field that holds a byte. The eight surviving symbols " +
+        "of block 1 give eight exact points:");
+      table(frame, ["x", "y (dec)", "y (hex)"],
         first.points.map(function (point) {
           return [point.x, point.y, "0x" + point.y.toString(16).padStart(3, "0")];
         }));
 
-      step(steps, "3 · Read the coefficients back as ASCII",
-        first.coefficients.map(function (value, index) {
-          const glyph = value >= 32 && value < 127 ? JSON.stringify(String.fromCharCode(value)) : "·";
-          return "a" + index + " = " + String(value).padStart(3, " ") + "  → " + glyph;
-        }).join("\n"));
+      /* Step 3 — coefficient recovery. */
+      const coeff = step(steps, "Solve the Vandermonde system in GF(257)");
+      para(coeff, "Eight points fix the eight coefficients exactly. Gaussian elimination " +
+        "over the prime field recovers a0…a7, and each coefficient is one byte of " +
+        "plaintext. Block 1:");
+      cellGrid(coeff, first.coefficients.map(function (value) {
+        const printable = value >= 32 && value < 127;
+        return {
+          cls: printable ? "cell-data" : "cell-parity",
+          text: printable ? String.fromCharCode(value) : "·",
+          title: "0x" + value.toString(16)
+        };
+      }));
+      codeBlock(coeff, first.coefficients.map(function (value, index) {
+        const glyph = value >= 32 && value < 127
+          ? JSON.stringify(String.fromCharCode(value)) : "·";
+        return "a" + index + " = " + String(value).padStart(3, " ") + "  → " + glyph;
+      }).join("\n"), "artifact");
 
-      step(steps, "4 · Repeat for all " + solved.blocks.length + " blocks", solved.printable);
+      /* Step 4 — reassemble. */
+      const assemble = step(steps, "Reassemble all " + solved.blocks.length + " blocks");
+      para(assemble, "Repeating the interpolation for every row, then concatenating the " +
+        "blocks in order, rebuilds the flight plan:");
+      codeBlock(assemble, solved.printable, "artifact");
 
       result(root, solved.flag, status,
-        "Solver finished — the flight plan it rebuilt carries the flag.");
+        "Each corrupted codeword was interpolated back to its eight original bytes.");
     }).catch(function (error) {
-      say(status, "bad", "Could not run the demo: " + error.message);
+      say(status, "bad", "Could not run the walkthrough: " + error.message);
     });
   }
 
@@ -525,6 +651,7 @@
     if (!attack) throw new Error("Wiener's attack did not converge");
 
     const terms = continuedFractions(values.e, values.n);
+    const allConvergents = convergents(terms);
     const plaintext = bigIntToText(modPow(values.c, attack.d, values.n));
 
     return {
@@ -532,8 +659,8 @@
       n: values.n,
       c: values.c,
       terms: terms,
-      convergents: convergents(terms).slice(0, 6),
-      totalConvergents: convergents(terms).length,
+      convergents: allConvergents,
+      totalConvergents: allConvergents.length,
       attack: attack,
       plaintext: plaintext,
       flag: flagFromPayload(plaintext)
@@ -541,46 +668,63 @@
   }
 
   function runWiener(root, config, status) {
-    say(status, "", "Downloading encrypted.txt…");
+    say(status, "", "Reading encrypted.txt…");
     loadArtifact(config.artifacts["encrypted.txt"]).then(function (text) {
       const solved = solveWiener(text);
       const steps = stepList(root);
 
-      step(steps, "1 · Read the public key and ciphertext",
+      /* Step 1 — the giveaway: a huge public exponent. */
+      const read = step(steps, "Read the public key and ciphertext");
+      para(read, "RSA encrypts with the public exponent \\(e\\); normally \\(e\\) is tiny " +
+        "(65537) and the private exponent \\(d\\) is enormous. Here the opposite holds — " +
+        "\\(e\\) is huge, which is the tell-tale sign of a tiny \\(d\\):");
+      stats(read, [
+        { value: solved.e.toString(2).length, label: "bits in e" },
+        { value: solved.n.toString(2).length, label: "bits in n" },
+        { value: solved.attack.d.toString(2).length, label: "bits in d" }
+      ]);
+      codeBlock(read,
         "e = " + shortHex(solved.e, 8) + "\n" +
         "n = " + shortHex(solved.n, 8) + "\n" +
-        "c = " + shortHex(solved.c, 8) + "\n\n" +
-        "e and n are " + solved.e.toString(2).length + " bits; the private exponent d is " +
-        solved.attack.d.toString(2).length + " bits, which is what makes this breakable.");
+        "c = " + shortHex(solved.c, 8));
 
-      const item = step(steps, "2 · Expand e/n as a continued fraction");
-      item.appendChild(element("p", null,
-        "Wiener's theorem: when d < n^0.25, d/k appears as a convergent of e/n. " +
-        "The first six convergents (k, d) are:"));
-      stepTable(item, ["#", "k", "d"],
-        solved.convergents.map(function (pair, index) {
+      /* Step 2 — continued-fraction convergents. */
+      const convStep = step(steps, "Expand e/n as a continued fraction");
+      para(convStep, "Wiener's theorem: whenever d < n^0.25, the fraction k/d is one of " +
+        "the convergents of e/n. Each convergent is a candidate (k, d). The winner is " +
+        "highlighted:");
+      const shownConvergents = solved.convergents.slice(
+        0, Math.min(solved.convergents.length, solved.attack.index + 2));
+      table(convStep, ["#", "k", "d"],
+        shownConvergents.map(function (pair, index) {
           return [index + 1, shortHex(pair.k, 6), shortHex(pair.d, 6)];
-        }));
+        }), solved.attack.index);
 
-      const win = step(steps, "3 · Test each convergent as (k, d)");
-      win.appendChild(element("p", null,
-        "For a candidate (k, d), φ(n) = (ed − 1)/k must be a whole number, and " +
-        "n − φ + 1 with a square discriminant gives p and q. Convergent #" +
-        (solved.attack.index + 1) + " passed that test:"));
-      stepTable(win, ["value", "recovered"], [
+      /* Step 3 — validate the candidate. */
+      const test = step(steps, "Test each candidate for a valid key");
+      para(test, "For a candidate \\((k, d)\\): \\((e d - 1)\\) must divide evenly by " +
+        "\\(k\\) to give \\(\\varphi(n)\\), and \\(n - \\varphi(n) + 1\\) must split into " +
+        "two factors that multiply back to \\(n\\). Convergent #" +
+        (solved.attack.index + 1) + " survives every check:");
+      table(test, ["value", "recovered"], [
         ["d", shortHex(solved.attack.d, 10)],
         ["p", shortHex(solved.attack.p, 10)],
         ["q", shortHex(solved.attack.q, 10)],
         ["p·q", solved.attack.p * solved.attack.q === solved.n ? "= n ✓" : "≠ n"]
       ]);
+      callout(test, "good",
+        "The recovered p and q multiply back to n — the private key is fully broken.");
 
-      step(steps, "4 · Decrypt with the recovered d",
-        "m = c^d mod n, then read the bytes as text:\n\n" + solved.plaintext.trim());
+      /* Step 4 — decrypt. */
+      const decrypt = step(steps, "Decrypt with the recovered d");
+      para(decrypt, "With \\(d\\) in hand, \\(m = c^d \\bmod n\\) and the bytes read straight " +
+        "back as text:");
+      codeBlock(decrypt, solved.plaintext.trim(), "artifact");
 
       result(root, solved.flag, status,
-        "Solver finished — the decrypted dispatch contains the flag.");
+        "A too-large public exponent exposed a small private exponent; Wiener's attack recovered it.");
     }).catch(function (error) {
-      say(status, "bad", "Could not run the demo: " + error.message);
+      say(status, "bad", "Could not run the walkthrough: " + error.message);
     });
   }
 
@@ -659,47 +803,58 @@
   }
 
   function runWavecode1(root, config, status) {
-    say(status, "", "Downloading beacon.csv and running the FFT…");
+    say(status, "", "Reading beacon.csv and running the FFT…");
     loadArtifact(config.artifacts["beacon.csv"]).then(function (text) {
       const solved = solveWavecode1(text);
       const steps = stepList(root);
 
-      step(steps, "1 · Measure the recording",
-        "Samples: " + solved.parsed.samples.length +
-        "\nSample rate: " + solved.parsed.sampleRate.toFixed(3) + " Hz" +
-        "\nDuration: " + (solved.parsed.lastTime - solved.parsed.firstTime).toFixed(6) + " s" +
-        "\nBin width: " + solved.binHz.toFixed(4) + " Hz (sampleRate / sampleCount)" +
-        "\nNyquist: " + (solved.parsed.sampleRate / 2).toFixed(1) + " Hz");
+      /* Step 1 — measure. */
+      const measure = step(steps, "Measure the recording");
+      para(measure, "The CSV is one summed amplitude per timestamp. The spacing between " +
+        "timestamps gives the sample rate, and the number of samples fixes the frequency " +
+        "resolution of the transform:");
+      stats(measure, [
+        { value: solved.parsed.samples.length.toLocaleString(), label: "samples" },
+        { value: solved.parsed.sampleRate.toFixed(0) + " Hz", label: "sample rate" },
+        { value: (solved.parsed.lastTime - solved.parsed.firstTime).toFixed(2) + " s", label: "duration" },
+        { value: solved.binHz.toFixed(2) + " Hz", label: "bin width" }
+      ]);
 
+      /* Step 2 — spectrum. */
+      const transform = step(steps, "Transform to the frequency domain");
       const canvas = element("canvas");
-      const spectrum = step(steps, "2 · Transform to the frequency domain");
-      spectrum.appendChild(element("p", null,
-        "The CSV holds one summed amplitude per timestamp. An iterative radix-2 " +
-        "FFT turns those samples into the spectrum below (square-root vertical " +
-        "scale, so small components stay visible)."));
-      spectrum.appendChild(canvas);
-
-      const item = step(steps, "3 · List the strongest spectral peaks");
-      stepTable(item, ["rank", "bin", "frequency", "magnitude"],
-        solved.top.map(function (peak, index) {
-          return [index + 1, peak.bin, peak.hz.toFixed(2) + " Hz", peak.magnitude.toFixed(1)];
-        }));
-
-      step(steps, "4 · Convert the winner into the submission format",
-        "Strongest peak: bin " + solved.strongest.bin + " → " +
-        solved.strongest.hz.toFixed(3) + " Hz\n" +
-        "Round to the nearest whole number: " + solved.rounded + "\n" +
-        "Wrap it the way the prompt describes: flag{<number>}");
-
+      transform.appendChild(canvas);
+      para(transform, "An iterative radix-2 FFT turns the waveform into the spectrum " +
+        "below. The strongest tone is the tallest peak; a square-root vertical scale keeps " +
+        "the smaller components visible.");
       drawSpectrum(canvas, solved.magnitudes, solved.parsed.sampleRate, {
         bin: solved.strongest.bin,
         label: solved.strongest.hz.toFixed(1) + " Hz"
       });
 
+      /* Step 3 — rank the peaks. */
+      const peaks = step(steps, "Rank the spectral peaks");
+      table(peaks, ["rank", "bin", "frequency", "magnitude"],
+        solved.top.map(function (peak, index) {
+          return [index + 1, peak.bin, peak.hz.toFixed(2) + " Hz", peak.magnitude.toFixed(1)];
+        }), 0);
+
+      /* Step 4 — convert. */
+      const convert = step(steps, "Convert the winning peak into the flag");
+      para(convert, "The strongest peak lands on bin " + solved.strongest.bin + ", i.e. " +
+        solved.strongest.hz.toFixed(3) + " Hz. Round to the nearest whole number and wrap " +
+        "it the way the prompt asks:");
+      codeBlock(convert,
+        "frequency = bin × (sampleRate / sampleCount)\n" +
+        "          = " + solved.strongest.bin + " × " + solved.binHz.toFixed(4) + "\n" +
+        "          = " + solved.strongest.hz.toFixed(3) + " Hz\n" +
+        "rounded   = " + solved.rounded + "\n" +
+        "flag      = flag{" + solved.rounded + "}");
+
       result(root, solved.flag, status,
-        "Solver finished — the peak frequency, rounded, is the flag.");
+        "The tallest spectral peak, rounded to a whole hertz, is the answer.");
     }).catch(function (error) {
-      say(status, "bad", "Could not run the demo: " + error.message);
+      say(status, "bad", "Could not run the walkthrough: " + error.message);
     });
   }
 
@@ -740,24 +895,32 @@
   }
 
   function runWavecode2(root, config, status) {
-    say(status, "", "Downloading beacon.csv and reading the channel amplitudes…");
+    say(status, "", "Reading beacon.csv and measuring the channels…");
     loadArtifact(config.artifacts["beacon.csv"]).then(function (text) {
       const solved = solveWavecode2(text);
       const steps = stepList(root);
+
+      /* Step 1 — measure and transform. */
+      const measure = step(steps, "Measure the recording and transform it");
+      para(measure, "This beacon does not send a single tone. Per the encoding spec it " +
+        "sets one ASCII symbol in the amplitude of every 4 Hz channel, starting at 8 Hz — " +
+        "a sum of sine waves, one sine per character:");
+      stats(measure, [
+        { value: solved.parsed.samples.length.toLocaleString(), label: "samples" },
+        { value: solved.parsed.sampleRate.toFixed(0) + " Hz", label: "sample rate" },
+        { value: solved.binHz.toFixed(2) + " Hz", label: "bin width" },
+        { value: solved.channels.length, label: "channels" }
+      ]);
       const canvas = element("canvas");
+      measure.appendChild(canvas);
 
-      const spectrum = step(steps, "1 · Measure the recording, then transform it");
-      spectrum.appendChild(element("p", null,
-        "Samples: " + solved.parsed.samples.length +
-        " · sample rate: " + solved.parsed.sampleRate.toFixed(1) + " Hz" +
-        " · bin width: " + solved.binHz.toFixed(4) + " Hz. " +
-        "Instead of one peak, this beacon carries a symbol in the amplitude of " +
-        "every 4 Hz channel starting at 8 Hz."));
-      spectrum.appendChild(canvas);
-
-      const item = step(steps, "2 · Read one ASCII symbol per channel");
-      stepTable(item, ["channel", "frequency", "bin", "|X|", "symbol"],
-        solved.channels.slice(0, 12).map(function (channel) {
+      /* Step 2 — read the channels. */
+      const read = step(steps, "Read one symbol per channel");
+      para(read, "For each slot \\(f_i = 8 + 4i\\) Hz, the magnitude \\(|X|\\) maps to a byte " +
+        "via \\(\\operatorname{round}(\\,|X| \\cdot 2/N \\cdot 128\\,)\\). The first channels " +
+        "decode as:");
+      table(read, ["channel", "frequency", "bin", "|X|", "symbol"],
+        solved.channels.slice(0, 16).map(function (channel) {
           return [
             channel.index,
             channel.hz + " Hz",
@@ -767,18 +930,20 @@
               ? " (" + String.fromCharCode(channel.symbol) + ")" : "")
           ];
         }));
-      item.appendChild(element("p", "panel-note",
-        "Showing the first 12 of " + solved.channels.length + " channels. " +
-        "The amplitude is scaled by 2/N × 128, which maps it onto a byte."));
+      note(read, "Showing the first 16 of " + solved.channels.length + " channels.");
 
-      step(steps, "3 · Concatenate the symbols into a frame", solved.frame);
+      /* Step 3 — assemble the frame. */
+      const frameStep = step(steps, "Assemble the frame");
+      para(frameStep, "Concatenating every symbol in order rebuilds the transmitted " +
+        "frame. The header WC2:LLLL: declares the payload length in hex.");
+      codeBlock(frameStep, solved.frame, "artifact");
 
       drawSpectrum(canvas, solved.magnitudes, solved.parsed.sampleRate, null);
 
       result(root, solved.flag, status,
-        "Solver finished — the frame it decoded ends with the flag.");
+        "Each channel's amplitude carried one character; the assembled frame ends with the flag.");
     }).catch(function (error) {
-      say(status, "bad", "Could not run the demo: " + error.message);
+      say(status, "bad", "Could not run the walkthrough: " + error.message);
     });
   }
 

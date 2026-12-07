@@ -22,7 +22,7 @@
   <ul class="chips">
     <li class="chip">Cryptography</li>
     <li class="chip diff-medium">Medium</li>
-    <li class="chip mode-browser-demo">Playable in browser</li>
+    
     <li class="chip req">requires prerequisites, anonymize</li>
   </ul>
 
@@ -34,67 +34,40 @@
     <ul class="downloads"><li><a href="../../dl/recalculating-make-a-u-turn/flight_plan.dat">flight_plan.dat</a><span class="size">1 kB</span></li></ul>
   </section>
   
-  <section class="panel">
-    <h2>Try it in your browser</h2>
-    <p class="panel-note">The real artifact, solved by JavaScript in this page, with every
-    intermediate value printed as it goes. Nothing is uploaded, there is no backend, and the
-    flag shown at the end is derived from that run — no stored answer is read.</p>
+  
+  
+  
+  <section class="panel flag-panel">
+    <h2>Submit the flag</h2>
+    <p class="panel-note">Try the challenge yourself, then check your recovered flag here.</p>
+    <form class="flag-form" data-slug="recalculating-make-a-u-turn" data-answer-url="../../data/answers.json" novalidate>
+      <input type="text" name="flag" placeholder="flag{...}" autocomplete="off" spellcheck="false" aria-label="Flag">
+      <button type="submit" class="button">Submit flag</button>
+    </form>
+    <p class="flag-status" role="status"></p>
+  </section>
+  
+  <details class="panel walkthrough-gate" data-slug="recalculating-make-a-u-turn">
+    <summary>
+      <span class="wt-heading">Solution Walkthrough</span>
+      <span class="wt-badge">spoilers</span>
+      <span class="wt-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="walkthrough-inner"><p class="panel-note">A guided walkthrough of the intended solution: the real
+    artifact is processed by JavaScript in this page and every intermediate value is rendered
+    step by step. It runs entirely in your browser, and the recovered flag is shown as the
+    conclusion of the computation.</p>
     <div class="demo" data-demo="reed-solomon">
       <script type="application/json" class="demo-config">{"demo": "reed-solomon", "artifacts": {"flight_plan.dat": "../../dl/recalculating-make-a-u-turn/flight_plan.dat"}}</script>
-    </div>
-  </section>
-  
-  
-  
-  
-  <section class="panel">
-    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
-    <details class="writeup">
-      <summary>Show the writeup</summary>
-      <div class="writeup-body"><h2>Recalculating... Make a U-Turn — Solution</h2>
-<p><strong>Category:</strong> Cryptography</p>
-<p><strong>Difficulty:</strong> Medium</p>
-<p><strong>Author:</strong> Lt. Niko Copernicus</p>
-<h3>Intended Solution</h3>
-<p>The flight plan uses polynomial evaluation over the finite field GF(257), with erasures.</p>
-<ul>
-<li>Split each artifact line into twelve three-character symbols. Hexadecimal values are field</li>
-</ul>
-<p>   elements; <code>???</code> marks a missing symbol. Keep the original symbol positions.</p>
-<ul>
-<li>Interpret positions 1 through 12 as evaluation coordinates. Each row evaluates a polynomial</li>
-</ul>
-<p>   of degree at most seven modulo 257. The eight coefficients, in ascending degree order, are</p>
-<p>   the character values of an eight-character plaintext block.</p>
-<ul>
-<li>At most four symbols are erased per row, leaving at least eight distinct evaluations.</li>
-</ul>
-<p>   Use Lagrange interpolation modulo 257 to recover the coefficients. Extra</p>
-<p>   surviving evaluations can be used to check the result.</p>
-<ul>
-<li>Convert the coefficients to bytes, concatenate the blocks in order, and remove trailing</li>
-</ul>
-<p>   null padding. The reconstructed flight plan contains the flag.</p>
-<p>Competitors receive only the data file. Recognizing the fixed-width symbols and erasures,</p>
-<p>inferring the field and polynomial representation, and recognizing readable reconstructed</p>
-<p>text are part of the analysis. The reference solver supplies those inferred parameters;</p>
-<p>it does not read the generator, plaintext source, or metadata.</p>
-<h3>Solve Script</h3>
-<ul>
-<li>Run <code>python solution.py</code> from within the <code>solution</code> directory.</li>
-</ul>
-<h3>Known Issues / Notes</h3>
-<ul>
-<li>This format handles marked erasures, not arbitrary symbol errors. Do not introduce unmarked</li>
-</ul>
-<p>  corruption without changing the design and reference solver.</p></div>
-    </details>
-  </section>
+    </div></div>
+  </details>
 
   <nav class="pager"><a href="../are-we-there-yet/">&larr; Are We There Yet?</a><a href="../course-correction/">Course Correction &rarr;</a></nav>
 </main>
 <script src="../../assets/app.js"></script>
 <script src="../../assets/demos.js"></script>
+<script src="../../assets/mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <footer class="site-foot">
   <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
   Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>

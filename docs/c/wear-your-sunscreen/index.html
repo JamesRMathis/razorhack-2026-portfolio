@@ -47,54 +47,55 @@
   
   
   
-  
-  <section class="panel">
-    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
-    <details class="writeup">
-      <summary>Show the writeup</summary>
-      <div class="writeup-body"><h2>Wear Your Sunscreen</h2>
-<p><strong>Author:</strong> Lt. Niko Copernicus</p>
-<p><strong>Category:</strong> Cryptography</p>
-<p><strong>Difficulty:</strong> HARD</p>
-<h3>Description</h3>
-<p>The error logs are encrypted?? This is not good at all. It looks like the encryption keys stored on the telescope server were corrupted by radiation, so we have no way to decrypt the logs. \*Sigh\* I&#x27;ve gotta run to a meeting, could you please try to recover the keys and decrypt the logs?</p>
-<h3>Files Provided</h3>
-<ul>
-<li><code>errorLogs.zip</code> - A zip file containing the encrypted error logs.</li>
-</ul>
-<h3>Flag</h3>
-<p><code>flag{s0l4r_fl4r3}</code></p>
-<h3>Solution</h3>
-<ul>
-<li>The player is given a zip file containing encrypted error logs and is told that the encryption keys stored on the telescope server were corrupted by radiation.</li>
-<li>The player researches zip cracking tools and finds <code>bkcrack</code>, a tool that can recover the keys used to encrypt a zip file if the player has access to some known plaintext.</li>
-<li>The player uses the observation metadata from the site in <code>challenges/cryptography/Ticket-1024</code> to find a copy of the observation file also stored in the zip file on <a href="https://mast.stsci.edu/search/ui/#/hst">MAST</a>.</li>
-<li>The player uses <code>bkcrack</code> to recover the encryption keys using the known plaintext and the encrypted zip file.</li>
-<li>The player uses the recovered keys to decrypt the error logs and finds the flag.</li>
-</ul>
-<h3>Solve Script</h3>
-<p>See <code>solution/solution.sh</code> for a script that automates the solution process.</p>
-<p>Usage: <code>solution/solution.sh &lt;path_to_folder_with_bkcrack_executable&gt;</code></p>
-<h3>Hints</h3>
-<ul>
-<li>50pts: Hubble Space Telescope data is publicly available. Find an archive of HST data.</li>
-<li>100pts: Check MAST&#x27;s HST archive.</li>
-</ul>
-<h3>Notes</h3>
-<ul>
-<li>See <code>src/build.sh</code> for a script that builds the challenge zip file.</li>
-<li>The zip was rebuilt just before CTF start, because MAST periodically adds observation data and that would change the known-plaintext bytes.</li>
-<li>If the solve script fails, rebuild the zip file to get the latest observation data and try again.</li>
-</ul>
-<h3>Techniques / Tags</h3>
-<p><code>bkcrack</code>, <code>zip</code>, <code>known-plaintext</code></p></div>
-    </details>
+  <section class="panel flag-panel">
+    <h2>Submit the flag</h2>
+    <p class="panel-note">Try the challenge yourself, then check your recovered flag here.</p>
+    <form class="flag-form" data-slug="wear-your-sunscreen" data-answer-url="../../data/answers.json" novalidate>
+      <input type="text" name="flag" placeholder="flag{...}" autocomplete="off" spellcheck="false" aria-label="Flag">
+      <button type="submit" class="button">Submit flag</button>
+    </form>
+    <p class="flag-status" role="status"></p>
   </section>
+  
+  <details class="panel walkthrough-gate" data-slug="wear-your-sunscreen">
+    <summary>
+      <span class="wt-heading">Solution Walkthrough</span>
+      <span class="wt-badge">spoilers</span>
+      <span class="wt-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="walkthrough-inner"><div class="demo walkthrough">
+<p class="panel-note">The intended solution, broken down step by step — the reasoning and the commands exactly as a solver would work through them.</p>
+<ol class="demo-steps">
+<li class="demo-step">
+<p>The player is given a zip file containing encrypted error logs and is told that the encryption keys stored on the telescope server were corrupted by radiation.</p>
+</li>
+<li class="demo-step">
+<p>The player researches zip cracking tools and finds <code>bkcrack</code>, a tool that can recover the keys used to encrypt a zip file if the player has access to some known plaintext.</p>
+</li>
+<li class="demo-step">
+<p>The player uses the observation metadata from the site in <code>challenges/cryptography/Ticket-1024</code> to find a copy of the observation file also stored in the zip file on <a href="https://mast.stsci.edu/search/ui/#/hst">MAST</a>.</p>
+</li>
+<li class="demo-step">
+<p>The player uses <code>bkcrack</code> to recover the encryption keys using the known plaintext and the encrypted zip file.</p>
+</li>
+<li class="demo-step">
+<p>The player uses the recovered keys to decrypt the error logs and finds the flag.</p>
+</li>
+</ol>
+<div class="demo-result">
+<p class="demo-result-label">Recovered flag: </p>
+<code class="demo-result-flag">flag{s0l4r_fl4r3}</code>
+<p class="demo-result-note">This is the value the intended solution produces.</p>
+</div>
+</div></div>
+  </details>
 
   <nav class="pager"><a href="../swarm-key-shuffle/">&larr; Swarm Key Shuffle</a><a href="../singularity-upset/">Singularity Upset &rarr;</a></nav>
 </main>
 <script src="../../assets/app.js"></script>
 <script src="../../assets/demos.js"></script>
+<script src="../../assets/mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <footer class="site-foot">
   <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
   Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>

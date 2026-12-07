@@ -26,7 +26,7 @@ Only distribute the individual handout files. Keep `plain.txt`, the generator,
 ## Intended solution (GM-only)
 
 1. Collect all nine ciphertexts and their corresponding RSA public keys.
-2. Observe that all keys use exponent `e = 9` and encrypt the same unpadded message
+2. Observe that all keys use exponent \(e = 9\) and encrypt the same unpadded message
    under different, pairwise-coprime moduli.
 3. Apply the Chinese Remainder Theorem to recover the message's ninth power.
 4. Take the exact integer ninth root and decode the resulting bytes to recover

@@ -14,7 +14,7 @@ reserved bytes and trailing padding. See `dist/encoding.md` for the full format.
 
 There are 63 shares of a polynomial of degree at most 30. The threshold is
 31, allowing correction of 16 unknown modified values because
-`63 = 31 + 2 × 16`.
+\(63 = 31 + 2 \times 16\).
 
 Perform all arithmetic modulo:
 
@@ -22,7 +22,7 @@ Perform all arithmetic modulo:
 0x8c0cbcbc4f4769ccc6e6f767f426ff71febf667c07aa311582d768f2a5b9ea97
 ```
 
-For the extracted pairs `(x_i, y_i)`, calculate:
+For the extracted pairs \((x_i, y_i)\), calculate:
 
 \[
 w_i=\left(\prod_{\ell\ne i}(x_i-x_\ell)\right)^{-1},
@@ -31,13 +31,13 @@ S_j=\sum_i w_i y_i x_i^j,\quad j=0,\ldots,31.
 \]
 
 Run Berlekamp–Massey on these 32 syndromes to obtain the shortest recurrence
-polynomial `C(z)`, with constant coefficient one and the convention:
+polynomial \(C(z)\), with constant coefficient one and the convention:
 
 \[
 S_j+C_1S_{j-1}+\cdots+C_LS_{j-L}=0.
 \]
 
-A share is modified when `C(x_i⁻¹) = 0`. Discard those shares, then interpolate
+A share is modified when \(C(x_i^{-1}) = 0\). Discard those shares, then interpolate
 using any 31 remaining shares. Recover the constant term with:
 
 \[
@@ -51,7 +51,7 @@ polynomial matches every share except the identified modified shares.
 
 ## Use the recovered key
 
-Render `s` as lowercase hexadecimal without a `0x` prefix. Enter that text into
+Render \(s\) as lowercase hexadecimal without a `0x` prefix. Enter that text into
 `dist/navigation_console.py`. Use the same text as the password to open
 `dist/navigation_log.zip` with an AES ZIP-compatible tool such as 7-Zip, then read
 `navigation_log.txt`.

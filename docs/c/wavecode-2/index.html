@@ -22,7 +22,7 @@
   <ul class="chips">
     <li class="chip">Misc</li>
     <li class="chip diff-medium">Medium</li>
-    <li class="chip mode-browser-demo">Playable in browser</li>
+    
     <li class="chip req">requires prerequisites, anonymize</li>
   </ul>
 
@@ -35,64 +35,40 @@
 <li><a href="../../dl/wavecode-2/encoding.md">encoding.md</a><span class="size">702 B</span></li></ul>
   </section>
   
-  <section class="panel">
-    <h2>Try it in your browser</h2>
-    <p class="panel-note">The real artifact, solved by JavaScript in this page, with every
-    intermediate value printed as it goes. Nothing is uploaded, there is no backend, and the
-    flag shown at the end is derived from that run — no stored answer is read.</p>
+  
+  
+  
+  <section class="panel flag-panel">
+    <h2>Submit the flag</h2>
+    <p class="panel-note">Try the challenge yourself, then check your recovered flag here.</p>
+    <form class="flag-form" data-slug="wavecode-2" data-answer-url="../../data/answers.json" novalidate>
+      <input type="text" name="flag" placeholder="flag{...}" autocomplete="off" spellcheck="false" aria-label="Flag">
+      <button type="submit" class="button">Submit flag</button>
+    </form>
+    <p class="flag-status" role="status"></p>
+  </section>
+  
+  <details class="panel walkthrough-gate" data-slug="wavecode-2">
+    <summary>
+      <span class="wt-heading">Solution Walkthrough</span>
+      <span class="wt-badge">spoilers</span>
+      <span class="wt-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="walkthrough-inner"><p class="panel-note">A guided walkthrough of the intended solution: the real
+    artifact is processed by JavaScript in this page and every intermediate value is rendered
+    step by step. It runs entirely in your browser, and the recovered flag is shown as the
+    conclusion of the computation.</p>
     <div class="demo" data-demo="wavecode-2">
       <script type="application/json" class="demo-config">{"demo": "wavecode-2", "artifacts": {"beacon.csv": "../../dl/wavecode-2/beacon.csv", "encoding.md": "../../dl/wavecode-2/encoding.md"}}</script>
-    </div>
-  </section>
-  
-  
-  
-  
-  <section class="panel">
-    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
-    <details class="writeup">
-      <summary>Show the writeup</summary>
-      <div class="writeup-body"><h2>WaveCode 2 — GM writeup</h2>
-<h3>Build and solve</h3>
-<p>Python 3 standard library only. From the challenge directory:</p>
-<pre class="code">
-python3 src/main.py
-python3 solution/solution.py
-</pre>
-<p>The solver accepts an optional CSV path. It reads only that download and uses</p>
-<p>the rules in <code>dist/encoding.md</code>; it does not read source plaintext or metadata.</p>
-<p>It prints the recovered distress packet, including the secret AUTH field.</p>
-<p>Do not paste its output into public logs or a PR description.</p>
-<h3>Intended solution</h3>
-<ul>
-<li>Load timestamps and amplitudes from the CSV. Derive sample rate from spacing.</li>
-<li>Compute the full capture&#x27;s FFT. There is no windowing requirement because</li>
-</ul>
-<p>   every carrier lands on a bin.</p>
-<ul>
-<li>Read slots at 8, 12, 16, ... Hz. Convert each positive-frequency magnitude to</li>
-</ul>
-<p>   amplitude with <code>2*abs(X[k])/N</code>, then multiply by 128 and round to ASCII.</p>
-<ul>
-<li>Decode the first nine symbols and parse the four hexadecimal length digits.</li>
-<li>Decode that many additional symbols. Submit the packet&#x27;s AUTH value.</li>
-</ul>
-<p>The reference script implements an iterative radix-2 FFT without dependencies.</p>
-<p>A successful review must recover the complete source packet byte for byte and</p>
-<p>match AUTH exactly against <code>challenge.yml</code>. Publish only the CSV and encoding</p>
-<p>specification.</p>
-<h3>Story continuation</h3>
-<p>The packet points to a ship on emergency power with life support about to fail.</p>
-<p>The crew needs help reading a printed reactor-restart authorization card after</p>
-<p>its optical reader was destroyed. WaveCode 3 will supply that physical waveform</p>
-<p>and finder patterns; it is a separate challenge, not an extra step for this flag.</p></div>
-    </details>
-  </section>
+    </div></div>
+  </details>
 
   <nav class="pager"><a href="../wavecode-1/">&larr; WaveCode 1</a><a href="../wavecode-3/">WaveCode 3 &rarr;</a></nav>
 </main>
 <script src="../../assets/app.js"></script>
 <script src="../../assets/demos.js"></script>
+<script src="../../assets/mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <footer class="site-foot">
   <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
   Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>

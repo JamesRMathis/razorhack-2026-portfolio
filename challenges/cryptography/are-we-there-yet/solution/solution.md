@@ -36,21 +36,21 @@ No files provided. Shares will be distributed among other challenges and around 
 
 ## Solution
 
-The provided data describes a polynomial over the finite field modulo `p`:
+The provided data describes a polynomial over the finite field modulo \(p\):
 
-```text
-f(x) = a_0 + a_1*x + ... + a_(t-1)*x^(t-1) mod p
-```
+\[
+f(x) = a_0 + a_1 x + \cdots + a_{t-1} x^{t-1} \pmod{p}
+\]
 
-Each share is a point `(x_i, f(x_i))`. With at least `t` distinct shares, recover the constant
-term `a_0 = f(0)` using Lagrange interpolation:
+Each share is a point \((x_i, f(x_i))\). With at least \(t\) distinct shares, recover the constant
+term \(a_0 = f(0)\) using Lagrange interpolation:
 
-```text
-f(0) = sum(y_i * product((-x_j) / (x_i - x_j))) mod p
-```
+\[
+f(0) = \sum_i y_i \prod_{j \ne i} \frac{-x_j}{x_i - x_j} \pmod{p}
+\]
 
 All division is performed in the finite field, so each denominator is replaced by its modular
-inverse modulo `p`. The instance has a threshold of five, so any five distinct valid shares are
+inverse modulo \(p\). The instance has a threshold of five, so any five distinct valid shares are
 enough.
 
 After interpolation, convert the recovered integer to a big-endian byte string. Decoding those

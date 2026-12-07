@@ -22,7 +22,7 @@
   <ul class="chips">
     <li class="chip">Misc</li>
     <li class="chip diff-easy">Easy</li>
-    <li class="chip mode-browser-demo">Playable in browser</li>
+    
     
   </ul>
 
@@ -39,69 +39,40 @@
     <ul class="downloads"><li><a href="../../dl/wavecode-1/beacon.csv">beacon.csv</a><span class="size">504 kB</span></li></ul>
   </section>
   
-  <section class="panel">
-    <h2>Try it in your browser</h2>
-    <p class="panel-note">The real artifact, solved by JavaScript in this page, with every
-    intermediate value printed as it goes. Nothing is uploaded, there is no backend, and the
-    flag shown at the end is derived from that run — no stored answer is read.</p>
+  
+  
+  
+  <section class="panel flag-panel">
+    <h2>Submit the flag</h2>
+    <p class="panel-note">Try the challenge yourself, then check your recovered flag here.</p>
+    <form class="flag-form" data-slug="wavecode-1" data-answer-url="../../data/answers.json" novalidate>
+      <input type="text" name="flag" placeholder="flag{...}" autocomplete="off" spellcheck="false" aria-label="Flag">
+      <button type="submit" class="button">Submit flag</button>
+    </form>
+    <p class="flag-status" role="status"></p>
+  </section>
+  
+  <details class="panel walkthrough-gate" data-slug="wavecode-1">
+    <summary>
+      <span class="wt-heading">Solution Walkthrough</span>
+      <span class="wt-badge">spoilers</span>
+      <span class="wt-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="walkthrough-inner"><p class="panel-note">A guided walkthrough of the intended solution: the real
+    artifact is processed by JavaScript in this page and every intermediate value is rendered
+    step by step. It runs entirely in your browser, and the recovered flag is shown as the
+    conclusion of the computation.</p>
     <div class="demo" data-demo="wavecode-1">
       <script type="application/json" class="demo-config">{"demo": "wavecode-1", "artifacts": {"beacon.csv": "../../dl/wavecode-1/beacon.csv"}}</script>
-    </div>
-  </section>
-  
-  
-  
-  
-  <section class="panel">
-    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
-    <details class="writeup">
-      <summary>Show the writeup</summary>
-      <div class="writeup-body"><h2>WaveCode 1 — GM notes</h2>
-<p>This is the introductory frequency-analysis challenge in the planned WaveCode</p>
-<p>series. Only part 1 is implemented here. It is intentionally Easy: locating the</p>
-<p>strongest spectral peak is the entire task. Automated tools can solve it quickly;</p>
-<p>there is no anti-tool or obfuscation layer.</p>
-<h3>Build and solve</h3>
-<p>Python 3 standard library only; no installation or live service is needed.</p>
-<p>From the challenge directory:</p>
-<pre class="code">
-python3 src/main.py
-python3 solution/solution.py
-</pre>
-<p>The solver also accepts an explicit CSV path. It reads only that competitor</p>
-<p>artifact, never the generator or metadata. Compare its output with the static</p>
-<p>flag in <code>challenge.yml</code>. Publish only <code>dist/beacon.csv</code> and the public prompt.</p>
-<h3>Intended solution</h3>
-<ul>
-<li>Read the <code>timeSeconds</code> and <code>amplitude</code> columns. Derive the sample rate as</li>
-</ul>
-<p>   the reciprocal of the spacing between timestamps.</p>
-<ul>
-<li>Compute an FFT and inspect magnitudes at positive frequencies, ignoring DC.</li>
-<li>Find the largest magnitude bin and convert its index to hertz with</li>
-</ul>
-<p>   <code>frequency = bin_index * sample_rate / sample_count</code>.</p>
-<ul>
-<li>Round to an integer and apply the submission format from the prompt.</li>
-</ul>
-<p>The recording contains 16,384 samples at 8,192 Hz (two seconds), giving 0.5 Hz</p>
-<p>bin spacing. All three stationary sine components land exactly on FFT bins;</p>
-<p>no windowing is needed. Their amplitudes are distinct, their summed amplitude</p>
-<p>is below one, and all frequencies are below Nyquist. The phases vary</p>
-<p>but do not encode data. Values are rounded to twelve decimal places. The reference</p>
-<p>solver uses an iterative radix-2 FFT without third-party dependencies.</p>
-<h3>Review</h3>
-<p>Confirm the CSV contains only timestamps and total amplitudes, that only the</p>
-<p>CSV is listed for download, and that the public prompt and metadata description</p>
-<p>match. Rebuilding is deterministic. Parts 2 and 3 live in</p>
-<p><code>challenges/misc/WaveCode-2</code> and <code>challenges/misc/WaveCode-3</code>.</p></div>
-    </details>
-  </section>
+    </div></div>
+  </details>
 
   <nav class="pager"><a href="../wavecode-2/">WaveCode 2 &rarr;</a></nav>
 </main>
 <script src="../../assets/app.js"></script>
 <script src="../../assets/demos.js"></script>
+<script src="../../assets/mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <footer class="site-foot">
   <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
   Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>

@@ -44,64 +44,61 @@
   
   
   
-  
-  <section class="panel">
-    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
-    <details class="writeup">
-      <summary>Show the writeup</summary>
-      <div class="writeup-body"><h2>WaveCode 3</h2>
-<p><strong>Author:</strong> Lt. Niko Copernicus</p>
-<p><strong>Category:</strong> Misc</p>
-<p><strong>Difficulty:</strong> HARD</p>
-<h3>Description</h3>
-<p>Okay, this is bad. The beacon led us to RPC WAYFARER and she&#x27;s running on fumes — life support is on its last few hours and her main computer is toast. The reactor restart authorization was never on paper; RazerPowerCo grew it into a Certus Quartz crystal, and the energy acceptor that used to charge it got fried when the reactor scrammed. The hull-strain logger caught the crystal&#x27;s last interrogation before everything went dark, so those recordings are all we&#x27;ve got. Thing is, a certus-quartz resonator doesn&#x27;t ring forever, and nobody aboard knows how to read one. I&#x27;ve gotta go help hand-crank the O2 scrubbers — can you get the authorization out of the recordings before the batteries give out?</p>
-<h3>Files Provided</h3>
-<ul>
-<li><code>0e4b0ee53f0640ce.wav</code> - Logger capture from one of the crystal&#x27;s three banks.</li>
-<li><code>10516b7a7ff9b204.wav</code> - Logger capture from another bank.</li>
-<li><code>d71b1d23309a0b2e.wav</code> - Logger capture from the last bank.</li>
-<li><code>crystal-format.md</code> - The Certus Quartz crystal and logger capture format.</li>
-<li><code>encoding.md</code> - The WaveCode transport specification used in Part 2.</li>
-</ul>
-<h3>Flag</h3>
-<p><code>flag{please_sine_here_to_keep_breathing}</code></p>
-<h3>Solution</h3>
-<ul>
-<li>The player is given three WAV captures from a Certus Quartz crystal and a format document. Nothing says which file belongs to which bank.</li>
-<li>The player measures the pilot tone at the start of each capture (130, 150, or 170 Hz) and labels the files A, B, and C.</li>
-<li>The player reads the ring-down model: 25 resonators at <code>f_i = 8 + 4*i</code> Hz, symbol amplitudes <code>symbol_i / 128</code>, each decaying as <code>exp(-t / tau_i)</code> with <code>tau_i = Q / (pi * f_i)</code> and <code>Q = 300</code>.</li>
-<li>The player slices each capture starting at the first ring-down sample (<code>t = 0</code>) and recovers the 25 starting amplitudes. A plain full-window DFT underestimates each resonator by a different amount, and a peak correction alone still leaks between neighbouring resonators, so the player fits the decaying sum (for example, least squares over sine and cosine pairs).</li>
-<li>The player rounds each amplitude times 128 to a symbol and checks the nine known header symbols <code>WC2:0010:</code>. A correct header confirms the window and the correction.</li>
-<li>The player joins the three payloads in bank order and validates the length, zero padding, and CRC-32.</li>
-<li>The recovered message is the flag.</li>
-</ul>
-<h3>Solve Script</h3>
-<p>See <code>solution/solution.py</code> for a script that automates the solution process.</p>
-<p>Usage: <code>solution/solution.py [capture.wav ...]</code></p>
-<p>The script reads only <code>dist/</code> and prints the message. Keep its output private.</p>
-<h3>Hints</h3>
-<ul>
-<li>50pts: A ringing mode fades. A measurement over the whole ring-down reports its average loudness, not the loudness at the strike.</li>
-<li>75pts: The nine header symbols are always <code>WC2:0010:</code>. You know exactly what those nine notes should be.</li>
-</ul>
-<h3>Notes</h3>
-<ul>
-<li>The drive sweep is the strike, not the message; only the samples after each burst carry data.</li>
-<li>See <code>src/main.py</code> for the builder. It reads <code>src/packet.txt</code> and regenerates all three captures.</li>
-<li><code>solution/wavecode.py</code> holds the shared constants and the payload helpers.</li>
-<li>There is no error correction. The capture is deterministic, so the fixed header and the CRC are the only checks needed.</li>
-<li>Rebuild and re-solve after any change to the message, the gain, <code>Q</code>, or the timing. The recovered message must match the flag above.</li>
-<li>Install dependencies with <code>python3 -m pip install -r requirements.txt</code>, then run <code>python3 src/main.py</code> and <code>python3 solution/solution.py</code>. Verified on Python 3.11.2 with NumPy 1.24.2; Python 3.9 or newer should work.</li>
-</ul>
-<h3>Techniques / Tags</h3>
-<p><code>fft</code>, <code>dsp</code>, <code>transient-analysis</code>, <code>piezoelectric</code>, <code>waveforms</code></p></div>
-    </details>
+  <section class="panel flag-panel">
+    <h2>Submit the flag</h2>
+    <p class="panel-note">Try the challenge yourself, then check your recovered flag here.</p>
+    <form class="flag-form" data-slug="wavecode-3" data-answer-url="../../data/answers.json" novalidate>
+      <input type="text" name="flag" placeholder="flag{...}" autocomplete="off" spellcheck="false" aria-label="Flag">
+      <button type="submit" class="button">Submit flag</button>
+    </form>
+    <p class="flag-status" role="status"></p>
   </section>
+  
+  <details class="panel walkthrough-gate" data-slug="wavecode-3">
+    <summary>
+      <span class="wt-heading">Solution Walkthrough</span>
+      <span class="wt-badge">spoilers</span>
+      <span class="wt-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="walkthrough-inner"><div class="demo walkthrough">
+<p class="panel-note">The intended solution, broken down step by step — the reasoning and the commands exactly as a solver would work through them.</p>
+<ol class="demo-steps">
+<li class="demo-step">
+<p>The player is given three WAV captures from a Certus Quartz crystal and a format document. Nothing says which file belongs to which bank.</p>
+</li>
+<li class="demo-step">
+<p>The player measures the pilot tone at the start of each capture (130, 150, or 170 Hz) and labels the files A, B, and C.</p>
+</li>
+<li class="demo-step">
+<p>The player reads the ring-down model: 25 resonators at \(f_i = 8 + 4i\) Hz, symbol amplitudes \(\text{symbol}_i / 128\), each decaying as \(\exp(-t / \tau_i)\) with \(\tau_i = Q / (\pi f_i)\) and \(Q = 300\).</p>
+</li>
+<li class="demo-step">
+<p>The player slices each capture starting at the first ring-down sample (\(t = 0\)) and recovers the 25 starting amplitudes. A plain full-window DFT underestimates each resonator by a different amount, and a peak correction alone still leaks between neighbouring resonators, so the player fits the decaying sum (for example, least squares over sine and cosine pairs).</p>
+</li>
+<li class="demo-step">
+<p>The player rounds each amplitude times 128 to a symbol and checks the nine known header symbols <code>WC2:0010:</code>. A correct header confirms the window and the correction.</p>
+</li>
+<li class="demo-step">
+<p>The player joins the three payloads in bank order and validates the length, zero padding, and CRC-32.</p>
+</li>
+<li class="demo-step">
+<p>The recovered message is the flag.</p>
+</li>
+</ol>
+<div class="demo-result">
+<p class="demo-result-label">Recovered flag: </p>
+<code class="demo-result-flag">flag{please_sine_here_to_keep_breathing}</code>
+<p class="demo-result-note">This is the value the intended solution produces.</p>
+</div>
+</div></div>
+  </details>
 
   <nav class="pager"><a href="../wavecode-2/">&larr; WaveCode 2</a></nav>
 </main>
 <script src="../../assets/app.js"></script>
 <script src="../../assets/demos.js"></script>
+<script src="../../assets/mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <footer class="site-foot">
   <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
   Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>

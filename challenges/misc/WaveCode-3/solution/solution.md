@@ -24,8 +24,8 @@ Okay, this is bad. The beacon led us to RPC WAYFARER and she's running on fumes 
 
 1. The player is given three WAV captures from a Certus Quartz crystal and a format document. Nothing says which file belongs to which bank.
 2. The player measures the pilot tone at the start of each capture (130, 150, or 170 Hz) and labels the files A, B, and C.
-3. The player reads the ring-down model: 25 resonators at `f_i = 8 + 4*i` Hz, symbol amplitudes `symbol_i / 128`, each decaying as `exp(-t / tau_i)` with `tau_i = Q / (pi * f_i)` and `Q = 300`.
-4. The player slices each capture starting at the first ring-down sample (`t = 0`) and recovers the 25 starting amplitudes. A plain full-window DFT underestimates each resonator by a different amount, and a peak correction alone still leaks between neighbouring resonators, so the player fits the decaying sum (for example, least squares over sine and cosine pairs).
+3. The player reads the ring-down model: 25 resonators at \(f_i = 8 + 4i\) Hz, symbol amplitudes \(\text{symbol}_i / 128\), each decaying as \(\exp(-t / \tau_i)\) with \(\tau_i = Q / (\pi f_i)\) and \(Q = 300\).
+4. The player slices each capture starting at the first ring-down sample (\(t = 0\)) and recovers the 25 starting amplitudes. A plain full-window DFT underestimates each resonator by a different amount, and a peak correction alone still leaks between neighbouring resonators, so the player fits the decaying sum (for example, least squares over sine and cosine pairs).
 5. The player rounds each amplitude times 128 to a symbol and checks the nine known header symbols `WC2:0010:`. A correct header confirms the window and the correction.
 6. The player joins the three payloads in bank order and validates the length, zero padding, and CRC-32.
 7. The recovered message is the flag.

@@ -22,7 +22,7 @@
   <ul class="chips">
     <li class="chip">Cryptography</li>
     <li class="chip diff-hard">Hard</li>
-    <li class="chip mode-browser-demo">Playable in browser</li>
+    
     
   </ul>
 
@@ -34,55 +34,40 @@
     <ul class="downloads"><li><a href="../../dl/droning-on/encrypted.txt">encrypted.txt</a><span class="size">788 B</span></li></ul>
   </section>
   
-  <section class="panel">
-    <h2>Try it in your browser</h2>
-    <p class="panel-note">The real artifact, solved by JavaScript in this page, with every
-    intermediate value printed as it goes. Nothing is uploaded, there is no backend, and the
-    flag shown at the end is derived from that run — no stored answer is read.</p>
+  
+  
+  
+  <section class="panel flag-panel">
+    <h2>Submit the flag</h2>
+    <p class="panel-note">Try the challenge yourself, then check your recovered flag here.</p>
+    <form class="flag-form" data-slug="droning-on" data-answer-url="../../data/answers.json" novalidate>
+      <input type="text" name="flag" placeholder="flag{...}" autocomplete="off" spellcheck="false" aria-label="Flag">
+      <button type="submit" class="button">Submit flag</button>
+    </form>
+    <p class="flag-status" role="status"></p>
+  </section>
+  
+  <details class="panel walkthrough-gate" data-slug="droning-on">
+    <summary>
+      <span class="wt-heading">Solution Walkthrough</span>
+      <span class="wt-badge">spoilers</span>
+      <span class="wt-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="walkthrough-inner"><p class="panel-note">A guided walkthrough of the intended solution: the real
+    artifact is processed by JavaScript in this page and every intermediate value is rendered
+    step by step. It runs entirely in your browser, and the recovered flag is shown as the
+    conclusion of the computation.</p>
     <div class="demo" data-demo="wiener">
       <script type="application/json" class="demo-config">{"demo": "wiener", "artifacts": {"encrypted.txt": "../../dl/droning-on/encrypted.txt"}}</script>
-    </div>
-  </section>
-  
-  
-  
-  
-  <section class="panel">
-    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
-    <details class="writeup">
-      <summary>Show the writeup</summary>
-      <div class="writeup-body"><h2>Droning On</h2>
-<p><strong>Category:</strong> Cryptography</p>
-<p><strong>Difficulty:</strong> Hard</p>
-<p><strong>Author:</strong> Lt. Niko Copernicus</p>
-<h3>Description (what the competitor will see)</h3>
-<p>There seems to be an enemy drone cluster blockading a planet that has vital resources. Communications intercepted some of the inter-drone messages, but they&#x27;re all encrypted and I can&#x27;t figure out what they&#x27;re using. Take a crack at it for me.</p>
-<h3>Files Provided</h3>
-<ul>
-<li><code>encrypted.txt</code> - The intercepted message and the public key of the drone that sent it</li>
-</ul>
-<h3>Flag</h3>
-<p><code>flag{choose_e_not_d}</code></p>
-<h3>Solution</h3>
-<ul>
-<li>Player realizes this is probably also RSA, but now e is much larger than is standard.</li>
-<li>Player researches large e values and finds that it likely means d is small, allowing Wiener&#x27;s attack to be used.</li>
-<li>Player implements Wiener&#x27;s attack and recovers the private key.</li>
-<li>Player uses the private key to decrypt the message and recover the flag.</li>
-</ul>
-<h3>Notes</h3>
-<p>d = 0x4a7e11f545856dd6fb7ab6eb43170632f259228c056d3c96d81abcefd0ac8365</p>
-<h3>Solve Script</h3>
-<p>See <code>solution/solution.py</code></p>
-<h3>Techniques / Tags</h3>
-<p><code>rsa</code></p></div>
-    </details>
-  </section>
+    </div></div>
+  </details>
 
   <nav class="pager"><a href="../swarm-key-shuffle/">Swarm Key Shuffle &rarr;</a></nav>
 </main>
 <script src="../../assets/app.js"></script>
 <script src="../../assets/demos.js"></script>
+<script src="../../assets/mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <footer class="site-foot">
   <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
   Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>

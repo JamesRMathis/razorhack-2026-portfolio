@@ -44,13 +44,12 @@
 
   
   
-  
-  
-  <section class="panel">
+    <section class="panel physical-panel">
     <h2>In-person challenge</h2>
-    <p>This one was played with physical props at the venue &mdash; shares handed out by
-    game masters, printed share cards and NFC tags. There is no online instance, so the
-    panel below covers the design and the solve.</p>
+    <p class="physical-kicker">Shares hidden around the venue</p>
+    <p class="physical-lede">Played in person at the venue. The flight-plan key is a 9-of-5 threshold scheme: five shares were printed on wall cards with NFC tags, and four more were handed out through other ship systems and materials.</p>
+    <ul class="physical-points"><li>Collect any five of the nine shares from publicly accessible competition areas — never by tampering with venue property.</li><li>Each share is a point (x, f(x)) of a degree-4 polynomial over the published modulus.</li><li>Lagrange interpolation recovers the constant term, and its big-endian bytes decode to the flag.</li></ul>
+    <p class="physical-foot">The gallery below documents the printed wall shares; the Solution Walkthrough reconstructs the key.</p>
   </section>
   
   <section class="panel">
@@ -173,76 +172,54 @@
     <p class="gallery-outro">The printed card never carried the value. Each one shows only the share index, the threshold, the public modulus and the instructions; the actual (x, y) point lives on an NTAG213 tag written behind the dashed circle. The values listed here come straight from src/shares.txt, the same table the reference solver reads, so the pictures and the challenge cannot disagree.</p>
   </section>
   
-  <section class="panel">
-    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
-    <details class="writeup">
-      <summary>Show the writeup</summary>
-      <div class="writeup-body"><h2>Are We There Yet?</h2>
-<p><strong>Category:</strong> Cryptography</p>
-<p><strong>Difficulty:</strong> Medium</p>
-<p><strong>Author:</strong> Lt. Niko Copernicus</p>
-<h3>Description</h3>
-<p>Navigation has reported that the ship is beginning to drift from the expected course. The navigation system takes in a new flight plan each day and loads the instructions into memory. We keep backups of each day&#x27;s flight plan in an encrypted archive in case something goes wrong, but the encryption key is split into multiple shares to prevent a single point of failure. There are 9 total shares but only 5 are required to reconstruct the key. 5 shares are physically located around the ship and the other 4 are distributed in other ship systems and materials.</p>
-<p>The modulus for each share is <code>0xa105db01c4ca6f21c129479c720f425a4b20ec314b326ee6080079cbadcb4b71</code>.</p>
-<p><strong>DISCLAIMER:</strong></p>
-<p>All physical challenge elements are located in publicly accessible competition areas and can be found without damaging, disassembling, moving, or tampering with venue property.</p>
-<p>Do <strong>not</strong>:</p>
-<ul>
-<li>Enter staff-only, locked, restricted, or otherwise off-limits areas.</li>
-<li>Open cabinets, ceiling tiles, wall panels, electrical boxes, equipment, or furniture.</li>
-<li>Move heavy furniture or venue equipment.</li>
-<li>Unplug, disconnect, dismantle, or modify anything.</li>
-<li>Climb on furniture, fixtures, railings, or other structures.</li>
-<li>Remove NFC tags or other challenge props from where they are placed.</li>
-</ul>
-<p>If finding a challenge item would require any of the above, <strong>it is not there</strong>.</p>
-<p>When in doubt, ask a Game Master before interacting with something.</p>
-<h3>Files Provided</h3>
-<p>No files provided. Shares will be distributed among other challenges and around the venue.</p>
-<h3>Flag</h3>
-<p><code>flag{sharing_is_caring}</code></p>
-<h3>Solution</h3>
-<p>The provided data describes a polynomial over the finite field modulo <code>p</code>:</p>
-<pre class="code">
-f(x) = a_0 + a_1*x + ... + a_(t-1)*x^(t-1) mod p
-</pre>
-<p>Each share is a point <code>(x_i, f(x_i))</code>. With at least <code>t</code> distinct shares, recover the constant</p>
-<p>term <code>a_0 = f(0)</code> using Lagrange interpolation:</p>
-<pre class="code">
-f(0) = sum(y_i * product((-x_j) / (x_i - x_j))) mod p
-</pre>
-<p>All division is performed in the finite field, so each denominator is replaced by its modular</p>
-<p>inverse modulo <code>p</code>. The instance has a threshold of five, so any five distinct valid shares are</p>
-<p>enough.</p>
-<p>After interpolation, convert the recovered integer to a big-endian byte string. Decoding those</p>
-<p>bytes as text yields the flag.</p>
-<h3>Solve Script</h3>
-<p>See <code>solution.py</code></p>
-<h3>Techniques / Tags</h3>
-<p><code>cryptography</code></p>
-<h3>Setup / Deployment Notes</h3>
-<p>The shares will be hidden in various other challenges and around the physical premises.</p>
-<ul>
-<li>x = 1</li>
-<li>x = 2 -&gt; Jayden</li>
-<li>x = 3</li>
-<li>x = 4 -&gt; Flyer</li>
-<li>x = 5 -&gt; Website</li>
-<li>x = 6</li>
-<li>x = 7</li>
-<li>x = 8</li>
-<li>x = 9 -&gt; Rowyn</li>
-</ul>
-<p>The generator&#x27;s seeded output does not reproduce the committed values; <code>shares.txt</code> is the source of truth. Regenerate the print artifacts with <code>src/print/make_share_cards.py</code> after editing it.</p>
-<h3>Printed share cards</h3>
-<p><code>src/print/</code> holds the printable NFC cards and tag payloads. By default print <code>share-01.pdf</code>, <code>share-03.pdf</code>, <code>share-06.pdf</code>, <code>share-07.pdf</code>, and <code>share-08.pdf</code> — the five shares with no other listed location. Write each tag from <code>nfc_payloads.txt</code> and mount it behind the dashed circle on the card. <code>src/print/README.md</code> has the full print, tag-writing, and placement procedure. Shares x = 2/4/5/9 are the crew/material handouts and do not get wall cards.</p></div>
-    </details>
+  <section class="panel flag-panel">
+    <h2>Submit the flag</h2>
+    <p class="panel-note">Try the challenge yourself, then check your recovered flag here.</p>
+    <form class="flag-form" data-slug="are-we-there-yet" data-answer-url="../../data/answers.json" novalidate>
+      <input type="text" name="flag" placeholder="flag{...}" autocomplete="off" spellcheck="false" aria-label="Flag">
+      <button type="submit" class="button">Submit flag</button>
+    </form>
+    <p class="flag-status" role="status"></p>
   </section>
+  
+  <details class="panel walkthrough-gate" data-slug="are-we-there-yet">
+    <summary>
+      <span class="wt-heading">Solution Walkthrough</span>
+      <span class="wt-badge">spoilers</span>
+      <span class="wt-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="walkthrough-inner"><div class="demo walkthrough">
+<p class="panel-note">The intended solution, broken down step by step — the reasoning and the commands exactly as a solver would work through them.</p>
+<ol class="demo-steps">
+<li class="demo-step">
+<p>The provided data describes a polynomial over the finite field modulo \(p\):</p>
+<div class="math-block">\[f(x) = a_0 + a_1 x + \cdots + a_{t-1} x^{t-1} \pmod{p}\]</div>
+</li>
+<li class="demo-step">
+<p>Each share is a point \((x_i, f(x_i))\). With at least \(t\) distinct shares, recover the constant term \(a_0 = f(0)\) using Lagrange interpolation:</p>
+<div class="math-block">\[f(0) = \sum_i y_i \prod_{j \ne i} \frac{-x_j}{x_i - x_j} \pmod{p}\]</div>
+</li>
+<li class="demo-step">
+<p>All division is performed in the finite field, so each denominator is replaced by its modular inverse modulo \(p\). The instance has a threshold of five, so any five distinct valid shares are enough.</p>
+</li>
+<li class="demo-step">
+<p>After interpolation, convert the recovered integer to a big-endian byte string. Decoding those bytes as text yields the flag.</p>
+</li>
+</ol>
+<div class="demo-result">
+<p class="demo-result-label">Recovered flag: </p>
+<code class="demo-result-flag">flag{sharing_is_caring}</code>
+<p class="demo-result-note">This is the value the intended solution produces.</p>
+</div>
+</div></div>
+  </details>
 
   <nav class="pager"><a href="../recalculating-make-a-u-turn/">Recalculating... Make a U-Turn &rarr;</a></nav>
 </main>
 <script src="../../assets/app.js"></script>
 <script src="../../assets/demos.js"></script>
+<script src="../../assets/mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <footer class="site-foot">
   <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
   Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>

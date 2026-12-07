@@ -20,12 +20,12 @@ The relay is live. See `protocol.txt` for the commands and key rules.
 
 ## Solution
 
-1. Connect to the relay and send `KEY`. The relay returns a 1024-bit `N`, a large `e`, an encrypted `C`, and a session id.
-2. The relay samples `d` with `0.255 <= log_N(d) <= 0.265` (service-side only; the public protocol does not state the bound). This is the same small-`d` shape as Droning On, but further out.
-3. Wiener's attack only reaches `d < N^0.25 / 3`, so continued fractions fail.
-4. Use Boneh–Durfee for `d < N^0.292`. Build the Herrmann–May lattice for `f(x, y) = x(N + 1 + y) + 1`, run LLL/BKZ, and take resultants of two short polynomials.
-5. A root `y0 = -(p + q)` gives `phi(N) = N + 1 + y0`, so `d = e^-1 mod phi(N)`. Verify with `pow(2, e*d, N) == 2`.
-6. Decrypt the token: `pow(C, d, N)` as 16 big-endian bytes.
+1. Connect to the relay and send `KEY`. The relay returns a 1024-bit \(N\), a large \(e\), an encrypted \(C\), and a session id.
+2. The relay samples \(d\) with \(0.255 \le \log_N(d) \le 0.265\) (service-side only; the public protocol does not state the bound). This is the same small-\(d\) shape as Droning On, but further out.
+3. Wiener's attack only reaches \(d < N^{0.25}/3\), so continued fractions fail.
+4. Use Boneh–Durfee for \(d < N^{0.292}\). Build the Herrmann–May lattice for \(f(x, y) = x(N + 1 + y) + 1\), run LLL/BKZ, and take resultants of two short polynomials.
+5. A root \(y_0 = -(p + q)\) gives \(\varphi(N) = N + 1 + y_0\), so \(d \equiv e^{-1} \pmod{\varphi(N)}\). Verify with \(2^{ed} \equiv 2 \pmod{N}\).
+6. Decrypt the token: \(C^d \bmod N\) as 16 big-endian bytes.
 7. Send `AUTH <session> <token-hex>`. The relay releases the flag.
 
 Each session uses a fresh key and token, so the attack must run against the live values. Validate an implementation on locally generated keys with known parameters before spending a relay session.

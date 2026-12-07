@@ -22,7 +22,7 @@
   <ul class="chips">
     <li class="chip">Cryptography</li>
     <li class="chip diff-medium">Medium</li>
-    <li class="chip mode-service-http">Live service</li>
+    <li class="chip mode-service">Live service</li>
     
   </ul>
 
@@ -30,66 +30,72 @@
 
   
   
-  
   <section class="panel">
-    <h2>Live service</h2>
-    <p class="live"><a class="button" href="https://razorhack-ticket-1024.onrender.com" target="_blank" rel="noopener">Open the live service &rarr;</a></p>
-    <pre class="code">cd challenges/cryptography/Ticket-1024
-docker compose up --build</pre>
+    <h2>Connection information</h2>
+    <p class="panel-note">The challenge service is live. Reach it at:</p>
+    <p class="live"><a class="button" href="https://razorhack-ticket-1024.onrender.com" target="_blank" rel="noopener">https://razorhack-ticket-1024.onrender.com</a></p>
   </section>
   
   
   
-  <section class="panel">
-    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
-    <details class="writeup">
-      <summary>Show the writeup</summary>
-      <div class="writeup-body"><h2>Ticket #1024</h2>
-<p><strong>Category:</strong> Cryptography</p>
-<p><strong>Difficulty:</strong> Medium</p>
-<p><strong>Author:</strong> Lt. Niko Copernicus</p>
-<h3>Description (what the competitor will see)</h3>
-<p>The on-board telescope is acting up again??? They only call when something breaks! I guess I could pull another all-nighter... actually, could you take this over for me? I have way too much on my plate. I have no idea what went wrong, but you can connect to the telescope&#x27;s <a href="https://razorhack-ticket-1024.onrender.com">control panel</a> and go through the error logs. The only problem is I forgot the credentials for the admin account... but I&#x27;m sure you&#x27;re smart enough to figure it out.</p>
-<h3>Files Provided</h3>
-<ul>
-<li>N/A</li>
-</ul>
-<h3>Flag</h3>
-<p><code>flag{ecb_not_for_me}</code></p>
-<h3>Solution</h3>
-<ul>
-<li>Player connects to control panel and sees forms to request access.</li>
-<li>Player receives access cookie. They are then presented with visuals one would expect to see in a viewing session.</li>
-<li>Player views page cookies and sees that the <code>session</code> cookie is a base16-encoded string with <code>.</code> characters delimiting groups of 16, hinting at the block-based encryption.</li>
-<li>Player requests access with a different crew ID. They then view the page cookies again and see that the <code>session</code> cookie has changed, but is still a base16-encoded string with <code>.</code> characters delimiting groups of 16.</li>
-<li>Player looks into block-based encryption and realizes that the <code>session</code> cookie is likely encrypted using DES in ECB mode, which is vulnerable to a cut-and-paste attack.</li>
-<li>Player tests where the block boundary after the crew ID ends is by creating accounts with increasing lengths of any character (e.g., <code>a</code>, <code>aa</code>, <code>aaa</code>, etc.) and observing the resulting <code>session</code> cookie. When the second block stops changing, they have found the block boundary. They find that the block boundary is after 2 characters of the crew ID.</li>
-<li>Player creates a new account starting with 2 random characters and then appends the string <code>&amp;role=admin     </code> to the end of the crew ID. They will have to guess the format of the session string but it is a standard format they will see on tutorial sites. The extra spaces are for padding to the block size. They then log in and view the <code>session</code> cookie, which now has the <code>&amp;role=admin</code> string in it in 2 blocks.</li>
-<li>Player removes the remaining blocks from the <code>session</code> cookie after the <code>&amp;role=admin</code> string, allowing them to log in as the admin user and view the flag. The correct <code>session</code> cookie will be <code>41c80772a821a1bf.1de386aad9beb3bc.31b6b7b132031ac6.99f355f0b23adb80</code>.</li>
-</ul>
-<h3>Solve Script</h3>
-<ul>
-<li>See <code>solution/solution.py</code> for a script that automates the above steps and retrieves the flag.</li>
-</ul>
-<h3>Hints</h3>
-<ul>
-<li>Free: The server uses spaces to pad the crew ID to the block size of the encryption algorithm.</li>
-</ul>
-<h3>Notes</h3>
-<ul>
-<li>The password for the zip file is <code>N15c@D$YT8ASpc@7%0</code></li>
-<li>The zip was rebuilt just before CTF start so it carried the MAST observation data published as of 2026-11-06; MAST keeps adding observations, so rebuilding later changes the known-plaintext bytes. The 8-3-2026 data shipped in <code>dist/</code> is the verified set.</li>
-<li>Zip build command: <code>zip -0 -e errorLogs.zip observation.fits error.log</code> in <code>src/static</code></li>
-</ul>
-<h3>Techniques / Tags</h3>
-<p><code>ecb</code></p></div>
-    </details>
+  <section class="panel flag-panel">
+    <h2>Submit the flag</h2>
+    <p class="panel-note">Try the challenge yourself, then check your recovered flag here.</p>
+    <form class="flag-form" data-slug="ticket-1024" data-answer-url="../../data/answers.json" novalidate>
+      <input type="text" name="flag" placeholder="flag{...}" autocomplete="off" spellcheck="false" aria-label="Flag">
+      <button type="submit" class="button">Submit flag</button>
+    </form>
+    <p class="flag-status" role="status"></p>
   </section>
+  
+  <details class="panel walkthrough-gate" data-slug="ticket-1024">
+    <summary>
+      <span class="wt-heading">Solution Walkthrough</span>
+      <span class="wt-badge">spoilers</span>
+      <span class="wt-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="walkthrough-inner"><div class="demo walkthrough">
+<p class="panel-note">The intended solution, broken down step by step — the reasoning and the commands exactly as a solver would work through them.</p>
+<ol class="demo-steps">
+<li class="demo-step">
+<p>Player connects to control panel and sees forms to request access.</p>
+</li>
+<li class="demo-step">
+<p>Player receives access cookie. They are then presented with visuals one would expect to see in a viewing session.</p>
+</li>
+<li class="demo-step">
+<p>Player views page cookies and sees that the <code>session</code> cookie is a base16-encoded string with <code>.</code> characters delimiting groups of 16, hinting at the block-based encryption.</p>
+</li>
+<li class="demo-step">
+<p>Player requests access with a different crew ID. They then view the page cookies again and see that the <code>session</code> cookie has changed, but is still a base16-encoded string with <code>.</code> characters delimiting groups of 16.</p>
+</li>
+<li class="demo-step">
+<p>Player looks into block-based encryption and realizes that the <code>session</code> cookie is likely encrypted using DES in ECB mode, which is vulnerable to a cut-and-paste attack.</p>
+</li>
+<li class="demo-step">
+<p>Player tests where the block boundary after the crew ID ends is by creating accounts with increasing lengths of any character (e.g., <code>a</code>, <code>aa</code>, <code>aaa</code>, etc.) and observing the resulting <code>session</code> cookie. When the second block stops changing, they have found the block boundary. They find that the block boundary is after 2 characters of the crew ID.</p>
+</li>
+<li class="demo-step">
+<p>Player creates a new account starting with 2 random characters and then appends the string <code>&amp;role=admin     </code> to the end of the crew ID. They will have to guess the format of the session string but it is a standard format they will see on tutorial sites. The extra spaces are for padding to the block size. They then log in and view the <code>session</code> cookie, which now has the <code>&amp;role=admin</code> string in it in 2 blocks.</p>
+</li>
+<li class="demo-step">
+<p>Player removes the remaining blocks from the <code>session</code> cookie after the <code>&amp;role=admin</code> string, allowing them to log in as the admin user and view the flag. The correct <code>session</code> cookie will be <code>41c80772a821a1bf.1de386aad9beb3bc.31b6b7b132031ac6.99f355f0b23adb80</code>.</p>
+</li>
+</ol>
+<div class="demo-result">
+<p class="demo-result-label">Recovered flag: </p>
+<code class="demo-result-flag">flag{ecb_not_for_me}</code>
+<p class="demo-result-note">This is the value the intended solution produces.</p>
+</div>
+</div></div>
+  </details>
 
   <nav class="pager"><a href="../../index.html">&larr; All challenges</a></nav>
 </main>
 <script src="../../assets/app.js"></script>
 <script src="../../assets/demos.js"></script>
+<script src="../../assets/mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <footer class="site-foot">
   <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
   Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>

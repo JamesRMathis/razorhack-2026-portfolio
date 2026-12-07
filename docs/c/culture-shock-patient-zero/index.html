@@ -22,7 +22,7 @@
   <ul class="chips">
     <li class="chip">Misc</li>
     <li class="chip diff-medium">Medium</li>
-    <li class="chip mode-service-http">Live service</li>
+    <li class="chip mode-service">Live service</li>
     
   </ul>
 
@@ -36,115 +36,69 @@
     <ul class="downloads"><li><a href="../../dl/culture-shock-patient-zero/target.txt">target.txt</a><span class="size">248 B</span></li></ul>
   </section>
   
-  
   <section class="panel">
-    <h2>Live service</h2>
-    <p class="live"><a class="button" href="https://razorhack-culture-shock-patient-zero.onrender.com" target="_blank" rel="noopener">Open the live service &rarr;</a></p>
-    <pre class="code">cd challenges/misc/Culture Shock - Patient Zero
-docker compose up --build</pre>
+    <h2>Connection information</h2>
+    <p class="panel-note">The challenge service is live. Reach it at:</p>
+    <p class="live"><a class="button" href="https://razorhack-culture-shock-patient-zero.onrender.com" target="_blank" rel="noopener">https://razorhack-culture-shock-patient-zero.onrender.com</a></p>
   </section>
   
   
   
-  <section class="panel">
-    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
-    <details class="writeup">
-      <summary>Show the writeup</summary>
-      <div class="writeup-body"><h2>Solution — Culture Shock - Patient Zero</h2>
-<p><strong>Flag:</strong> <code>flag{it&#x27;s_alive!!!1!}</code></p>
-<h3>What the challenge is</h3>
-<p>The player is handed <code>target.txt</code>: a <strong>12×12</strong> snapshot of the colony at generation 3. They must</p>
-<p>find a starting board (generation 0) that, when evolved <strong>3 generations</strong> under B3/S23 with a</p>
-<p>*radius-2 neighbor ring*, reproduces that snapshot exactly. Boards are compared on dimensions and</p>
-<p>cells only — the <code>generation:</code> field in a submission is ignored.</p>
-<p>The rule differs from ordinary Life in the neighborhood. A cell&#x27;s neighbors are the 16 cells at</p>
-<p>Chebyshev distance <strong>exactly 2</strong>:</p>
-<pre class="code">
-. . X X X . .        X = neighbor
-. . X . X . .        (the inner 3x3, including the 8 directly
-. X . O . X .         adjacent cells, is NOT counted)
-. . X . X . .
-. . X X X . .
-</pre>
-<p>Cells outside the grid are permanently dead (hard walls, no torus wrapping). This is the single</p>
-<p>most common way to get a &quot;correct-looking&quot; answer that still fails: wrapping the edges changes</p>
-<p>the evolution completely.</p>
-<h3>Solving it</h3>
-<ul>
-<li><strong>Read the rule out of the page.</strong> <code>src/index.html</code> (served at the challenge address) ships</li>
-</ul>
-<p>   the whole engine in plain JavaScript: <code>ringOffsets()</code>, <code>countneighbors()</code>, <code>step()</code>, plus the</p>
-<p>   exported plain-text board format. Nothing is minified or hidden — the difficulty is the</p>
-<p>   reverse problem, not the rule.</p>
-<ul>
-<li><strong>Confirm the target.</strong> <code>GET /target</code> (or <code>dist/target.txt</code>) gives the goal board. The 12×12</li>
-</ul>
-<p>   submission size is enforced, which tells you the board dimensions the seed must have.</p>
-<ul>
-<li><strong>Solve the reverse problem.</strong> Forward evolution is deterministic, so any candidate seed can</li>
-</ul>
-<p>   be checked cheaply. Three practical approaches:</p>
-<ul>
-<li><strong>Unroll and hand it to a SAT/SMT solver (what the reference does).</strong> Give every cell one</li>
-</ul>
-<p>     Boolean per generation. For each cell, sum its 16 radius-2 neighbors and assert the B3/S23</p>
-<p>     rule (<code>next ⇔ neighbors == 3 ∨ (alive ∧ neighbors == 2)</code>); assert that generation 3 equals</p>
-<p>     the target and let the solver find generation 0. Cardinality constraints (<code>PbEq</code> in z3, or a</p>
-<p>     cardinality encoding in PySAT) keep the model exact. On a 12×12 board this solves in a few</p>
-<p>     seconds.</p>
-<ul>
-<li><strong>Local search / hill climbing:</strong> score a candidate by how many cells of its 3rd generation</li>
-</ul>
-<p>     differ from the target, then flip a few cells and keep improvements. The rule is chaotic, so</p>
-<p>     restarts matter more than clever moves. Works for shallow searches but is unreliable here.</p>
-<ul>
-<li><strong>Reverse row search:</strong> a target cell depends on cells two rows/columns away, so you can</li>
-</ul>
-<p>     enumerate candidate rows from the top and prune partial boards that already contradict the</p>
-<p>     target. This is the deterministic alternative to SAT.</p>
-<p>   Because the forward map is many-to-one, many different gen-0 boards reach the same target —</p>
-<p>   you only need one.</p>
-<ul>
-<li><strong>Submit.</strong> POST the board to <code>/submit</code> in the same plain-text format the page exports:</li>
-</ul>
-<pre class="code">
-curl -s -X POST --data-binary @candidate.txt \
-     -H &#x27;Content-Type: text/plain&#x27; http://&lt;host&gt;:40817/submit
-</pre>
-<p>or just draw it in the editor and press <strong>Submit</strong>. A match returns the flag; anything else</p>
-<p>returns the generation-3 population versus the target&#x27;s so you can tell how close you were.</p>
-<h3>Reference solution</h3>
-<p><code>solution/solve.py</code> models the reverse problem directly with <strong>z3</strong>: it unrolls the automaton for</p>
-<p>3 generations over 12×12 Boolean variables, encodes every cell update with pseudo-Boolean</p>
-<p>cardinality constraints, asserts that generation 3 equals <code>dist/target.txt</code>, and lets z3 recover</p>
-<p>generation 0. It reads <strong>only the competitor handout</strong> (<code>dist/target.txt</code>) plus the shared rule</p>
-<p>engine (<code>src/ringlife.py</code>) — never <code>solution/seed.txt</code> or <code>src/target.txt</code> — then verifies the</p>
-<p>seed locally and POSTs it.</p>
-<pre class="code">
-pip install -r solution/requirements.txt   # z3-solver
-python3 solution/solve.py --url http://localhost:40817
-</pre>
-<p>It prints the recovered seed, a local verification line, and the flag.</p>
-<p><code>solution/seed.txt</code> is the <strong>recorded generator seed</strong> (16 live cells), kept so the challenge can</p>
-<p>be rebuilt deterministically. <code>solve.py</code> does not use it and normally finds a *different* valid</p>
-<p>seed (for example 43 live cells) — that is expected, because the forward map is many-to-one.</p>
-<h3>Regenerating the pair</h3>
-<pre class="code">
-python3 src/make_target.py            # deterministic: 12x12, 3 generations, RNG_SEED = 20261106, density 0.1
-cp src/target.txt dist/target.txt     # refresh the competitor handout
-</pre>
-<p><code>make_target.py</code> writes both <code>src/target.txt</code> (the answer key, never shipped) and</p>
-<p><code>solution/seed.txt</code> (the recorded seed). If you change <code>RING_RADIUS</code>, <code>WRAP</code>, the board size, or</p>
-<p><code>GENERATIONS</code>, regenerate — and keep <code>GENERATIONS</code> in sync across <code>src/app.py</code> and</p>
-<p><code>solution/solve.py</code>. Note that 3 generations on a larger board (for example 34×34) would be far harder than 12×12; the board</p>
-<p>was deliberately shrunk so the reverse search stays tractable for competitors.</p></div>
-    </details>
+  <section class="panel flag-panel">
+    <h2>Submit the flag</h2>
+    <p class="panel-note">Try the challenge yourself, then check your recovered flag here.</p>
+    <form class="flag-form" data-slug="culture-shock-patient-zero" data-answer-url="../../data/answers.json" novalidate>
+      <input type="text" name="flag" placeholder="flag{...}" autocomplete="off" spellcheck="false" aria-label="Flag">
+      <button type="submit" class="button">Submit flag</button>
+    </form>
+    <p class="flag-status" role="status"></p>
   </section>
+  
+  <details class="panel walkthrough-gate" data-slug="culture-shock-patient-zero">
+    <summary>
+      <span class="wt-heading">Solution Walkthrough</span>
+      <span class="wt-badge">spoilers</span>
+      <span class="wt-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="walkthrough-inner"><div class="demo walkthrough">
+<p class="panel-note">The intended solution, broken down step by step — the reasoning and the commands exactly as a solver would work through them.</p>
+<ol class="demo-steps">
+<li class="demo-step">
+<h4>Read the rule out of the page</h4>
+<p><code>src/index.html</code> (served at the challenge address) ships the whole engine in plain JavaScript: <code>ringOffsets()</code>, <code>countneighbors()</code>, <code>step()</code>, plus the exported plain-text board format. Nothing is minified or hidden — the difficulty is the reverse problem, not the rule.</p>
+</li>
+<li class="demo-step">
+<h4>Confirm the target</h4>
+<p><code>GET /target</code> (or <code>dist/target.txt</code>) gives the goal board. The 12×12 submission size is enforced, which tells you the board dimensions the seed must have.</p>
+</li>
+<li class="demo-step">
+<h4>Solve the reverse problem</h4>
+<p>Forward evolution is deterministic, so any candidate seed can be checked cheaply. Three practical approaches:</p>
+<ul><li><strong>Unroll and hand it to a SAT/SMT solver (what the reference does).</strong> Give every cell one Boolean per generation. For each cell, sum its 16 radius-2 neighbors and assert the B3/S23 rule (<code>next ⇔ neighbors == 3 ∨ (alive ∧ neighbors == 2)</code>); assert that generation 3 equals the target and let the solver find generation 0. Cardinality constraints (<code>PbEq</code> in z3, or a cardinality encoding in PySAT) keep the model exact. On a 12×12 board this solves in a few seconds.</li><li><strong>Local search / hill climbing:</strong> score a candidate by how many cells of its 3rd generation differ from the target, then flip a few cells and keep improvements. The rule is chaotic, so restarts matter more than clever moves. Works for shallow searches but is unreliable here.</li><li><strong>Reverse row search:</strong> a target cell depends on cells two rows/columns away, so you can enumerate candidate rows from the top and prune partial boards that already contradict the target. This is the deterministic alternative to SAT.</li></ul>
+<p>Because the forward map is many-to-one, many different gen-0 boards reach the same target — you only need one.</p>
+</li>
+<li class="demo-step">
+<h4>Submit</h4>
+<p>POST the board to <code>/submit</code> in the same plain-text format the page exports:</p>
+<pre class="artifact">curl -s -X POST --data-binary @candidate.txt \
+     -H &#x27;Content-Type: text/plain&#x27; http://&lt;host&gt;:40817/submit</pre>
+<p>or just draw it in the editor and press <strong>Submit</strong>. A match returns the flag; anything else returns the generation-3 population versus the target&#x27;s so you can tell how close you were.</p>
+</li>
+</ol>
+<div class="demo-result">
+<p class="demo-result-label">Recovered flag: </p>
+<code class="demo-result-flag">flag{it&#x27;s_alive!!!1!}</code>
+<p class="demo-result-note">This is the value the intended solution produces.</p>
+</div>
+</div></div>
+  </details>
 
   <nav class="pager"><a href="../culture-shock-nowhere-to-grow/">Culture Shock - Nowhere to Grow &rarr;</a></nav>
 </main>
 <script src="../../assets/app.js"></script>
 <script src="../../assets/demos.js"></script>
+<script src="../../assets/mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <footer class="site-foot">
   <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
   Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>

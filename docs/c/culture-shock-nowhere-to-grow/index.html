@@ -22,7 +22,7 @@
   <ul class="chips">
     <li class="chip">Misc</li>
     <li class="chip diff-medium">Medium</li>
-    <li class="chip mode-service-http">Live service</li>
+    <li class="chip mode-service">Live service</li>
     <li class="chip req">requires prerequisites, anonymize</li>
   </ul>
 
@@ -34,78 +34,70 @@
     <ul class="downloads"><li><a href="../../dl/culture-shock-nowhere-to-grow/colony.txt">colony.txt</a><span class="size">1 kB</span></li></ul>
   </section>
   
-  
   <section class="panel">
-    <h2>Live service</h2>
-    <p class="live"><a class="button" href="https://razorhack-culture-shock-nowhere-to-grow.onrender.com" target="_blank" rel="noopener">Open the live service &rarr;</a></p>
-    <pre class="code">cd challenges/misc/Culture Shock - Nowhere to Grow
-docker compose up --build</pre>
+    <h2>Connection information</h2>
+    <p class="panel-note">The challenge service is live. Reach it at:</p>
+    <p class="live"><a class="button" href="https://razorhack-culture-shock-nowhere-to-grow.onrender.com" target="_blank" rel="noopener">https://razorhack-culture-shock-nowhere-to-grow.onrender.com</a></p>
   </section>
   
   
   
-  <section class="panel">
-    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
-    <details class="writeup">
-      <summary>Show the writeup</summary>
-      <div class="writeup-body"><h2>Solution — Culture Shock - Nowhere to Grow</h2>
-<p><strong>Flag:</strong> <code>flag{and_stay_there!}</code></p>
-<h3>What the challenge is</h3>
-<p>The player gets <code>dist/colony.txt</code>: a 34×34 colony that is contained at generation 0 (no live cells in the two outermost rows/columns on any side). Under B3/S23 with a *radius-2 neighbor ring* it breaches that border on generation 1.</p>
-<p>They must submit a board that:</p>
-<ul>
-<li>keeps the same dimensions,</li>
-<li>only removes live cells from the given colony (no additions),</li>
-<li>removes at most 16 live cells,</li>
-<li>stays contained for generations 0 through 20.</li>
-</ul>
-<h3>The rule</h3>
-<p>A cell&#x27;s neighbors are the 16 cells at Chebyshev distance <strong>exactly 2</strong>:</p>
-<pre class="code">
-. X X X X X .        X = neighbor
-. X . . . X .        (the inner 3x3, including the 8 directly
-. X . O . X .         adjacent cells, is NOT counted)
-. X . . . X .
-. X X X X X .
-</pre>
-<p>Cells outside the grid are permanently dead (hard walls, no torus wrapping). Wrapping the edges changes the evolution completely and will not help.</p>
-<h3>Solving it</h3>
-<ul>
-<li><strong>Read the rule out of the page.</strong> <code>src/index.html</code> (served at the challenge address) ships the whole engine in plain JavaScript: <code>ringOffsets()</code>, <code>countneighbors()</code>, <code>step()</code>, plus the exported plain-text board format.</li>
-<li><strong>Find the generation-1 border births.</strong> For each live cell in the exclusion border at generation 1, its radius-2 ring had exactly 3 live gen-0 neighbors. Removing any one of those neighbors stops that birth.</li>
-<li><strong>Cover overlapping windows.</strong> Each side of the colony is a 13-cell line spaced two apart. That line has 11 overlapping birth windows, and one removal can cancel up to three adjacent windows. Each side therefore needs at least 4 removals; 4 sides x 4 = 16, exactly the budget.</li>
-<li><strong>Re-check the whole run.</strong> Not every optimal 4-removal cover is usable: different covers leave different cells behind, and leftovers from adjacent sides can combine at a corner on a later generation. Verify the edited board for all 20 generations (the service does this too).</li>
-<li><strong>Submit.</strong> POST the edited board in the exported plain-text format:</li>
-</ul>
-<pre class="code">
-curl -s -X POST --data-binary @candidate.txt \
-     -H &#x27;Content-Type: text/plain&#x27; http://&lt;host&gt;:40818/submit
-</pre>
-<h3>Reference solution</h3>
-<p><code>solution/removal.txt</code> is the contained board to submit (100 live cells; 16 removed). <code>solution/removals.txt</code> lists the removed cells as 0-based <code>row,column</code> pairs.</p>
-<p><code>solution/solve.py</code> derives the removals from <code>dist/colony.txt</code> directly:</p>
-<ul>
-<li>It finds the live cells on each innermost safe boundary line.</li>
-<li>It enumerates every 4-cell set that hits all 11 consecutive-triple birth windows on each line (there are only five such sets per side), preferring spread-out covers.</li>
-<li>It tests the 625 combinations across the four sides against the full 20-generation containment check and returns the first that holds.</li>
-</ul>
-<p>The earlier simple greedy is still tried first; on this instance it can leave a corner pair that breaches at generation 7, which is exactly the extra wrinkle this version adds.</p>
-<pre class="code">
-# against a running instance
-python3 solution/solve.py --url http://localhost:40818
-</pre>
-<h3>Regenerating the pair</h3>
-<pre class="code">
-python3 src/make_colony.py            # deterministic construction + self-checks
-</pre>
-<p>This rewrites <code>src/colony.txt</code>, <code>dist/colony.txt</code>, <code>solution/removal.txt</code>, and <code>solution/removals.txt</code>. Keep <code>REMOVAL_LIMIT</code>, <code>CONTAINMENT_GENERATIONS</code>, and <code>CONTAINMENT_MARGIN</code> in <code>src/ringlife.py</code> in sync with the description if you change the challenge parameters.</p></div>
-    </details>
+  <section class="panel flag-panel">
+    <h2>Submit the flag</h2>
+    <p class="panel-note">Try the challenge yourself, then check your recovered flag here.</p>
+    <form class="flag-form" data-slug="culture-shock-nowhere-to-grow" data-answer-url="../../data/answers.json" novalidate>
+      <input type="text" name="flag" placeholder="flag{...}" autocomplete="off" spellcheck="false" aria-label="Flag">
+      <button type="submit" class="button">Submit flag</button>
+    </form>
+    <p class="flag-status" role="status"></p>
   </section>
+  
+  <details class="panel walkthrough-gate" data-slug="culture-shock-nowhere-to-grow">
+    <summary>
+      <span class="wt-heading">Solution Walkthrough</span>
+      <span class="wt-badge">spoilers</span>
+      <span class="wt-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="walkthrough-inner"><div class="demo walkthrough">
+<p class="panel-note">The intended solution, broken down step by step — the reasoning and the commands exactly as a solver would work through them.</p>
+<ol class="demo-steps">
+<li class="demo-step">
+<h4>Read the rule out of the page</h4>
+<p><code>src/index.html</code> (served at the challenge address) ships the whole engine in plain JavaScript: <code>ringOffsets()</code>, <code>countneighbors()</code>, <code>step()</code>, plus the exported plain-text board format.</p>
+</li>
+<li class="demo-step">
+<h4>Find the generation-1 border births</h4>
+<p>For each live cell in the exclusion border at generation 1, its radius-2 ring had exactly 3 live gen-0 neighbors. Removing any one of those neighbors stops that birth.</p>
+</li>
+<li class="demo-step">
+<h4>Cover overlapping windows</h4>
+<p>Each side of the colony is a 13-cell line spaced two apart. That line has 11 overlapping birth windows, and one removal can cancel up to three adjacent windows. Each side therefore needs at least 4 removals; 4 sides x 4 = 16, exactly the budget.</p>
+</li>
+<li class="demo-step">
+<h4>Re-check the whole run</h4>
+<p>Not every optimal 4-removal cover is usable: different covers leave different cells behind, and leftovers from adjacent sides can combine at a corner on a later generation. Verify the edited board for all 20 generations (the service does this too).</p>
+</li>
+<li class="demo-step">
+<h4>Submit</h4>
+<p>POST the edited board in the exported plain-text format:</p>
+<pre class="artifact">curl -s -X POST --data-binary @candidate.txt \
+     -H &#x27;Content-Type: text/plain&#x27; http://&lt;host&gt;:40818/submit</pre>
+</li>
+</ol>
+<div class="demo-result">
+<p class="demo-result-label">Recovered flag: </p>
+<code class="demo-result-flag">flag{and_stay_there!}</code>
+<p class="demo-result-note">This is the value the intended solution produces.</p>
+</div>
+</div></div>
+  </details>
 
   <nav class="pager"><a href="../culture-shock-patient-zero/">&larr; Culture Shock - Patient Zero</a><a href="../culture-shock-adapt-or-die/">Culture Shock: Adapt or Die &rarr;</a></nav>
 </main>
 <script src="../../assets/app.js"></script>
 <script src="../../assets/demos.js"></script>
+<script src="../../assets/mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <footer class="site-foot">
   <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
   Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>

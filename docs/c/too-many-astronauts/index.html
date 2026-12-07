@@ -41,63 +41,62 @@
 
   
   
-  
-  
-  <section class="panel">
+    <section class="panel physical-panel">
     <h2>In-person challenge</h2>
-    <p>This one was played with physical props at the venue &mdash; shares handed out by
-    game masters, printed share cards and NFC tags. There is no online instance, so the
-    panel below covers the design and the solve.</p>
+    <p class="physical-kicker">Nine crew, nine handouts</p>
+    <p class="physical-lede">Played in person at the venue. Nine crew members — each played by a game master — held one RSA ciphertext and public-key handout apiece, so teams had to visit them and collect the whole set.</p>
+    <ul class="physical-points"><li>No CTFd downloads and no live instance; the handouts existed only as physical props.</li><li>Every team could collect the same complete set from the GMs, so cross-team sharing was never required.</li><li>The handouts are a textbook Håstad broadcast: one unpadded message under nine pairwise-coprime moduli with e = 9. CRT plus an exact ninth root recovers it.</li></ul>
+    <p class="physical-foot">The Solution Walkthrough below reconstructs the message step by step.</p>
   </section>
   
   
-  <section class="panel">
-    <h2>How the solve works <span class="spoiler-tag">spoilers</span></h2>
-    <details class="writeup">
-      <summary>Show the writeup</summary>
-      <div class="writeup-body"><h2>Too Many Astronauts in the Station</h2>
-<p><strong>Category:</strong> Cryptography</p>
-<p><strong>Difficulty:</strong> Hard</p>
-<p><strong>Author:</strong> Lt. Niko Copernicus</p>
-<h3>Competitor experience</h3>
-<p>The competitor-facing story and crew list are in <code>../README.md</code> and <code>../challenge.yml</code>.</p>
-<p>Participants visit the nine listed crew members, played by GMs, to collect nine</p>
-<p>ciphertext/public-key handouts. There are no CTFd downloads and no live service.</p>
-<p>Participants can obtain the full set directly from the GMs; cross-team sharing is</p>
-<p>not required.</p>
-<h3>GM delivery</h3>
-<p>The nine <code>src/&lt;name&gt;.txt</code> files are the participant handouts. Each contains only</p>
-<p><code>C</code>, <code>e</code>, and <code>n</code>. Give each crew member one distinct handout and record the</p>
-<p>crew-character-to-handout assignment before the event. Every team must be able</p>
-<p>to collect the same complete set. The matching files in <code>solution/pub_keys/</code></p>
-<p>are the reference solver&#x27;s copies of those handouts.</p>
-<p>Only distribute the individual handout files. Keep <code>plain.txt</code>, the generator,</p>
-<p><code>publishedFactors.pkl</code>, challenge metadata, and this solution private.</p>
-<h3>Intended solution (GM-only)</h3>
-<ul>
-<li>Collect all nine ciphertexts and their corresponding RSA public keys.</li>
-<li>Observe that all keys use exponent <code>e = 9</code> and encrypt the same unpadded message</li>
-</ul>
-<p>   under different, pairwise-coprime moduli.</p>
-<ul>
-<li>Apply the Chinese Remainder Theorem to recover the message&#x27;s ninth power.</li>
-<li>Take the exact integer ninth root and decode the resulting bytes to recover</li>
-</ul>
-<p>   the message and flag.</p>
-<p>The reference solver prints <code>True</code> when the recovered value is a perfect ninth</p>
-<p>power, then prints the decoded message. The flag must match <code>flags[0]</code> in</p>
-<p><code>../challenge.yml</code> exactly.</p>
-<h2>Solve Script</h2>
-<ul>
-<li>Run <code>python solution.py</code> from within the <code>solution/</code> directory.</li>
-</ul></div>
-    </details>
+  <section class="panel flag-panel">
+    <h2>Submit the flag</h2>
+    <p class="panel-note">Try the challenge yourself, then check your recovered flag here.</p>
+    <form class="flag-form" data-slug="too-many-astronauts" data-answer-url="../../data/answers.json" novalidate>
+      <input type="text" name="flag" placeholder="flag{...}" autocomplete="off" spellcheck="false" aria-label="Flag">
+      <button type="submit" class="button">Submit flag</button>
+    </form>
+    <p class="flag-status" role="status"></p>
   </section>
+  
+  <details class="panel walkthrough-gate" data-slug="too-many-astronauts">
+    <summary>
+      <span class="wt-heading">Solution Walkthrough</span>
+      <span class="wt-badge">spoilers</span>
+      <span class="wt-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="walkthrough-inner"><div class="demo walkthrough">
+<p class="panel-note">The intended solution, broken down step by step — the reasoning and the commands exactly as a solver would work through them.</p>
+<ol class="demo-steps">
+<li class="demo-step">
+<p>Collect all nine ciphertexts and their corresponding RSA public keys.</p>
+</li>
+<li class="demo-step">
+<p>Observe that all keys use exponent \(e = 9\) and encrypt the same unpadded message under different, pairwise-coprime moduli.</p>
+</li>
+<li class="demo-step">
+<p>Apply the Chinese Remainder Theorem to recover the message&#x27;s ninth power.</p>
+</li>
+<li class="demo-step">
+<p>Take the exact integer ninth root and decode the resulting bytes to recover the message and flag.</p>
+<p>The reference solver prints <code>True</code> when the recovered value is a perfect ninth power, then prints the decoded message. The flag must match <code>flags[0]</code> in <code>../challenge.yml</code> exactly.</p>
+</li>
+</ol>
+<div class="demo-result">
+<p class="demo-result-label">Recovered flag: </p>
+<code class="demo-result-flag">flag{switch_up_ur_plaintext}</code>
+<p class="demo-result-note">This is the value the intended solution produces.</p>
+</div>
+</div></div>
+  </details>
 
   <nav class="pager"><a href="../../index.html">&larr; All challenges</a></nav>
 </main>
 <script src="../../assets/app.js"></script>
 <script src="../../assets/demos.js"></script>
+<script src="../../assets/mathjax-config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <footer class="site-foot">
   <p>Built and run for <strong>RazorHack 2026</strong>, University of Arkansas (Nov 6&ndash;8, 2026).
   Challenges authored by <strong>Lt. Niko Copernicus</strong> (James Mathis).</p>
