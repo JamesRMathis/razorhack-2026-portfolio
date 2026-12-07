@@ -6,14 +6,14 @@
  * backend, nothing is uploaded, and no stored answer is consulted: the flag shown
  * at the end is derived from the computation the page just performed.
  *
- * The compute functions (`solve*`) are pure — text in, structured result out — so
- * the same code the browser renders can be exercised from node.
+ * The compute functions (`solve*`) are pure: text in, structured result out. The
+ * same code the browser renders can therefore be exercised from node.
  */
 (function () {
   "use strict";
 
   /* ------------------------------------------------------------------ *
-   * Shared UI helpers — the walkthrough renders itself, step by step.
+   * Shared UI helpers. The walkthrough renders itself, step by step.
    * There is no flag input: these demos explain a solve, they do not grade it.
    * ------------------------------------------------------------------ */
 
@@ -73,7 +73,7 @@
     return row;
   }
 
-  /* A grid of small monospace cells — bits, symbols, coefficients. */
+  /* A grid of small monospace cells for bits, symbols, and coefficients. */
   function cellGrid(parent, cells) {
     const grid = element("div", "cell-grid");
     for (const spec of cells) {
@@ -363,7 +363,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Demo: Hamming(7,4) — Singularity Upset
+   * Demo: Hamming(7,4) for Singularity Upset
    * ------------------------------------------------------------------ */
 
   function decodeHamming(codeword) {
@@ -425,14 +425,14 @@
       const solved = solveHamming(text);
       const steps = stepList(root);
 
-      /* Step 1 — the file and its self-describing header. */
+      /* Step 1: the file and its self-describing header. */
       const read = step(steps, "Read the self-describing capture");
       const header = text.split(/\r?\n/).filter(function (line) {
         return line.trim() && !/^[01]{7}$/.test(line.trim());
       });
       if (header.length) codeBlock(read, header.join("\n"), "artifact");
       note(read, "The file advertises its own code: 7-bit words carrying 4 data bits " +
-        "with odd parity — a Hamming(7,4) codeword. It holds " + solved.words.length +
+        "with odd parity, which is a Hamming(7,4) codeword. It holds " + solved.words.length +
         " words, which pack into " + solved.bytes.length + " bytes.");
       stats(read, [
         { value: solved.words.length, label: "codewords" },
@@ -440,7 +440,7 @@
         { value: solved.repaired, label: "bits repaired" }
       ]);
 
-      /* Step 2 — syndrome table and repair, one bit grid per word. */
+      /* Step 2: syndrome table and repair, one bit grid per word. */
       const fix = step(steps, "Locate and repair the flipped bits");
       para(fix, "Each word has three parity checks, s1, s2 and s3. Recomputing them " +
         "yields a syndrome: a nonzero value points straight at the corrupted bit, and " +
@@ -474,7 +474,7 @@
         });
       });
 
-      /* Step 3 — pack the nibbles into bytes. */
+      /* Step 3: pack the nibbles into bytes. */
       const pack = step(steps, "Pack two nibbles into each byte");
       para(pack, "Two repaired words make one byte: the high nibble first, then the " +
         "low nibble. Reading the bytes back as ASCII reveals the message:");
@@ -500,7 +500,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Demo: GF(257) erasure decoding — Recalculating... Make a U-Turn
+   * Demo: GF(257) erasure decoding for Recalculating... Make a U-Turn
    * ------------------------------------------------------------------ */
 
   function solveReedSolomon(text) {
@@ -522,7 +522,7 @@
       }
       if (points.length < 8) throw new Error("too many erasures to decode a block");
       const coefficients = interpolate(points.slice(0, 8));
-      if (!coefficients) throw new Error("singular system — wrong erasure set");
+      if (!coefficients) throw new Error("singular system: wrong erasure set");
       blocks.push({ cells: cells, points: points.slice(0, 8), coefficients: coefficients });
       message += coefficients.map(function (value) {
         return String.fromCharCode(value);
@@ -545,10 +545,10 @@
       const steps = stepList(root);
       const first = solved.blocks[0];
 
-      /* Step 1 — damaged codewords. */
+      /* Step 1: damaged codewords. */
       const read = step(steps, "Read the damaged codewords");
       para(read, "Every line is one 12-symbol codeword. Each symbol is a three-digit " +
-        "hex field; a \"???\" marks an erasure — damage that is flagged, but whose value " +
+        "hex field; a \"???\" marks an erasure, meaning damage that is flagged but whose value " +
         "is gone. The first two blocks:");
       legend(read, [
         { cls: "cell-data", label: "surviving symbol" },
@@ -571,7 +571,7 @@
         { value: 257, label: "field prime" }
       ]);
 
-      /* Step 2 — the interpolation problem. */
+      /* Step 2: the interpolation problem. */
       const frame = step(steps, "Frame one block as an interpolation problem");
       para(frame, "Positions 1–12 are evaluation points of a degree-7 polynomial over " +
         "GF(257), the smallest prime field that holds a byte. The eight surviving symbols " +
@@ -581,7 +581,7 @@
           return [point.x, point.y, "0x" + point.y.toString(16).padStart(3, "0")];
         }));
 
-      /* Step 3 — coefficient recovery. */
+      /* Step 3: coefficient recovery. */
       const coeff = step(steps, "Solve the Vandermonde system in GF(257)");
       para(coeff, "Eight points fix the eight coefficients exactly. Gaussian elimination " +
         "over the prime field recovers a0…a7, and each coefficient is one byte of " +
@@ -600,7 +600,7 @@
         return "a" + index + " = " + String(value).padStart(3, " ") + "  → " + glyph;
       }).join("\n"), "artifact");
 
-      /* Step 4 — reassemble. */
+      /* Step 4: reassemble. */
       const assemble = step(steps, "Reassemble all " + solved.blocks.length + " blocks");
       para(assemble, "Repeating the interpolation for every row, then concatenating the " +
         "blocks in order, rebuilds the flight plan:");
@@ -614,7 +614,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Demo: RSA with small d — Droning On
+   * Demo: RSA with small d for Droning On
    * ------------------------------------------------------------------ */
 
   function wienerAttack(e, n) {
@@ -673,10 +673,10 @@
       const solved = solveWiener(text);
       const steps = stepList(root);
 
-      /* Step 1 — the giveaway: a huge public exponent. */
+      /* Step 1: the giveaway: a huge public exponent. */
       const read = step(steps, "Read the public key and ciphertext");
       para(read, "RSA encrypts with the public exponent \\(e\\); normally \\(e\\) is tiny " +
-        "(65537) and the private exponent \\(d\\) is enormous. Here the opposite holds — " +
+        "(65537) and the private exponent \\(d\\) is enormous. Here the opposite holds: " +
         "\\(e\\) is huge, which is the tell-tale sign of a tiny \\(d\\):");
       stats(read, [
         { value: solved.e.toString(2).length, label: "bits in e" },
@@ -688,7 +688,7 @@
         "n = " + shortHex(solved.n, 8) + "\n" +
         "c = " + shortHex(solved.c, 8));
 
-      /* Step 2 — continued-fraction convergents. */
+      /* Step 2: continued-fraction convergents. */
       const convStep = step(steps, "Expand e/n as a continued fraction");
       para(convStep, "Wiener's theorem: whenever d < n^0.25, the fraction k/d is one of " +
         "the convergents of e/n. Each convergent is a candidate (k, d). The winner is " +
@@ -700,7 +700,7 @@
           return [index + 1, shortHex(pair.k, 6), shortHex(pair.d, 6)];
         }), solved.attack.index);
 
-      /* Step 3 — validate the candidate. */
+      /* Step 3: validate the candidate. */
       const test = step(steps, "Test each candidate for a valid key");
       para(test, "For a candidate \\((k, d)\\): \\((e d - 1)\\) must divide evenly by " +
         "\\(k\\) to give \\(\\varphi(n)\\), and \\(n - \\varphi(n) + 1\\) must split into " +
@@ -713,9 +713,9 @@
         ["p·q", solved.attack.p * solved.attack.q === solved.n ? "= n ✓" : "≠ n"]
       ]);
       callout(test, "good",
-        "The recovered p and q multiply back to n — the private key is fully broken.");
+        "The recovered p and q multiply back to n, so the private key is fully broken.");
 
-      /* Step 4 — decrypt. */
+      /* Step 4: decrypt. */
       const decrypt = step(steps, "Decrypt with the recovered d");
       para(decrypt, "With \\(d\\) in hand, \\(m = c^d \\bmod n\\) and the bytes read straight " +
         "back as text:");
@@ -729,7 +729,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Demo: FFT peak finding — WaveCode 1
+   * Demo: FFT peak finding for WaveCode 1
    * ------------------------------------------------------------------ */
 
   function drawSpectrum(canvas, magnitudes, sampleRate, highlight) {
@@ -808,7 +808,7 @@
       const solved = solveWavecode1(text);
       const steps = stepList(root);
 
-      /* Step 1 — measure. */
+      /* Step 1: measure. */
       const measure = step(steps, "Measure the recording");
       para(measure, "The CSV is one summed amplitude per timestamp. The spacing between " +
         "timestamps gives the sample rate, and the number of samples fixes the frequency " +
@@ -820,7 +820,7 @@
         { value: solved.binHz.toFixed(2) + " Hz", label: "bin width" }
       ]);
 
-      /* Step 2 — spectrum. */
+      /* Step 2: spectrum. */
       const transform = step(steps, "Transform to the frequency domain");
       const canvas = element("canvas");
       transform.appendChild(canvas);
@@ -832,14 +832,14 @@
         label: solved.strongest.hz.toFixed(1) + " Hz"
       });
 
-      /* Step 3 — rank the peaks. */
+      /* Step 3: rank the peaks. */
       const peaks = step(steps, "Rank the spectral peaks");
       table(peaks, ["rank", "bin", "frequency", "magnitude"],
         solved.top.map(function (peak, index) {
           return [index + 1, peak.bin, peak.hz.toFixed(2) + " Hz", peak.magnitude.toFixed(1)];
         }), 0);
 
-      /* Step 4 — convert. */
+      /* Step 4: convert. */
       const convert = step(steps, "Convert the winning peak into the flag");
       para(convert, "The strongest peak lands on bin " + solved.strongest.bin + ", i.e. " +
         solved.strongest.hz.toFixed(3) + " Hz. Round to the nearest whole number and wrap " +
@@ -859,7 +859,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Demo: sum-of-sines channel decoding — WaveCode 2
+   * Demo: sum-of-sines channel decoding for WaveCode 2
    * ------------------------------------------------------------------ */
 
   function solveWavecode2(text) {
@@ -900,10 +900,10 @@
       const solved = solveWavecode2(text);
       const steps = stepList(root);
 
-      /* Step 1 — measure and transform. */
+      /* Step 1: measure and transform. */
       const measure = step(steps, "Measure the recording and transform it");
       para(measure, "This beacon does not send a single tone. Per the encoding spec it " +
-        "sets one ASCII symbol in the amplitude of every 4 Hz channel, starting at 8 Hz — " +
+        "sets one ASCII symbol in the amplitude of every 4 Hz channel, starting at 8 Hz: " +
         "a sum of sine waves, one sine per character:");
       stats(measure, [
         { value: solved.parsed.samples.length.toLocaleString(), label: "samples" },
@@ -914,7 +914,7 @@
       const canvas = element("canvas");
       measure.appendChild(canvas);
 
-      /* Step 2 — read the channels. */
+      /* Step 2: read the channels. */
       const read = step(steps, "Read one symbol per channel");
       para(read, "For each slot \\(f_i = 8 + 4i\\) Hz, the magnitude \\(|X|\\) maps to a byte " +
         "via \\(\\operatorname{round}(\\,|X| \\cdot 2/N \\cdot 128\\,)\\). The first channels " +
@@ -932,7 +932,7 @@
         }));
       note(read, "Showing the first 16 of " + solved.channels.length + " channels.");
 
-      /* Step 3 — assemble the frame. */
+      /* Step 3: assemble the frame. */
       const frameStep = step(steps, "Assemble the frame");
       para(frameStep, "Concatenating every symbol in order rebuilds the transmitted " +
         "frame. The header WC2:LLLL: declares the payload length in hex.");

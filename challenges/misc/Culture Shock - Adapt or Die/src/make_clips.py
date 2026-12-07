@@ -11,7 +11,7 @@ The script also proves two things about the gallery and fails loudly otherwise:
 
   1. every recorded transition is consistent with this challenge's law; and
   2. the gallery alone does NOT pin the law down (otherwise it would be the
-     answer key), while it DOES rule out B3/S23 — the law both earlier
+     answer key), while it DOES rule out B3/S23 - the law both earlier
      challenges in the sequence use, and the obvious wrong assumption.
 
 "Consistent with" is decided by replaying every transition through a candidate
@@ -49,7 +49,7 @@ CLIPS = [
     {
         "id": "arm_in_arm",
         "name": "Two spores, arm in arm",
-        "note": "Two cells, two apart — the closest they can be and still see each other.",
+        "note": "Two cells, two apart - the closest they can be and still see each other.",
         "cells": [(4, 2), (4, 4)],
     },
     {
@@ -161,7 +161,7 @@ def main() -> None:
 
     if law_satisfies(facts, frozenset({3}), frozenset({2, 3})):
         raise SystemExit(
-            "the gallery is consistent with B3/S23 — the wrong assumption would "
+            "the gallery is consistent with B3/S23 - the wrong assumption would "
             "survive, not be exposed"
         )
 

@@ -1,4 +1,4 @@
-# Solution — Culture Shock - Nowhere to Grow
+# Solution for Culture Shock - Nowhere to Grow
 
 **Flag:** `flag{and_stay_there!}`
 

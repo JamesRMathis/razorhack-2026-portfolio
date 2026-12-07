@@ -1,4 +1,4 @@
-"""Ring Life — B3/S23 with a radius-2 neighbor ring.
+"""Ring Life - B3/S23 with a radius-2 neighbor ring.
 
 Shared by the challenge server (src/app.py) and the reference solution (solution/solve.py). Pure Python, no third-party dependencies, so it can be imported and unit-tested without Flask installed.
 

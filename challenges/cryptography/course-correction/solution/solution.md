@@ -1,4 +1,4 @@
-# Course Correction — Solution
+# Course Correction: Solution
 
 ## Extract the shares
 

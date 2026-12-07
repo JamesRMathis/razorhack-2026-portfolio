@@ -23,7 +23,7 @@ description: |
 
     When in doubt, ask a Game Master before interacting with something.
 
-# Uniform dynamic scoring (GM meeting 2026-08-17) — do not edit.
+# Uniform dynamic scoring (GM meeting 2026-08-17) - do not edit.
 # decay/minimum are placeholders, set globally before the event.
 type: dynamic
 extra:

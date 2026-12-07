@@ -1,4 +1,4 @@
-# WaveCode 2 — GM design
+# WaveCode 2: GM design
 
 The author selected amplitude encoding with frequency giving character order,
 and approved a distress packet leading into the crystal ring-down finale.

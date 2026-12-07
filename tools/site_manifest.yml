@@ -25,8 +25,8 @@ instances:
     quest: "Arc 2 - Buildup"
     physical:
       title: "Nine crew, nine handouts"
-      lede: "Played in person at the venue. Nine crew members — each played by a game
-        master — held one RSA ciphertext and public-key handout apiece, so teams had to
+      lede: "Played in person at the venue. Nine crew members, each played by a game
+        master, held one RSA ciphertext and public-key handout apiece, so teams had to
         visit them and collect the whole set."
       points:
         - "No CTFd downloads and no live instance; the handouts existed only as physical props."
@@ -71,7 +71,7 @@ instances:
         scheme: five shares were printed on wall cards with NFC tags, and four more were
         handed out through other ship systems and materials."
       points:
-        - "Collect any five of the nine shares from publicly accessible competition areas — never by tampering with venue property."
+        - "Collect any five of the nine shares from publicly accessible competition areas without tampering with venue property."
         - "Each share is a point (x, f(x)) of a degree-4 polynomial over the published modulus."
         - "Lagrange interpolation recovers the constant term, and its big-endian bytes decode to the flag."
       footer: "The gallery below documents the printed wall shares; the Solution Walkthrough reconstructs the key."

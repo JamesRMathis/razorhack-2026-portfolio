@@ -37,7 +37,7 @@
     "port": null,
     "physical": {
       "title": "Nine crew, nine handouts",
-      "lede": "Played in person at the venue. Nine crew members \u2014 each played by a game master \u2014 held one RSA ciphertext and public-key handout apiece, so teams had to visit them and collect the whole set.",
+      "lede": "Played in person at the venue. Nine crew members, each played by a game master, held one RSA ciphertext and public-key handout apiece, so teams had to visit them and collect the whole set.",
       "points": [
         "No CTFd downloads and no live instance; the handouts existed only as physical props.",
         "Every team could collect the same complete set from the GMs, so cross-team sharing was never required.",
@@ -196,7 +196,7 @@
       "title": "Shares hidden around the venue",
       "lede": "Played in person at the venue. The flight-plan key is a 9-of-5 threshold scheme: five shares were printed on wall cards with NFC tags, and four more were handed out through other ship systems and materials.",
       "points": [
-        "Collect any five of the nine shares from publicly accessible competition areas \u2014 never by tampering with venue property.",
+        "Collect any five of the nine shares from publicly accessible competition areas without tampering with venue property.",
         "Each share is a point (x, f(x)) of a degree-4 polynomial over the published modulus.",
         "Lagrange interpolation recovers the constant term, and its big-endian bytes decode to the flag."
       ],
@@ -330,7 +330,7 @@
       {
         "name": "encoding.md",
         "url": "dl/wavecode-2/encoding.md",
-        "size": "702 B"
+        "size": "699 B"
       }
     ],
     "path": "challenges/misc/WaveCode-2"
@@ -355,7 +355,7 @@
     "connection_info": null,
     "port": null,
     "physical": null,
-    "description": "Okay, this is bad. The beacon led us to RPC WAYFARER and she's running on fumes \u2014 life support is on its last few hours and her main computer is toast. The reactor restart authorization was never on paper; RazerPowerCo grew it into a Certus Quartz crystal, and the energy acceptor that used to charge it got fried when the reactor scrammed. The hull-strain logger caught the crystal's last interrogation before everything went dark, so those recordings are all we've got. Thing is, a certus-quartz resonator doesn't ring forever, and nobody aboard knows how to read one. I've gotta go help hand-crank the O2 scrubbers \u2014 can you get the authorization out of the recordings before the batteries give out?",
+    "description": "Okay, this is bad. The beacon led us to RPC WAYFARER and she's running on fumes; life support is on its last few hours and her main computer is toast. The reactor restart authorization was never on paper; RazerPowerCo grew it into a Certus Quartz crystal, and the energy acceptor that used to charge it got fried when the reactor scrammed. The hull-strain logger caught the crystal's last interrogation before everything went dark, so those recordings are all we've got. Thing is, a certus-quartz resonator doesn't ring forever, and nobody aboard knows how to read one. I've gotta go help hand-crank the O2 scrubbers. Can you get the authorization out of the recordings before the batteries give out?",
     "requirements": {
       "prerequisites": [
         "WaveCode 2"
@@ -386,7 +386,7 @@
       {
         "name": "encoding.md",
         "url": "dl/wavecode-3/encoding.md",
-        "size": "661 B"
+        "size": "658 B"
       }
     ],
     "path": "challenges/misc/WaveCode-3"
@@ -466,7 +466,7 @@
     "connection_info": "http://{host}:{port}",
     "port": null,
     "physical": null,
-    "description": "The biologists performed an experiment to test how the exobacterium's environment affects it by exposing a colony to intense radiation. The colony survived, but it seems to have mutated! The colony's growth has strayed from simulation, so its growth rules must have changed.\n\nThe biologists need the growth rule correction published before the next containment cycle. Build a culture on the probe board and ask the ship's imaging rig to run it forward one generation at a time; each observation costs a dose of reagent, and the doses are limited. The archive also holds a handful of cultures whose transitions have been pre-recorded which you can study for free. When you are confident, submit the notation that describes the new growth law \u2014 `B<birth counts>/S<survival counts>` over the same radius-2 ring the earlier survey used.",
+    "description": "The biologists performed an experiment to test how the exobacterium's environment affects it by exposing a colony to intense radiation. The colony survived, but it seems to have mutated! The colony's growth has strayed from simulation, so its growth rules must have changed.\n\nThe biologists need the growth rule correction published before the next containment cycle. Build a culture on the probe board and ask the ship's imaging rig to run it forward one generation at a time; each observation costs a dose of reagent, and the doses are limited. The archive also holds a handful of cultures whose transitions have been pre-recorded which you can study for free. When you are confident, submit the notation that describes the new growth law, `B<birth counts>/S<survival counts>`, over the same radius-2 ring the earlier survey used.",
     "requirements": {
       "prerequisites": [
         "Culture Shock - Nowhere to Grow"

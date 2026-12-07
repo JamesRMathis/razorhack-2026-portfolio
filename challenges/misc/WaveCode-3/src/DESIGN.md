@@ -1,4 +1,4 @@
-# WaveCode 3 — GM design
+# WaveCode 3: GM design
 
 The Certus Quartz crystal replaces the printed recovery cards from the earlier
 draft. The story is unchanged: RPC WAYFARER is out of power and the crew needs
@@ -6,8 +6,8 @@ the reactor restart authorization.
 
 The authorization is written into the crystal's spatial lattice at the factory
 and read destructively; the hull logger captures the last read. The mod
-references are flavor only — certus quartz, fluix doping, skystone, meteor
-provenance, charger, inscriber, spatial lattice — and none of them are needed to
+references are flavor only (certus quartz, fluix doping, skystone, meteor
+provenance, charger, inscriber, spatial lattice), and none of them are needed to
 solve. Keep them out of machine-consumed fields (filenames, frequencies,
 headers), where they would just be noise.
 

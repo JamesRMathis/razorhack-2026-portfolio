@@ -1,8 +1,8 @@
 # razorhack-2026-portfolio
 
 A pruned, publishable fork of the RazorHack 2026 challenge repository containing the
-**15 challenges authored by `Lt. Niko Copernicus` (James Mathis)** — the ones I wrote,
-built and game-mastered for RazorHack 2026 at the University of Arkansas.
+**15 challenges authored by `Lt. Niko Copernicus` (James Mathis)**, the ones I designed,
+debugged, and administered for RazorHack 2026 at the University of Arkansas.
 
 RazorHack 2026 is over, so this fork publishes the instances in full: real
 `challenge.yml` flags, real `dist/` artifacts and the reference writeups.
@@ -32,7 +32,7 @@ The site is already generated and committed under `docs/`.
 3. Wait for the Pages build; the site is served at
    `https://jamesrmathis.github.io/razorhack-2026-portfolio/`.
 
-`docs/.nojekyll` is included so no Jekyll processing is needed — the folder is plain
+`docs/.nojekyll` is included so no Jekyll processing is needed, so the folder is plain
 HTML/CSS/JS.
 
 ### Rebuilding the site
@@ -48,9 +48,9 @@ python3 tools/check_fork.py      # sanity-checks the result
 
 That refreshes:
 
-* `docs/index.html` — the catalog (arcs, quests, filters)
-* `docs/c/<slug>/index.html` — one shareable page per challenge
-* `docs/dl/<slug>/…` — copies of each challenge's `dist/`
+* `docs/index.html`: the catalog (arcs, quests, filters)
+* `docs/c/<slug>/index.html`: one shareable page per challenge
+* `docs/dl/<slug>/…`: copies of each challenge's `dist/`
 * `docs/data/challenges.json`, `docs/data/answers.json`
 
 The physical *Are We There Yet?* page also carries a photo gallery of the five wall
@@ -68,7 +68,7 @@ The generator renders the card preview with poppler's `pdftoppm`
 
 Five challenges run a **real solver in the browser** (Hamming(7,4), GF(257) erasure
 decoding, Wiener's attack, FFT peak finding, sum-of-sines channel decoding) against the
-actual artifact — no backend involved. Each one prints its working as numbered steps
+actual artifact with no backend involved. Each one prints its working as numbered steps
 (parity syndromes, the Vandermonde system, continued-fraction convergents, the FFT peak
 table, the channel amplitude table) and derives the flag from that run; nothing checks
 input against a stored answer.
@@ -83,7 +83,7 @@ Four challenges are HTTP services; `render.yaml` deploys them:
 
 1. Render Dashboard → **New + → Blueprint** → select this repository.
 2. Render builds each Dockerfile. When prompted, set `FLAG` for each service
-   (any value you like — the showcase check accepts whatever you configure).
+   (any value you like; the showcase check accepts whatever you configure).
 3. Copy the resulting `https://…onrender.com` URLs into `tools/site_manifest.yml`
    as `service_url:` on each instance, then rebuild the site.
 
@@ -111,7 +111,7 @@ fly deploy
 nc razorhack-swarm-key-shuffle.fly.dev 31337
 ```
 
-`app = "razorhack-swarm-key-shuffle"` must be globally unique on Fly — if `fly launch`
+`app = "razorhack-swarm-key-shuffle"` must be globally unique on Fly. If `fly launch`
 says the name is taken, change that one line (and the hostname players connect to).
 
 Cost and port options (all verified against Fly's docs):
@@ -123,7 +123,7 @@ Cost and port options (all verified against Fly's docs):
 | IPv6 only | ~$2.19/mo machine | `nc <app>.fly.dev 31337` (v6 clients only) |
 
 Fly's free **shared** IPv4 only routes non-80/443 ports when a TLS handler is
-configured — that is why plain `nc` needs the $2 dedicated address. The TLS variant is
+configured, which is why plain `nc` needs the $2 dedicated address. The TLS variant is
 commented at the bottom of `fly.toml`. The relay keeps live sessions in memory, so the
 config keeps one machine warm (`auto_stop_machines = false`).
 

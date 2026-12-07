@@ -1,8 +1,8 @@
-# challenge.yml — RazorHack 2026 metadata format (ctfcli-compatible)
+# challenge.yml - RazorHack 2026 metadata format (ctfcli-compatible)
 #
 # Spec reference: https://github.com/CTFd/ctfcli (ctfcli/spec/challenge-example.yml)
 
-# ── Required — fill these in ─────────────────────────────────────────────
+# ── Required - fill these in ─────────────────────────────────────────────
 name: "Culture Shock - Patient Zero"
 author: "Lt. Niko Copernicus"
 category: Misc
@@ -13,12 +13,12 @@ description: |
 
     You need to reconstruct the colony as it looked exactly **3 generations before** the captured snapshot. The biologists have provided a simple web page at `http://<host>:40817` to submit your proposal for the seed state. The proposal will then be simulated for 3 generations to verify that it reaches the target state.
 
-# ── Scoring — do not edit ────────────────────────────────────────────────
+# ── Scoring - do not edit ────────────────────────────────────────────────
 type: dynamic
 extra:
     initial: 500
-    decay: 100      # PLACEHOLDER — set globally before the event
-    minimum: 100    # PLACEHOLDER — set globally before the event
+    decay: 100      # PLACEHOLDER - set globally before the event
+    minimum: 100    # PLACEHOLDER - set globally before the event
 
 # ── Flag ─────────────────────────────────────────────────────────────────
 flags:
@@ -41,7 +41,7 @@ connection_info: "http://{host}:{port}"
 tags:
     - medium
 
-# ── Housekeeping — leave as-is ───────────────────────────────────────────
+# ── Housekeeping - leave as-is ───────────────────────────────────────────
 # Story board (Razorhack-CTFd story.py): admin-only, players never see topics.
 topics:
     - "quest:Culture Shock"

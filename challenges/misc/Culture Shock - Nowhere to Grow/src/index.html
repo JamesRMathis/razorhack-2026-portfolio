@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Culture Shock - Nowhere to Grow — Ring Life</title>
+    <title>Culture Shock - Nowhere to Grow - Ring Life</title>
     <style>
         :root {
             --cell-size: 18px;
@@ -199,7 +199,7 @@
         const DEFAULT_COLS = 34;
         const DEFAULT_ROWS = 34;
 
-        // Current board dimensions — an imported file may change these.
+        // Current board dimensions - an imported file may change these.
         let COLS = DEFAULT_COLS;
         let ROWS = DEFAULT_ROWS;
 
@@ -211,10 +211,10 @@
         // Radius of the neighbor ring. R = 1 gives the classic 8 neighbors; this challenge uses R = 2, i.e. the 16 cells on the border of a 5x5 block.
         const RING_RADIUS = 2;
 
-        // Cells outside the grid are permanently dead — the board edges are hard walls, not a torus.
+        // Cells outside the grid are permanently dead - the board edges are hard walls, not a torus.
         const WRAP = false;
 
-        /** Offsets of every cell whose Chebyshev distance from the centre is exactly `r` — the "ring" at radius r. For r = 1 that is the 8 surrounding cells, for r = 2 the 16 cells of the 5x5 border. */
+        /** Offsets of every cell whose Chebyshev distance from the centre is exactly `r` - the "ring" at radius r. For r = 1 that is the 8 surrounding cells, for r = 2 the 16 cells of the 5x5 border. */
         function ringOffsets(r) {
             const offsets = [];
             for (let dy = -r; dy <= r; dy++) {

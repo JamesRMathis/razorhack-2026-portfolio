@@ -82,5 +82,5 @@ The generator's seeded output does not reproduce the committed values; `shares.t
 
 ## Printed share cards
 
-`src/print/` holds the printable NFC cards and tag payloads. By default print `share-01.pdf`, `share-03.pdf`, `share-06.pdf`, `share-07.pdf`, and `share-08.pdf` — the five shares with no other listed location. Write each tag from `nfc_payloads.txt` and mount it behind the dashed circle on the card. `src/print/README.md` has the full print, tag-writing, and placement procedure. Shares x = 2/4/5/9 are the crew/material handouts and do not get wall cards.
+`src/print/` holds the printable NFC cards and tag payloads. By default print `share-01.pdf`, `share-03.pdf`, `share-06.pdf`, `share-07.pdf`, and `share-08.pdf` - the five shares with no other listed location. Write each tag from `nfc_payloads.txt` and mount it behind the dashed circle on the card. `src/print/README.md` has the full print, tag-writing, and placement procedure. Shares x = 2/4/5/9 are the crew/material handouts and do not get wall cards.
 

@@ -231,7 +231,7 @@ def main() -> None:
     print(json.dumps(result, indent=2))
 
     if not result.get("flag"):
-        raise SystemExit("no flag returned — the colony was not contained")
+        raise SystemExit("no flag returned - the colony was not contained")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Culture Shock: Patient Zero — board submission service.
+"""Culture Shock: Patient Zero - board submission service.
 
 The player submits a board state; the service evolves it 3 generations under
 B3/S23 with the radius-2 neighbor ring and returns the flag if the result is

@@ -1,4 +1,4 @@
-# Are We There Yet? — printable share cards (GM-only)
+# Are We There Yet? - printable share cards (GM-only)
 
 Physical props for the `Are We There Yet?` challenge. Each card is a wall/venue handout; the **share value lives on the NFC tag**, not on the paper (by default).
 
@@ -12,7 +12,7 @@ Physical props for the `Are We There Yet?` challenge. Each card is a wall/venue 
 | `nfc_payloads.txt` | Exact text to write to each tag (GM-only, all nine shares) |
 | `nfc_payloads.csv` | Same data plus a `suggested_placement` column |
 
-Shares **2, 4, 5, 9** already have delivery locations in `../../solution/solution.md` (Jayden, Flyer, Website, Rowyn), so they get **no wall card**. Only the five unlocated shares — **1, 3, 6, 7, 8** — are printed by default. Pass `--all` if you ever want cards for all nine.
+Shares **2, 4, 5, 9** already have delivery locations in `../../solution/solution.md` (Jayden, Flyer, Website, Rowyn), so they get **no wall card**. Only the five unlocated shares - **1, 3, 6, 7, 8** - are printed by default. Pass `--all` if you ever want cards for all nine.
 
 Regenerate after any change to `../shares.txt`:
 
@@ -26,7 +26,7 @@ The script reads `../shares.txt` (source of truth), so it picks up threshold, mo
 
 ## Printing
 
-- **US Letter**, portrait, **100% / actual size** (do not "fit to page" — the dashed circle is sized for the tag placement).
+- **US Letter**, portrait, **100% / actual size** (do not "fit to page" - the dashed circle is sized for the tag placement).
 - Single-sided, colour if possible; it also reads fine in greyscale.
 - Cardstock or a laminating pouch survives a weekend of handling; plain paper taped at all four corners is fine indoors.
 - Do not print the `nfc_payloads.*` sheets for players.
@@ -41,7 +41,7 @@ Write one tag per share, using the matching line from `nfc_payloads.txt`:
 ...
 ```
 
-Format is exactly `<share index>, <0x-prefixed hex value>` — the same shape the reference solver consumes. Field 1 is `x`, field 2 is `y`.
+Format is exactly `<share index>, <0x-prefixed hex value>` - the same shape the reference solver consumes. Field 1 is `x`, field 2 is `y`.
 
 - Tag type: **NTAG213/215/216** (any NDEF Type-2 tag is fine; the payload is ~80 bytes, well under NTAG213's ~144-byte user memory).
 - Record type: one **NDEF Text record** (`text/plain`, UTF-8), no extra records.
@@ -57,18 +57,18 @@ The challenge says five shares are around the ship and four are "distributed in 
 | Share | Suggested placement |
 |---|---|
 | 1 | wall / venue |
-| 2 | crew member — Jayden |
+| 2 | crew member - Jayden |
 | 3 | wall / venue |
-| 4 | material — flyer |
-| 5 | material — website |
+| 4 | material - flyer |
+| 5 | material - website |
 | 6 | wall / venue |
 | 7 | wall / venue |
 | 8 | wall / venue |
-| 9 | crew member — Rowyn |
+| 9 | crew member - Rowyn |
 
 The five wall shares are therefore **1, 3, 6, 7, 8**. That is exactly what the script prints by default; use `--all` only if you decide to put the crew/material shares on paper as well. The tag payload sheet still covers all nine, because the crew and material handouts can use tags too.
 
-Keep every card in a publicly accessible area, reachable without tools, ladders, or moving furniture — matching the disclaimer in `../../README.md`. If reaching a card needs any of that, it is in the wrong place.
+Keep every card in a publicly accessible area, reachable without tools, ladders, or moving furniture - matching the disclaimer in `../../README.md`. If reaching a card needs any of that, it is in the wrong place.
 
 ## Fallback
 

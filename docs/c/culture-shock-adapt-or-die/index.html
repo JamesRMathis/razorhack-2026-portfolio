@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Culture Shock: Adapt or Die — RazorHack 2026</title>
+<title>Culture Shock: Adapt or Die · RazorHack 2026</title>
 <meta name="description" content="Misc · hard · RazorHack 2026">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
@@ -27,7 +27,7 @@
   </ul>
 
   <div class="hook"><p>The biologists performed an experiment to test how the exobacterium&#x27;s environment affects it by exposing a colony to intense radiation. The colony survived, but it seems to have mutated! The colony&#x27;s growth has strayed from simulation, so its growth rules must have changed.</p>
-<p>The biologists need the growth rule correction published before the next containment cycle. Build a culture on the probe board and ask the ship&#x27;s imaging rig to run it forward one generation at a time; each observation costs a dose of reagent, and the doses are limited. The archive also holds a handful of cultures whose transitions have been pre-recorded which you can study for free. When you are confident, submit the notation that describes the new growth law — <code>B&lt;birth counts&gt;/S&lt;survival counts&gt;</code> over the same radius-2 ring the earlier survey used.</p></div>
+<p>The biologists need the growth rule correction published before the next containment cycle. Build a culture on the probe board and ask the ship&#x27;s imaging rig to run it forward one generation at a time; each observation costs a dose of reagent, and the doses are limited. The archive also holds a handful of cultures whose transitions have been pre-recorded which you can study for free. When you are confident, submit the notation that describes the new growth law, <code>B&lt;birth counts&gt;/S&lt;survival counts&gt;</code>, over the same radius-2 ring the earlier survey used.</p></div>
 
   
   <section class="panel">
@@ -60,7 +60,7 @@
       <span class="wt-chevron" aria-hidden="true"></span>
     </summary>
     <div class="walkthrough-inner"><div class="demo walkthrough">
-<p class="panel-note">The intended solution, broken down step by step — the reasoning and the commands exactly as a solver would work through them.</p>
+<p class="panel-note">The intended solution, broken down step by step, with the reasoning and commands exactly as a solver would work through them.</p>
 <ol class="demo-steps">
 <li class="demo-step">
 <h4>Watch the archive</h4>
@@ -68,14 +68,14 @@
 </li>
 <li class="demo-step">
 <h4>Design one cheap experiment</h4>
-<p>The probe board is a free-drawn grid and <code>POST /observe?generations=1</code> returns the colony one generation later, with no rule metadata at all. A single board can answer every question at once: place eighteen isolated sites, one for each neighbour count 0–8, half with a dead center and half with a live center. <code>solution/solve.py</code> uses a 7-cell pitch (a 6-cell pitch lets neighbouring sites share ring cells — a classic trap), which puts each center at exactly the count it is meant to test. After one observation the center of each site tells you whether that count births, keeps or kills the cell, so the whole truth table falls out of a single image.</p>
+<p>The probe board is a free-drawn grid and <code>POST /observe?generations=1</code> returns the colony one generation later, with no rule metadata at all. A single board can answer every question at once: place eighteen isolated sites, one for each neighbour count 0–8, half with a dead center and half with a live center. <code>solution/solve.py</code> uses a 7-cell pitch (a 6-cell pitch lets neighbouring sites share ring cells, which is a classic trap), which puts each center at exactly the count it is meant to test. After one observation the center of each site tells you whether that count births, keeps or kills the cell, so the whole truth table falls out of a single image.</p>
 </li>
 <li class="demo-step">
 <p><strong>Read off the law</strong> and cross-check it against the handout: apply it to <code>dist/specimen.txt</code> and compare with the service&#x27;s answer for that board.</p>
 </li>
 <li class="demo-step">
 <h4>Submit the notation</h4>
-<p>— <code>B2/S2345</code> — to <code>POST /submit</code>, which returns the flag.</p>
+<p>(<code>B2/S2345</code>) to <code>POST /submit</code>, which returns the flag.</p>
 <p><code>src/ringlife.py</code> (<code>matches_rule</code> / <code>parse_rule</code>) accepts <code>B2/S2345</code>, <code>b2/s2345</code>, <code>2/2345</code> and <code>B2S2345</code>.</p>
 </li>
 </ol>

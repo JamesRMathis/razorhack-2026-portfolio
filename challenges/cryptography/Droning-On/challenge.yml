@@ -1,4 +1,4 @@
-# challenge.yml — RazorHack 2026 metadata format (ctfcli-compatible)
+# challenge.yml - RazorHack 2026 metadata format (ctfcli-compatible)
 #
 # This file is what gets your challenge imported into CTFd automatically
 # (`ctf challenge install/sync`) instead of hand-entered. Copy it into your
@@ -7,36 +7,36 @@
 #
 # Spec reference: https://github.com/CTFd/ctfcli (ctfcli/spec/challenge-example.yml)
 
-# ── Required — fill these in ─────────────────────────────────────────────
+# ── Required - fill these in ─────────────────────────────────────────────
 name: "Droning On"           # display name on the scoreboard
 author: "Lt. Niko Copernicus"
 category: Cryptography                 # exact string shown on the scoreboard, and CTFd
-                                    # is case-sensitive — use one of: Cryptography,
+                                    # is case-sensitive - use one of: Cryptography,
                                     # Forensics, Network Forensics, Pwn, Rev, Web,
                                     # OSINT, Stego, Wi-Fi, ICS, AI, Misc
 description: |
     There seems to be an enemy drone cluster blockading a planet that has vital resources. Communications intercepted some of the inter-drone messages, but they're all encrypted and I can't figure out what they're using. Take a crack at it for me.
 
-# ── Scoring — do not edit ────────────────────────────────────────────────
+# ── Scoring - do not edit ────────────────────────────────────────────────
 # Uniform dynamic scoring (GM meeting 2026-08-17): every challenge starts at
 # 500 and decays as more teams solve it. No per-challenge point values.
-# `decay` and `minimum` are set globally once registration numbers are known —
+# `decay` and `minimum` are set globally once registration numbers are known -
 # leave the placeholders alone; they'll be filled in one pass before the event.
 type: dynamic
 extra:
     initial: 500
-    decay: 100      # PLACEHOLDER — set globally before the event
-    minimum: 100    # PLACEHOLDER — set globally before the event
+    decay: 100      # PLACEHOLDER - set globally before the event
+    minimum: 100    # PLACEHOLDER - set globally before the event
 
 # ── Flag ─────────────────────────────────────────────────────────────────
-# Plain string = static, case-sensitive (the default — use this unless you
+# Plain string = static, case-sensitive (the default - use this unless you
 # have a reason not to). See the ctfcli spec for case-insensitive or regex.
 flags:
     - { type: static, content: "flag{choose_e_not_d}", data: case_insensitive }
 
 # ── Files the competitor downloads ───────────────────────────────────────
 # Paths relative to this file. Everything listed here gets uploaded to CTFd.
-# Only list things from dist/ — never src/ or solution/.
+# Only list things from dist/ - never src/ or solution/.
 files:
     - dist/encrypted.txt
 
@@ -50,7 +50,7 @@ hints:
 tags:
     - hard
 
-# ── Housekeeping — leave as-is ───────────────────────────────────────────
+# ── Housekeeping - leave as-is ───────────────────────────────────────────
 # Story board (Razorhack-CTFd story.py): admin-only, players never see topics.
 topics:
     - "quest:Drone Blockade"

@@ -1,4 +1,4 @@
-# Recalculating... Make a U-Turn — Solution
+# Recalculating... Make a U-Turn: Solution
 
 **Category:** Cryptography  
 **Difficulty:** Medium  

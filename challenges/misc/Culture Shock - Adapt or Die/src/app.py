@@ -1,11 +1,11 @@
-"""Culture Shock: Adapt or Die — growth-law calibration service.
+"""Culture Shock: Adapt or Die - growth-law calibration service.
 
 The finale of the Culture Shock sequence. The colony's growth law has changed and
 the competitors are not told what it is now. They can:
 
-  * watch hand-recorded cultures from the archive (GET /clips) — these are
+  * watch hand-recorded cultures from the archive (GET /clips) - these are
     measured frames, replayed by the page, not simulated on the client;
-  * run a limited number of experiments of their own design (POST /observe) —
+  * run a limited number of experiments of their own design (POST /observe) -
     each one evolves their board server-side and returns only the resulting
     board, never the law;
   * submit the notation they believe describes the law (POST /submit).
@@ -344,7 +344,7 @@ def submit():
                 "status": "solved",
                 "message": (
                     "The growth law is confirmed. The biologists can finish "
-                    "their report — and the colony can be managed."
+                    "their report - and the colony can be managed."
                 ),
                 "flag": FLAG,
             },

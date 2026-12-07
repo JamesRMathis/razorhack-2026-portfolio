@@ -16,4 +16,4 @@ followed by braces), with no units, spaces, or leading zeros.
 
 ## Files Provided
 
-- `beacon.csv` — samples of the total beacon waveform, with columns `timeSeconds` (seconds) and `amplitude` (arbitrary units).
+- `beacon.csv`: samples of the total beacon waveform, with columns `timeSeconds` (seconds) and `amplitude` (arbitrary units).

@@ -2,7 +2,7 @@
 
 The growth law is not in the browser, so it has to be measured. One observation
 is enough: a single board can hold eighteen independent cultures, one for every
-neighbour count a radius-2 ring can hold (0-8), in two flavours — a dead center
+neighbour count a radius-2 ring can hold (0-8), in two flavours - a dead center
 and a live center. Spacing the sites six apart keeps every ring private, so the
 whole truth table falls out of one image.
 
@@ -179,7 +179,7 @@ def main() -> None:
                               birth, survive)
     if tuple(predicted) != tuple(specimen_next.cells):
         raise SystemExit(
-            "measured law does not reproduce the specimen's transition — the "
+            "measured law does not reproduce the specimen's transition - the "
             "probe board was misread"
         )
     print("cross-check against the handout: matches", file=sys.stderr)
@@ -189,7 +189,7 @@ def main() -> None:
     print(json.dumps(result, indent=2))
 
     if not result.get("flag"):
-        raise SystemExit("no flag returned — the proposed law was not accepted")
+        raise SystemExit("no flag returned - the proposed law was not accepted")
 
 
 if __name__ == "__main__":

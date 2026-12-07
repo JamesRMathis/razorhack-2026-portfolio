@@ -1,4 +1,4 @@
-# Solution — Culture Shock - Patient Zero
+# Solution for Culture Shock - Patient Zero
 
 **Flag:** `flag{it's_alive!!!1!}`
 
@@ -7,7 +7,7 @@
 The player is handed `target.txt`: a **12×12** snapshot of the colony at generation 3. They must
 find a starting board (generation 0) that, when evolved **3 generations** under B3/S23 with a
 *radius-2 neighbor ring*, reproduces that snapshot exactly. Boards are compared on dimensions and
-cells only — the `generation:` field in a submission is ignored.
+cells only - the `generation:` field in a submission is ignored.
 
 The rule differs from ordinary Life in the neighborhood. A cell's neighbors are the 16 cells at
 Chebyshev distance **exactly 2**:
@@ -28,7 +28,7 @@ the evolution completely.
 
 1. **Read the rule out of the page.** `src/index.html` (served at the challenge address) ships
    the whole engine in plain JavaScript: `ringOffsets()`, `countneighbors()`, `step()`, plus the
-   exported plain-text board format. Nothing is minified or hidden — the difficulty is the
+   exported plain-text board format. Nothing is minified or hidden; the difficulty is the
    reverse problem, not the rule.
 2. **Confirm the target.** `GET /target` (or `dist/target.txt`) gives the goal board. The 12×12
    submission size is enforced, which tells you the board dimensions the seed must have.
@@ -47,7 +47,7 @@ the evolution completely.
      enumerate candidate rows from the top and prune partial boards that already contradict the
      target. This is the deterministic alternative to SAT.
 
-   Because the forward map is many-to-one, many different gen-0 boards reach the same target —
+   Because the forward map is many-to-one, many different gen-0 boards reach the same target;
    you only need one.
 4. **Submit.** POST the board to `/submit` in the same plain-text format the page exports:
 
@@ -65,7 +65,7 @@ returns the generation-3 population versus the target's so you can tell how clos
 3 generations over 12×12 Boolean variables, encodes every cell update with pseudo-Boolean
 cardinality constraints, asserts that generation 3 equals `dist/target.txt`, and lets z3 recover
 generation 0. It reads **only the competitor handout** (`dist/target.txt`) plus the shared rule
-engine (`src/ringlife.py`) — never `solution/seed.txt` or `src/target.txt` — then verifies the
+engine (`src/ringlife.py`) - never `solution/seed.txt` or `src/target.txt` - then verifies the
 seed locally and POSTs it.
 
 ```bash
@@ -77,7 +77,7 @@ It prints the recovered seed, a local verification line, and the flag.
 
 `solution/seed.txt` is the **recorded generator seed** (16 live cells), kept so the challenge can
 be rebuilt deterministically. `solve.py` does not use it and normally finds a *different* valid
-seed (for example 43 live cells) — that is expected, because the forward map is many-to-one.
+seed (for example 43 live cells) - that is expected, because the forward map is many-to-one.
 
 ## Regenerating the pair
 
@@ -88,6 +88,6 @@ cp src/target.txt dist/target.txt     # refresh the competitor handout
 
 `make_target.py` writes both `src/target.txt` (the answer key, never shipped) and
 `solution/seed.txt` (the recorded seed). If you change `RING_RADIUS`, `WRAP`, the board size, or
-`GENERATIONS`, regenerate — and keep `GENERATIONS` in sync across `src/app.py` and
+`GENERATIONS`, regenerate - and keep `GENERATIONS` in sync across `src/app.py` and
 `solution/solve.py`. Note that 3 generations on a larger board (for example 34×34) would be far harder than 12×12; the board
 was deliberately shrunk so the reverse search stays tractable for competitors.

@@ -121,7 +121,7 @@ def main() -> int:
         else:
             notes.append("in-browser solvers verified with tools/check_demos.js")
     else:
-        notes.append("node not found — skipped tools/check_demos.js")
+        notes.append("node not found - skipped tools/check_demos.js")
 
     for note in notes:
         print(f"note: {note}")

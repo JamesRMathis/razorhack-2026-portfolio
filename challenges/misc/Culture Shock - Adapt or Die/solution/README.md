@@ -1,7 +1,7 @@
-# Solution — Culture Shock: Adapt or Die
+# Solution for Culture Shock: Adapt or Die
 
 **Flag:** `flag{subject_to_change}`
-**Answer:** the growth law is `B2/S2345` — a dead cell is born when exactly 2 of
+**Answer:** the growth law is `B2/S2345` - a dead cell is born when exactly 2 of
 its radius-2 ring neighbours are alive, and a live cell survives with 2, 3, 4 or
 5 live ring neighbours and dies otherwise.
 
@@ -23,13 +23,13 @@ first with `docker compose up -d --build`).
    rule metadata at all. A single board can answer every question at once: place
    eighteen isolated sites, one for each neighbour count 0–8, half with a dead
    center and half with a live center. `solution/solve.py` uses a 7-cell pitch
-   (a 6-cell pitch lets neighbouring sites share ring cells — a classic trap),
+   (a 6-cell pitch lets neighbouring sites share ring cells, which is a classic trap),
    which puts each center at exactly the count it is meant to test. After one
    observation the center of each site tells you whether that count births, keeps
    or kills the cell, so the whole truth table falls out of a single image.
 3. **Read off the law** and cross-check it against the handout: apply it to
    `dist/specimen.txt` and compare with the service's answer for that board.
-4. **Submit the notation** — `B2/S2345` — to `POST /submit`, which returns the
+4. **Submit the notation** (`B2/S2345`) to `POST /submit`, which returns the
    flag.
 
 `src/ringlife.py` (`matches_rule` / `parse_rule`) accepts `B2/S2345`,
@@ -41,7 +41,7 @@ first with `docker compose up -d --build`).
   counting, no rule constant, no rule string; the page posts a board and paints
   the reply. `GET /clips` frames and `POST /observe` results are boards only.
 - `ringlife.serialize()` and the page's `serialize()` emit `# culture v3` with
-  dimensions and generation — no rule header (the earlier two challenges did put
+  dimensions and generation - no rule header (the earlier two challenges did put
   the rule in that header, which is precisely what had to change for this one).
 - `dist/specimen.txt` is a plain board with no rule text, and `python3
   src/make_specimen.py` refuses to write one that mentions a law.
@@ -62,10 +62,10 @@ first with `docker compose up -d --build`).
 
 ## GM verification
 
-- `python3 src/make_clips.py` — regenerates `src/clips.json` and asserts the
+- `python3 src/make_clips.py` - regenerates `src/clips.json` and asserts the
   gallery is (a) consistent with `B2/S2345`, (b) inconsistent with `B3/S23`, and
   (c) not sufficient on its own to identify the law.
-- `python3 src/make_specimen.py` — regenerates `src/specimen.txt` and
+- `python3 src/make_specimen.py` - regenerates `src/specimen.txt` and
   `dist/specimen.txt`.
-- `python3 solution/solve.py --url http://localhost:40819` — end-to-end solve
+- `python3 solution/solve.py --url http://localhost:40819` - end-to-end solve
   from `dist/specimen.txt`, recovering `flag{subject_to_change}`.

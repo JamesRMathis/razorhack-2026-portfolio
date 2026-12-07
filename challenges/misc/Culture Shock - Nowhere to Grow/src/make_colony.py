@@ -118,7 +118,7 @@ def main() -> None:
         colony.cells, colony.cols, colony.rows
     )
     if initial_breach is None:
-        raise SystemExit("generated colony never breaches — no puzzle")
+        raise SystemExit("generated colony never breaches - no puzzle")
 
     solved_cells, removed = build_solution(cells, threat_lines)
     solved = ringlife.Board(BOARD_COLS, BOARD_ROWS, 0, tuple(solved_cells))
@@ -127,7 +127,7 @@ def main() -> None:
     if minimum != ringlife.REMOVAL_LIMIT:
         raise SystemExit(
             f"true minimum is {minimum} removals but REMOVAL_LIMIT is "
-            f"{ringlife.REMOVAL_LIMIT} — update one to match"
+            f"{ringlife.REMOVAL_LIMIT} - update one to match"
         )
 
     if len(removed) > ringlife.REMOVAL_LIMIT:

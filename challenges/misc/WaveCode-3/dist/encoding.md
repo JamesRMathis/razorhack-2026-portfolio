@@ -1,4 +1,4 @@
-# WaveCode — legacy beacon transport, revision 2
+# WaveCode: legacy beacon transport, revision 2
 
 ## Samples
 

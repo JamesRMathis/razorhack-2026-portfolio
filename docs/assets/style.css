@@ -408,7 +408,7 @@ pre.code { max-height: none; }
 .demo-table tr.is-highlight td:first-child { border-radius: 6px 0 0 6px; }
 .demo-table tr.is-highlight td:last-child { border-radius: 0 6px 6px 0; }
 
-/* the solved conclusion — no input, just the recovered value */
+/* the solved conclusion, with no input, just the recovered value */
 .demo-result {
   margin-top: 1.1rem; padding: 1rem 1.15rem; border-radius: 12px;
   background: linear-gradient(180deg, #0e2f2a, #0b2420);
@@ -442,7 +442,7 @@ pre.code { max-height: none; }
   .filters { flex-direction: column; align-items: stretch; }
 }
 
-/* card body — kept next to the card block above */
+/* card body, kept next to the card block above */
 .card h3 { margin: 0; font-size: 1.1rem; }
 .card h3 a { color: var(--text); }
 .card-hook { margin: 0; color: var(--muted); font-size: 0.94rem; }

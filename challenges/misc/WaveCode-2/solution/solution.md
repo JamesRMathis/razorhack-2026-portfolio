@@ -1,4 +1,4 @@
-# WaveCode 2 — GM writeup
+# WaveCode 2: GM writeup
 
 ## Build and solve
 

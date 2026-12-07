@@ -19,7 +19,7 @@ Requires z3-solver (see solution/requirements.txt):
     pip install -r solution/requirements.txt
 
 The solver reads only the competitor handout ``dist/target.txt`` and the shared
-rule engine in ``src/ringlife.py`` — never ``solution/seed.txt`` or
+rule engine in ``src/ringlife.py`` - never ``solution/seed.txt`` or
 ``src/target.txt``.
 """
 
@@ -159,7 +159,7 @@ def main() -> None:
     result = submit(args.url, board_text)
     print(json.dumps(result, indent=2))
     if not result.get("flag"):
-        raise SystemExit("no flag returned — board did not match the target")
+        raise SystemExit("no flag returned - board did not match the target")
 
 
 if __name__ == "__main__":

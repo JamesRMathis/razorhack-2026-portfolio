@@ -1,4 +1,4 @@
-/* MathJax v3 configuration — full LaTeX rendering for challenge pages. */
+/* MathJax v3 configuration for full LaTeX rendering on challenge pages. */
 window.MathJax = {
   tex: {
     inlineMath: [["\\(", "\\)"]],

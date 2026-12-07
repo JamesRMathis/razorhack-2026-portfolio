@@ -160,7 +160,7 @@ def read_writeup(challenge_dir: Path) -> str:
     return ""
 
 # --------------------------------------------------------------------------- #
-# Solution walkthroughs — turn each written solution into the same numbered,
+# Solution walkthroughs: turn each written solution into the same numbered,
 # step-card presentation the in-browser demos use.
 # --------------------------------------------------------------------------- #
 
@@ -213,7 +213,7 @@ def _parse_blocks(lines):
             })
             continue
 
-        # Display math delimited by \[ ... \] — emitted as LaTeX for MathJax.
+        # Display math delimited by \[ ... \] is emitted as LaTeX for MathJax.
         if stripped == r"\[":
             i += 1
             code = []
@@ -349,8 +349,8 @@ def render_walkthrough(source: str, flag) -> str:
         return ""
 
     parts = ['<div class="demo walkthrough">']
-    parts.append('<p class="panel-note">The intended solution, broken down step by step — '
-                 'the reasoning and the commands exactly as a solver would work through them.</p>')
+    parts.append('<p class="panel-note">The intended solution, broken down step by step, with the '
+                 'reasoning and commands exactly as a solver would work through them.</p>')
     parts.append('<ol class="demo-steps">')
     for step in steps:
         parts.append('<li class="demo-step">')
@@ -568,7 +568,7 @@ def walkthrough_panel(card):
 
 
 def service_panel(card):
-    """Publish only how to reach a live service — never its build/deploy steps.
+    """Publish only how to reach a live service, never its build/deploy steps.
 
     The service source, Dockerfile and compose files stay in the repository; this
     panel is limited to the connection information a player needs.
@@ -795,7 +795,7 @@ def build_pages(cards):
 
             page = (
                 PAGE_HEAD.format(
-                    title=f'{card["name"]} — RazorHack 2026',
+                    title=f'{card["name"]} · RazorHack 2026',
                     description=f'{card["category"]} · {card["difficulty"]} · RazorHack 2026',
                     root="../../",
                 )
@@ -854,7 +854,7 @@ def card_hook(card, limit=190):
 
 def card_actions(card):
     # The whole card is a link (see .card-link::after), so this row is a visual
-    # affordance only — no second focus stop duplicating the title link.
+    # affordance only, so there is no second focus stop duplicating the title link.
     return ('<span class="card-more">Details <span aria-hidden="true">&rarr;</span></span>')
 
 
@@ -903,7 +903,7 @@ def build_catalog(cards):
 
     return (
         PAGE_HEAD.format(
-            title="RazorHack 2026 — Lt. Niko Copernicus (James Mathis) challenge portfolio",
+            title="RazorHack 2026 · Lt. Niko Copernicus (James Mathis) challenge portfolio",
             description="15 CTF challenges built and run for RazorHack 2026 at the University of Arkansas.",
             root="./",
         )
@@ -913,15 +913,15 @@ def build_catalog(cards):
     <p class="eyebrow">RazorHack 2026 &middot; University of Arkansas &middot; Nov 6&ndash;8</p>
     <h1>Lt. Niko Copernicus <span class="alias">(James Mathis)</span><br><span>15 CTF challenges</span></h1>
     <p class="lede">
-      I wrote, built and game-mastered these challenges for RazorHack 2026 inside the
+      I designed, debugged, and administered these challenges for RazorHack 2026 inside the
       <em>Lost in Space / RazerPowerCo</em> story arc. They range from a 7-bit parity puzzle
       to a 63-share threshold scheme hidden in PNGs, an RSA keygen with a deliberately tiny
       private exponent, and DSP captures that have to be read out of crystal resonances.
     </p>
     <p class="lede">{stats}</p>
     <p class="lede muted">
-      Every challenge now ships a step-by-step solution walkthrough — five run the real
-      solver live in your browser, the rest walk through the intended solve. The four
+      Every challenge now ships a step-by-step solution walkthrough. Five run the real
+      solver live in your browser, and the rest walk through the intended solve. The four
       Flask services deploy from this repo with one Render blueprint. Two were physical,
       in-person puzzles.
     </p>

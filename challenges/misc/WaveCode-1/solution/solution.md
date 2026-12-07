@@ -1,4 +1,4 @@
-# WaveCode 1 — GM notes
+# WaveCode 1: GM notes
 
 This is the introductory frequency-analysis challenge in the planned WaveCode
 series. Only part 1 is implemented here. It is intentionally Easy: locating the

@@ -1,7 +1,7 @@
 name: "Course Correction"           # display name on the scoreboard
 author: "Lt. Niko Copernicus"
 category: Cryptography                 # exact string shown on the scoreboard, and CTFd
-                                    # is case-sensitive — use one of: Cryptography,
+                                    # is case-sensitive - use one of: Cryptography,
                                     # Forensics, Network Forensics, Pwn, Rev, Web,
                                     # OSINT, Stego, Wi-Fi, ICS, AI, Misc
 description: |
@@ -13,26 +13,26 @@ description: |
     
     The flag is flag{<override_key>}. The override key is a 16-byte hexadecimal string.
 
-# ── Scoring — do not edit ────────────────────────────────────────────────
+# ── Scoring - do not edit ────────────────────────────────────────────────
 # Uniform dynamic scoring (GM meeting 2026-08-17): every challenge starts at
 # 500 and decays as more teams solve it. No per-challenge point values.
-# `decay` and `minimum` are set globally once registration numbers are known —
+# `decay` and `minimum` are set globally once registration numbers are known -
 # leave the placeholders alone; they'll be filled in one pass before the event.
 type: dynamic
 extra:
     initial: 500
-    decay: 100      # PLACEHOLDER — set globally before the event
-    minimum: 100    # PLACEHOLDER — set globally before the event
+    decay: 100      # PLACEHOLDER - set globally before the event
+    minimum: 100    # PLACEHOLDER - set globally before the event
 
 # ── Flag ─────────────────────────────────────────────────────────────────
-# Plain string = static, case-sensitive (the default — use this unless you
+# Plain string = static, case-sensitive (the default - use this unless you
 # have a reason not to). See the ctfcli spec for case-insensitive or regex.
 flags:
     - { type: static, content: "flag{73e735e93f3ff5ffcb423148e379ef3f}", data: case_insensitive }
 
 # ── Files the competitor downloads ───────────────────────────────────────
 # Paths relative to this file. Everything listed here gets uploaded to CTFd.
-# Only list things from dist/ — never src/ or solution/.
+# Only list things from dist/ - never src/ or solution/.
 files:
     - dist/dist.zip
 # ── Optional: hints ──────────────────────────────────────────────────────
@@ -58,7 +58,7 @@ requirements:
 tags:
     - hard
 
-# ── Housekeeping — leave as-is ───────────────────────────────────────────
+# ── Housekeeping - leave as-is ───────────────────────────────────────────
 # Story board (Razorhack-CTFd story.py): admin-only, players never see topics.
 topics:
     - "quest:Flight Plan"

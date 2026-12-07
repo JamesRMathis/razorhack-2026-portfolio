@@ -10,5 +10,5 @@ We managed to get a lock on the navigation beacon's signal, but it just started 
 
 ## Files Provided
 
-- `beacon.csv` — samples of the total waveform (`timeSeconds,amplitude`).
-- `encoding.md` — the WaveCode encoding and packet specification.
+- `beacon.csv`: samples of the total waveform (`timeSeconds,amplitude`).
+- `encoding.md`: the WaveCode encoding and packet specification.

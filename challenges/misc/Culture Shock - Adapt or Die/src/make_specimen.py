@@ -8,7 +8,7 @@ GM-only tool. It writes the same board to two places:
 The specimen is a *mixture*: one lone spore, one pair at arm's length, one trio
 packed together and one solid square, kept far enough apart that they never see
 each other. Watching the mixture evolve is interesting, and it says nothing
-about the growth law on its own — that is what the probe lab and the recorded
+about the growth law on its own - that is what the probe lab and the recorded
 gallery are for.
 
     python3 src/make_specimen.py
@@ -47,7 +47,7 @@ def build() -> ringlife.Board:
     if board.alive() == 0:
         raise SystemExit("specimen is empty")
     if ringlife.evolve(board, 1).alive() == 0:
-        raise SystemExit("specimen dies immediately — nothing to observe")
+        raise SystemExit("specimen dies immediately - nothing to observe")
 
     return board
 

@@ -44,7 +44,7 @@ def main() -> None:
     target = ringlife.evolve(seed, args.generations)
 
     if target.alive() == 0:
-        raise SystemExit("target died out — pick a different RNG seed or density")
+        raise SystemExit("target died out - pick a different RNG seed or density")
 
     (HERE / "target.txt").write_text(ringlife.serialize(target), encoding="utf-8")
     (CHALLENGE / "solution").mkdir(exist_ok=True)

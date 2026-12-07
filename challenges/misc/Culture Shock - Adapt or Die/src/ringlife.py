@@ -1,8 +1,8 @@
-"""Culture Shock: Adapt or Die — colony growth engine (GM/server side only).
+"""Culture Shock: Adapt or Die - colony growth engine (GM/server side only).
 
 This module holds the growth law, and the growth law is the answer to the
 challenge. It is used by the challenge server (``src/app.py``), the reference
-solution (``solution/solve.py``) and the GM build scripts — and by nothing else.
+solution (``solution/solve.py``) and the GM build scripts - and by nothing else.
 The competitor's web page contains **no simulation code at all** and only ever
 sees the *result* of applying this module, through ``POST /observe``.
 

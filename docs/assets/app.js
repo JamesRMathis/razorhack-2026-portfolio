@@ -1,4 +1,4 @@
-/* Site behaviour — no dependencies, no build step. */
+/* Site behaviour with no dependencies and no build step. */
 (function () {
   "use strict";
 
@@ -164,7 +164,7 @@
     };
 
     if (solved.has(slug)) {
-      setStatus("Flag already accepted — the Solution Walkthrough is unlocked.", "good");
+      setStatus("Flag already accepted. The Solution Walkthrough is unlocked.", "good");
       markGateSolved(slug);
     }
 
@@ -188,7 +188,7 @@
           solved.add(slug);
           persistSolved();
           markGateSolved(slug);
-          setStatus("Correct flag — the Solution Walkthrough is unlocked.", "good");
+          setStatus("Correct flag. The Solution Walkthrough is unlocked.", "good");
         } else {
           setStatus("That flag doesn't match. Keep trying, or open the walkthrough for the solution.", "bad");
         }

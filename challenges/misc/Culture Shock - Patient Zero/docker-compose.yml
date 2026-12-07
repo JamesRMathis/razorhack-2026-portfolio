@@ -1,7 +1,7 @@
-# Culture Shock: Patient Zero — board submission service.
+# Culture Shock: Patient Zero - board submission service.
 #
 # Local testing:  docker compose up -d --build     (then: docker compose logs -f)
-# Note: plain `up` without -d stays in the foreground streaming logs — that is
+# Note: plain `up` without -d stays in the foreground streaming logs - that is
 # normal, not a hang. The first build also takes a minute while pip installs.
 #
 # The flag is mirrored in challenge.yml; set FLAG here (or in the environment)
@@ -17,7 +17,7 @@ services:
       FLAG: "flag{it's_alive!!!1!}"
       PORT: 40817
     ports:
-      # host:container — uncommon high port, avoids clashing with other services
+      # host:container - uncommon high port, avoids clashing with other services
       - "40817:40817"
     restart: unless-stopped
     security_opt:
