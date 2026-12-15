@@ -20,4 +20,4 @@ Lt. Copernicus apparently has a message for you, but he wouldn't say anything ab
 
 ## Files provided
 
-No files are downloaded from CTFd. Visit the listed crew members (Gamemasters) to collect their message shares.
+At the in-person event, message shares were collected from the listed crew members (Gamemasters) and were not downloaded from CTFd. For this hosted instance, the same nine message pieces are packaged as `message_pieces.zip`, which is provided only here; the original event distributed them as physical handouts.

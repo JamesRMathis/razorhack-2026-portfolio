@@ -500,9 +500,12 @@ def artifacts_panel(card, root):
         f'<span class="size">{esc(a["size"])}</span></li>'
         for a in card["artifacts"]
     )
+    note = ""
+    if card.get("artifacts_note"):
+        note = f'\n    <p class="panel-note">{esc(card["artifacts_note"])}</p>'
     return f"""
   <section class="panel">
-    <h2>Files provided</h2>
+    <h2>Files provided</h2>{note}
     <ul class="downloads">{items}</ul>
   </section>"""
 
@@ -1010,6 +1013,7 @@ def main() -> None:
             "description": (metadata.get("description") or "").strip(),
             "requirements": metadata.get("requirements") or [],
             "artifacts": copy_artifacts(entry["slug"], challenge_dir, metadata.get("files") or []),
+            "artifacts_note": entry.get("artifacts_note"),
             "writeupHtml": markdown_to_html(writeup_source),
             "walkthroughHtml": render_walkthrough(writeup_source, flags[0] if flags else None),
             "answer": flags[0] if flags else None,

@@ -18,6 +18,7 @@
     "description": "The on-board telescope is acting up again??? They only call when something breaks! I guess I could pull another all-nighter... actually, could you take this over for me? I have way too much on my plate. I have no idea what went wrong, but you can connect to the telescope's control panel (the address in the connection info) and go through the error logs. They're only available for admin users but I forgot the credentials... but I'm sure you're smart enough to figure it out.",
     "requirements": [],
     "artifacts": [],
+    "artifacts_note": null,
     "path": "challenges/cryptography/Ticket-1024"
   },
   {
@@ -39,7 +40,7 @@
       "title": "Nine crew, nine handouts",
       "lede": "Played in person at the venue. Nine crew members, each played by a game master, held one RSA ciphertext and public-key handout apiece, so teams had to visit them and collect the whole set.",
       "points": [
-        "No CTFd downloads and no live instance; the handouts existed only as physical props.",
+        "At the in-person event there were no CTFd downloads and no live instance; the handouts existed only as physical props.",
         "Every team could collect the same complete set from the GMs, so cross-team sharing was never required.",
         "The handouts are a textbook H\u00e5stad broadcast: one unpadded message under nine pairwise-coprime moduli with e = 9. CRT plus an exact ninth root recovers it."
       ],
@@ -49,7 +50,14 @@
     "requirements": {
       "anonymize": true
     },
-    "artifacts": [],
+    "artifacts": [
+      {
+        "name": "message_pieces.zip",
+        "url": "dl/too-many-astronauts/message_pieces.zip",
+        "size": "8 kB"
+      }
+    ],
+    "artifacts_note": "This archive is provided only for this hosted portfolio instance. At the in-person event, the nine message pieces were handed out by game masters and were not available as a download.",
     "path": "challenges/cryptography/Too-Many-Astronauts"
   },
   {
@@ -77,6 +85,7 @@
         "size": "788 B"
       }
     ],
+    "artifacts_note": null,
     "path": "challenges/cryptography/Droning-On"
   },
   {
@@ -114,6 +123,7 @@
         "size": "1 kB"
       }
     ],
+    "artifacts_note": null,
     "path": "challenges/cryptography/Swarm-Key-Shuffle"
   },
   {
@@ -148,6 +158,7 @@
         "size": "24.7 MB"
       }
     ],
+    "artifacts_note": null,
     "path": "challenges/cryptography/Wear-Your-Sunscreen"
   },
   {
@@ -175,6 +186,7 @@
         "size": "111 B"
       }
     ],
+    "artifacts_note": null,
     "path": "challenges/misc/Singularity-Upset"
   },
   {
@@ -205,6 +217,7 @@
     "description": "Navigation has reported that the ship is beginning to drift from the expected course. The navigation system takes in a new flight plan each day and loads the instructions into memory. We keep backups of each day's flight plan in an encrypted archive in case something goes wrong, but the encryption key is split into multiple shares to prevent a single point of failure. There are 9 total shares but only 5 are required to reconstruct the key. 5 shares are physically located around the ship and the other 4 are distributed in other ship systems and materials.\n\nThe modulus for each share is `0xa105db01c4ca6f21c129479c720f425a4b20ec314b326ee6080079cbadcb4b71`.\n\n**DISCLAIMER:**\n\nAll physical challenge elements are located in publicly accessible competition areas and can be found without damaging, disassembling, moving, or tampering with venue property.\n\nDo **not**:\n\n* Enter staff-only, locked, restricted, or otherwise off-limits areas.\n* Open cabinets, ceiling tiles, wall panels, electrical boxes, equipment, or furniture.\n* Move heavy furniture or venue equipment.\n* Unplug, disconnect, dismantle, or modify anything.\n* Climb on furniture, fixtures, railings, or other structures.\n* Remove NFC tags or other challenge props from where they are placed.\n\nIf finding a challenge item would require any of the above, **it is not there**.\n\nWhen in doubt, ask a Game Master before interacting with something.",
     "requirements": [],
     "artifacts": [],
+    "artifacts_note": null,
     "path": "challenges/cryptography/are-we-there-yet"
   },
   {
@@ -237,6 +250,7 @@
         "size": "1 kB"
       }
     ],
+    "artifacts_note": null,
     "path": "challenges/cryptography/recalculating-make-a-u-turn"
   },
   {
@@ -269,6 +283,7 @@
         "size": "29 kB"
       }
     ],
+    "artifacts_note": null,
     "path": "challenges/cryptography/course-correction"
   },
   {
@@ -296,6 +311,7 @@
         "size": "504 kB"
       }
     ],
+    "artifacts_note": null,
     "path": "challenges/misc/WaveCode-1"
   },
   {
@@ -333,6 +349,7 @@
         "size": "699 B"
       }
     ],
+    "artifacts_note": null,
     "path": "challenges/misc/WaveCode-2"
   },
   {
@@ -389,6 +406,7 @@
         "size": "658 B"
       }
     ],
+    "artifacts_note": null,
     "path": "challenges/misc/WaveCode-3"
   },
   {
@@ -416,6 +434,7 @@
         "size": "248 B"
       }
     ],
+    "artifacts_note": null,
     "path": "challenges/misc/Culture Shock - Patient Zero"
   },
   {
@@ -448,6 +467,7 @@
         "size": "1 kB"
       }
     ],
+    "artifacts_note": null,
     "path": "challenges/misc/Culture Shock - Nowhere to Grow"
   },
   {
@@ -480,6 +500,7 @@
         "size": "1 kB"
       }
     ],
+    "artifacts_note": null,
     "path": "challenges/misc/Culture Shock - Adapt or Die"
   }
 ]

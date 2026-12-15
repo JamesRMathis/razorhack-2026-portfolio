@@ -21,8 +21,10 @@ extra:
     minimum: 100
 flags:
     - { type: static, content: "flag{switch_up_ur_plaintext}", data: case_insensitive }
-# Shares are handed out by GMs in person; no CTFd downloads.
-files: []
+# At the in-person event these were physical handouts from the GMs. The hosted
+# portfolio instance ships the same nine message pieces as a single archive.
+files:
+    - dist/message_pieces.zip
 
 hints:
     - "Each crew member has a piece of the message. Collect all pieces to reconstruct the original message."
